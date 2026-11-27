@@ -5,7 +5,6 @@
 pip install -r requirements.txt
 python src/data.py          # saves data/train.csv, validation.csv, test.csv
 ```
-Everyone loads these CSVs (`from data import load_splits`). Do not re-split.
 
 ## Prediction format
 Each model saves test predictions to `results/preds_<model>.csv`
