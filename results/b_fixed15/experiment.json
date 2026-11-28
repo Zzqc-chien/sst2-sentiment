@@ -1,0 +1,257 @@
+{
+  "configurations": {
+    "lstm_h128_d0": {
+      "dropout": 0.0,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "lstm_h128_d02": {
+      "dropout": 0.2,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "lstm_h128_d05": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "lstm_h128_d05_l1_1e-03": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 0.001,
+      "regularization": "l1"
+    },
+    "lstm_h128_d05_l1_1e-04": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 0.0001,
+      "regularization": "l1"
+    },
+    "lstm_h128_d05_l1_1e-05": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 1e-05,
+      "regularization": "l1"
+    },
+    "lstm_h128_d05_l1_1e-06": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 1e-06,
+      "regularization": "l1"
+    },
+    "lstm_h128_d05_l2_1e-03": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 0.001,
+      "regularization": "l2"
+    },
+    "lstm_h128_d05_l2_1e-04": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 0.0001,
+      "regularization": "l2"
+    },
+    "lstm_h128_d05_l2_1e-05": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 1e-05,
+      "regularization": "l2"
+    },
+    "lstm_h128_d05_l2_1e-06": {
+      "dropout": 0.5,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "reg_lambda": 1e-06,
+      "regularization": "l2"
+    },
+    "lstm_h256_d05": {
+      "dropout": 0.5,
+      "hidden_size": 256,
+      "kind": "lstm",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "lstm_h32_d05": {
+      "dropout": 0.5,
+      "hidden_size": 32,
+      "kind": "lstm",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "lstm_h512_d05": {
+      "dropout": 0.5,
+      "hidden_size": 512,
+      "kind": "lstm",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "lstm_h64_d05": {
+      "dropout": 0.5,
+      "hidden_size": 64,
+      "kind": "lstm",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "rnn_h128_d0": {
+      "dropout": 0.0,
+      "hidden_size": 128,
+      "kind": "rnn",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    },
+    "rnn_h304_d0": {
+      "dropout": 0.0,
+      "hidden_size": 304,
+      "kind": "rnn",
+      "reg_lambda": 0.0,
+      "regularization": "none"
+    }
+  },
+  "created_at_utc": "2026-11-28T03:51:45.483998+00:00",
+  "data": {
+    "effective_splits": {
+      "train": {
+        "empty_rows": 0,
+        "max_original_length": 52,
+        "mean_original_length": 19.29985549132948,
+        "original_length_p50": 19.0,
+        "original_length_p90": 32.0,
+        "original_length_p95": 36.0,
+        "positive_rows": 3610,
+        "removed_tokens": 0,
+        "retained_tokens": 133555,
+        "rows": 6920,
+        "rows_with_unknown_tokens": 4041,
+        "truncated_rows": 0,
+        "unknown_token_rate": 0.05756429935232676,
+        "unknown_token_rate_definition": "unknown lexical tokens / retained lexical tokens; excludes synthetic empty UNK",
+        "unknown_tokens": 7688
+      },
+      "validation": {
+        "empty_rows": 0,
+        "max_original_length": 47,
+        "mean_original_length": 19.548165137614678,
+        "original_length_p50": 19.0,
+        "original_length_p90": 31.899999999999977,
+        "original_length_p95": 34.44999999999993,
+        "positive_rows": 444,
+        "removed_tokens": 0,
+        "retained_tokens": 17046,
+        "rows": 872,
+        "rows_with_unknown_tokens": 639,
+        "truncated_rows": 0,
+        "unknown_token_rate": 0.09257303766279479,
+        "unknown_token_rate_definition": "unknown lexical tokens / retained lexical tokens; excludes synthetic empty UNK",
+        "unknown_tokens": 1578
+      }
+    },
+    "sha256": {
+      "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+      "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+    },
+    "source_rows": {
+      "train": 6920,
+      "validation": 872
+    }
+  },
+  "environment": {
+    "cublas_workspace_config": ":4096:8",
+    "deterministic_algorithms": true,
+    "device": "cuda",
+    "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "num_threads": 4,
+    "packages": {
+      "numpy": "1.24.4",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.7.1+cu128"
+    },
+    "platform": "Linux-7.0.14-555-g6247fe22-coreweave-amd64-x86_64-with-glibc2.35",
+    "python": "3.10.22",
+    "torch_cuda_version": "12.8"
+  },
+  "protocol": {
+    "batch_order": "dedicated torch.Generator(seed); independent of model RNG",
+    "batch_size": 64,
+    "bidirectional": false,
+    "checkpoint_selection_uses_test": false,
+    "clip_grad_norm": 1.0,
+    "code_sha256": {
+      "neural.py": "e4fdf023c3e08d8eae9e5ed4dbe7f08158f30825587f5acf07736c14151c56cb",
+      "train_neural.py": "d5f58be939392ab788e7e7ee80ee48cf1e9c07be6eb7a8a241b5ad2da1d560d3"
+    },
+    "curve_loss": "train and validation BCE only, excluding the regularization penalty",
+    "data_sha256": {
+      "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+      "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+    },
+    "device": "cuda",
+    "dropout_location": "final valid hidden state, before classifier",
+    "early_stopping": false,
+    "effective_rows": {
+      "train": 6920,
+      "validation": 872
+    },
+    "embedding": "learned from scratch",
+    "embedding_dim": 128,
+    "epoch_timing": "training plus full train/validation evaluation; excludes checkpoint/CSV writes",
+    "gradient_limit": "global parameter norms do not prove temporal vanishing gradients",
+    "gradient_logging": "total objective gradient before clipping; RMS uses all scalar parameters in each group",
+    "learning_rate": 0.001,
+    "max_epochs": 15,
+    "max_length": 128,
+    "max_vocab": 20000,
+    "negation_pattern": "\\b(not|no|never|nothing|none|nobody|neither|nor|cannot|without)\\b|n't",
+    "num_layers": 1,
+    "num_threads": 4,
+    "online_train_loss": "sample-weighted minibatch loss while training with dropout",
+    "optimizer": "Adam",
+    "optimizer_weight_decay": 0.0,
+    "padding_id": 0,
+    "patience": 5,
+    "primary_endpoint": "final_epoch",
+    "regularization_scope": "encoder and classifier matrix weights only; excludes all embedding parameters and biases",
+    "resume": "skip matching completed training even if test is deferred; interrupted runs restart from epoch 1",
+    "schema_version": 2,
+    "selection": "highest validation accuracy; lowest validation loss breaks exact ties",
+    "smoke": false,
+    "smoke_eval_size": 64,
+    "tokenizer": "str(text).lower().split()",
+    "train_curve": "full training split, eval mode, after every epoch",
+    "train_timing": "epoch loop including evaluation/checkpoint/logging; excludes setup and final test",
+    "training_objective": "mean BCE + lambda*sum(abs(W)) for L1; mean BCE + lambda/2*sum(W^2) for L2",
+    "truncation": "retain first 128 tokens; empty sequence becomes UNK",
+    "unknown_id": 1,
+    "vocab_min_freq": 2,
+    "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+    "vocab_size": 7142,
+    "vocabulary_fit_split": "train only"
+  },
+  "requested_configs": [
+    "lstm_h128_d05_l1_1e-04",
+    "lstm_h128_d05"
+  ],
+  "schema_version": 2,
+  "seeds": [
+    45,
+    46
+  ],
+  "test_access": "deferred; test labels and text not parsed",
+  "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+  "vocab_size": 7142
+}

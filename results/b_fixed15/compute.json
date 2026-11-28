@@ -1,0 +1,27 @@
+{
+  "allocation_id": "1949428",
+  "qos": "rtx-intern-low",
+  "node": "slurm-rtxp6000-194-137",
+  "requested_gpus": 1,
+  "requested_cpus": 4,
+  "command": [
+    "srun",
+    "--jobid=1949428",
+    "--overlap",
+    "--exact",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=4",
+    "--gpus=1",
+    "env",
+    "SST2_PYTHON=/mnt/home/yiming.qin/miniforge3/envs/omni/bin/python",
+    "SST2_DEVICE=cuda",
+    "SST2_THREADS=4",
+    "SST2_OUTPUT_DIR=results/b_fixed15",
+    "bash",
+    "scripts/run_fixed15.sh"
+  ],
+  "started_at_utc": "2026-11-28T03:42:50.367153+00:00",
+  "exit_code": 0,
+  "finished_at_utc": "2026-11-28T03:53:01.040271+00:00"
+}

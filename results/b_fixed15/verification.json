@@ -1,0 +1,330 @@
+{
+  "audit_rerun_for_this_save": false,
+  "checkpoints_checked": 110,
+  "checks": {
+    "all_common_protocols_identical": true,
+    "all_configuration_fingerprints_valid": true,
+    "all_final_and_best_test_subgroup_accuracies_recomputed": true,
+    "all_runs_1635_ordered_optimizer_updates": true,
+    "all_runs_fixed15_no_early_stopping": true,
+    "best_epoch_recomputed_from_validation_accuracy_then_bce": true,
+    "checkpoint_configs_vocab_epochs_roles_model_shapes_and_val_metadata_match": true,
+    "gradient_norms_and_group_rms_consistent": true,
+    "histories_finite_and_final_metrics_match_epoch15": true,
+    "objective_equals_bce_plus_penalty": true,
+    "parameter_counts_match_architecture_formula": true,
+    "predictions_text_label_row_order_probability_and_threshold_valid": true,
+    "primary_predictions_equal_final_predictions": true,
+    "training_metrics_do_not_contain_test_scores": true
+  },
+  "interpretation": [
+    "The frozen L1 configuration has lower mean final validation BCE than its no-penalty control, but validation accuracy differences vary by seed.",
+    "The selected configuration does not improve mean final test accuracy over its no-penalty control in either the three selection seeds or the two new confirmation seeds.",
+    "The observed five-seed test difference is -0.6480 percentage points, with one win, one tie and three losses. This does not support a stable test-accuracy improvement from L1.",
+    "The validation-selected configuration remains frozen; these report-only test comparisons were not used to change hyperparameters.",
+    "The test set had already been used in earlier project experiments; extra training seeds are not an untouched independent test dataset."
+  ],
+  "issues": [],
+  "provenance": {
+    "code_sha256": {
+      "neural.py": "e4fdf023c3e08d8eae9e5ed4dbe7f08158f30825587f5acf07736c14151c56cb",
+      "train_neural.py": "d5f58be939392ab788e7e7ee80ee48cf1e9c07be6eb7a8a241b5ad2da1d560d3"
+    },
+    "data_and_code_hashes_match_current_files": true,
+    "data_sha256": {
+      "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+      "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+    },
+    "initial_embeddings_independently_regenerated_with_torch": true,
+    "same_seed_initial_embeddings_identical_across_configs": true,
+    "split_rows": {
+      "test": 1821,
+      "train": 6920,
+      "validation": 872
+    },
+    "test_negation_rows": 371,
+    "test_no_negation_rows": 1450,
+    "unique_initial_embedding_hashes_per_seed": {
+      "42": 1,
+      "43": 1,
+      "44": 1,
+      "45": 1,
+      "46": 1
+    },
+    "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+    "vocab_size": 7142,
+    "vocabulary_independently_rebuilt_from_training_only": true
+  },
+  "record_type": "independent read-only audit of completed fixed-15-epoch staged experiments",
+  "runs_checked": 55,
+  "saved_at_utc": "2026-11-28T03:56:41.951743+00:00",
+  "saved_baselines": {
+    "lr": {
+      "correct": 1451,
+      "selected_minus_baseline_pp": {
+        "combined_5seeds": -2.471169686985164,
+        "confirmation_2seeds": -2.1691378363536518,
+        "selection_3seeds": -2.67252425407285
+      },
+      "test_accuracy": 0.7968149368478857,
+      "test_rows": 1821
+    },
+    "nb": {
+      "correct": 1491,
+      "selected_minus_baseline_pp": {
+        "combined_5seeds": -4.667764964305321,
+        "confirmation_2seeds": -4.365733113673809,
+        "selection_3seeds": -4.869119531393007
+      },
+      "test_accuracy": 0.8187808896210873,
+      "test_rows": 1821
+    }
+  },
+  "saved_from_existing_audit": true,
+  "schema_version": 1,
+  "score_units": "Accuracies and sample SDs are fractions; fields ending _pp are percentage points. SDs are over training seeds, not confidence intervals.",
+  "seed_group_results": {
+    "combined_5seeds": {
+      "control": {
+        "final_val_accuracy_by_seed": {
+          "42": 0.7557339449541285,
+          "43": 0.7580275229357798,
+          "44": 0.7626146788990825,
+          "45": 0.7557339449541285,
+          "46": 0.7522935779816514
+        },
+        "final_val_accuracy_mean": 0.7568807339449541,
+        "final_val_accuracy_sample_sd": 0.0038034687962790886,
+        "final_val_bce_mean": 1.629507238055588,
+        "test_accuracy_by_seed": {
+          "42": 0.7885777045579352,
+          "43": 0.7797913234486545,
+          "44": 0.7671609006040637,
+          "45": 0.7825370675453048,
+          "46": 0.7748489840746843
+        },
+        "test_accuracy_mean": 0.7785831960461285,
+        "test_accuracy_sample_sd": 0.008083873518598628,
+        "test_negation_accuracy_mean": 0.7185983827493262
+      },
+      "n_seeds": 5,
+      "paired_final_val_selected_minus_control": {
+        "by_seed_pp": {
+          "42": 0.917431192660545,
+          "43": -0.2293577981651307,
+          "44": 2.064220183486243,
+          "45": 1.0321100917431103,
+          "46": -0.11467889908257645
+        },
+        "losses": 2,
+        "mean_pp": 0.7339449541284382,
+        "sample_sd_pp": 0.9407864358712704,
+        "ties": 0,
+        "wins": 3
+      },
+      "paired_test_selected_minus_control": {
+        "by_seed_pp": {
+          "42": -2.5260845689181743,
+          "43": -0.9335529928610642,
+          "44": 0.9335529928610642,
+          "45": 0.0,
+          "46": -0.7138934651290563
+        },
+        "losses": 3,
+        "mean_pp": -0.6479956068094461,
+        "sample_sd_pp": 1.27811364690493,
+        "ties": 1,
+        "wins": 1
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "selected": {
+        "final_val_accuracy_by_seed": {
+          "42": 0.7649082568807339,
+          "43": 0.7557339449541285,
+          "44": 0.783256880733945,
+          "45": 0.7660550458715596,
+          "46": 0.7511467889908257
+        },
+        "final_val_accuracy_mean": 0.7642201834862385,
+        "final_val_accuracy_sample_sd": 0.012340643167261103,
+        "final_val_bce_mean": 1.083008380329937,
+        "test_accuracy_by_seed": {
+          "42": 0.7633168588687534,
+          "43": 0.7704557935200439,
+          "44": 0.7764964305326744,
+          "45": 0.7825370675453048,
+          "46": 0.7677100494233937
+        },
+        "test_accuracy_mean": 0.7721032399780341,
+        "test_accuracy_sample_sd": 0.007539555309031313,
+        "test_negation_accuracy_mean": 0.7180592991913747
+      }
+    },
+    "confirmation_2seeds": {
+      "control": {
+        "final_val_accuracy_by_seed": {
+          "45": 0.7557339449541285,
+          "46": 0.7522935779816514
+        },
+        "final_val_accuracy_mean": 0.7540137614678899,
+        "final_val_accuracy_sample_sd": 0.0024327068160087694,
+        "final_val_bce_mean": 1.6687897454707996,
+        "test_accuracy_by_seed": {
+          "45": 0.7825370675453048,
+          "46": 0.7748489840746843
+        },
+        "test_accuracy_mean": 0.7786930258099946,
+        "test_accuracy_sample_sd": 0.005436295956404002,
+        "test_negation_accuracy_mean": 0.7277628032345014
+      },
+      "n_seeds": 2,
+      "paired_final_val_selected_minus_control": {
+        "by_seed_pp": {
+          "45": 1.0321100917431103,
+          "46": -0.11467889908257645
+        },
+        "losses": 1,
+        "mean_pp": 0.45871559633026693,
+        "sample_sd_pp": 0.8109022720029205,
+        "ties": 0,
+        "wins": 1
+      },
+      "paired_test_selected_minus_control": {
+        "by_seed_pp": {
+          "45": 0.0,
+          "46": -0.7138934651290563
+        },
+        "losses": 1,
+        "mean_pp": -0.35694673256452814,
+        "sample_sd_pp": 0.5047989102375178,
+        "ties": 1,
+        "wins": 0
+      },
+      "seeds": [
+        45,
+        46
+      ],
+      "selected": {
+        "final_val_accuracy_by_seed": {
+          "45": 0.7660550458715596,
+          "46": 0.7511467889908257
+        },
+        "final_val_accuracy_mean": 0.7586009174311926,
+        "final_val_accuracy_sample_sd": 0.010541729536037974,
+        "final_val_bce_mean": 1.0826164221544876,
+        "test_accuracy_by_seed": {
+          "45": 0.7825370675453048,
+          "46": 0.7677100494233937
+        },
+        "test_accuracy_mean": 0.7751235584843492,
+        "test_accuracy_sample_sd": 0.010484285058779179,
+        "test_negation_accuracy_mean": 0.725067385444744
+      }
+    },
+    "selection_3seeds": {
+      "control": {
+        "final_val_accuracy_by_seed": {
+          "42": 0.7557339449541285,
+          "43": 0.7580275229357798,
+          "44": 0.7626146788990825
+        },
+        "final_val_accuracy_mean": 0.7587920489296636,
+        "final_val_accuracy_sample_sd": 0.0035034982377337774,
+        "final_val_bce_mean": 1.6033188997787802,
+        "test_accuracy_by_seed": {
+          "42": 0.7885777045579352,
+          "43": 0.7797913234486545,
+          "44": 0.7671609006040637
+        },
+        "test_accuracy_mean": 0.7785099762035511,
+        "test_accuracy_sample_sd": 0.010765744794093052,
+        "test_negation_accuracy_mean": 0.7124887690925427
+      },
+      "n_seeds": 3,
+      "paired_final_val_selected_minus_control": {
+        "by_seed_pp": {
+          "42": 0.917431192660545,
+          "43": -0.2293577981651307,
+          "44": 2.064220183486243
+        },
+        "losses": 1,
+        "mean_pp": 0.9174311926605524,
+        "sample_sd_pp": 1.1467889908256867,
+        "ties": 0,
+        "wins": 2
+      },
+      "paired_test_selected_minus_control": {
+        "by_seed_pp": {
+          "42": -2.5260845689181743,
+          "43": -0.9335529928610642,
+          "44": 0.9335529928610642
+        },
+        "losses": 2,
+        "mean_pp": -0.8420281896393914,
+        "sample_sd_pp": 1.73163379700271,
+        "ties": 0,
+        "wins": 1
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "selected": {
+        "final_val_accuracy_by_seed": {
+          "42": 0.7649082568807339,
+          "43": 0.7557339449541285,
+          "44": 0.783256880733945
+        },
+        "final_val_accuracy_mean": 0.7679663608562691,
+        "final_val_accuracy_sample_sd": 0.014013992950935267,
+        "final_val_bce_mean": 1.0832696857802364,
+        "test_accuracy_by_seed": {
+          "42": 0.7633168588687534,
+          "43": 0.7704557935200439,
+          "44": 0.7764964305326744
+        },
+        "test_accuracy_mean": 0.7700896943071572,
+        "test_accuracy_sample_sd": 0.006597408490184913,
+        "test_negation_accuracy_mean": 0.7133872416891285
+      }
+    }
+  },
+  "selection_and_test_timing": {
+    "all_55_test_timestamps_strictly_after_freeze": true,
+    "confirmation_used_for_selection": false,
+    "control_config_id": "lstm_h128_d05",
+    "earliest_test_evaluation_timestamp_utc": "2026-11-28T03:52:32.327814+00:00",
+    "freeze_timestamp_utc": "2026-11-28T03:51:42.366757+00:00",
+    "latest_test_evaluation_timestamp_utc": "2026-11-28T03:52:43.926092+00:00",
+    "primary_endpoint": "final_epoch",
+    "selected_config_id": "lstm_h128_d05_l1_1e-04",
+    "selection_frozen_before_test": true
+  },
+  "test_metrics_checked": 55,
+  "training_metrics_checked": 55,
+  "training_work": {
+    "batch_size": 64,
+    "batches_per_epoch": 109,
+    "confirmation_runs": 4,
+    "confirmation_updates": 6540,
+    "definition": "Training sample presentations only; excludes evaluation-mode train/validation passes and test evaluation.",
+    "epochs_per_run": 15,
+    "selection_runs": 51,
+    "selection_updates": 83385,
+    "total_epochs": 825,
+    "total_training_example_exposures": 5709000,
+    "total_updates": 89925,
+    "training_examples": 6920,
+    "updates_per_run": 1635
+  },
+  "unit_test_record_source": "Root reported 13 existing tests plus 3 staged tests passed; recorded on root authorization, not rerun by this audit.",
+  "unit_tests_passed": 16
+}

@@ -2,3 +2,5 @@ datasets
 pandas
 scikit-learn
 matplotlib
+numpy
+torch>=2.7
