@@ -1,0 +1,2 @@
+# Preserve audited CSV byte hashes across checkouts, including native CRLF rows.
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
