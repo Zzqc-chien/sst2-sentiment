@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "primary_endpoint": "final_epoch",
+  "epochs": 15,
+  "selection_seeds": [
+    42,
+    43,
+    44
+  ],
+  "missing_or_unevaluated_runs": [],
+  "canonical_predictions_directory": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/b_fixed15/canonical_preds",
+  "root_predictions_modified": false
+}

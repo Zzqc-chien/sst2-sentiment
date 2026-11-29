@@ -1,3 +1,22 @@
 __pycache__/
 .venv/
 .DS_Store
+# Model weights and delivery archives stay local and can be shared separately.
+*.pt
+*.pth
+*.ckpt
+*.zip
+
+# Historical study and smoke runs are retained locally.
+results/b/
+results/b_smoke/
+results/b_fixed15_smoke/
+
+# GitHub contains the fixed-15 reports, figures, summaries, and selected predictions.
+# Full run logs/predictions and the earlier ZIP inventory remain local.
+results/b_fixed15/runs/
+results/b_fixed15/previous_shared_outputs/
+results/b_fixed15/pipeline.log
+results/b_fixed15/PACKAGE_CONTENTS.md
+results/b_fixed15/delivery_manifest.json
+results/b_fixed15/diagnostics/temporal_gradients.csv

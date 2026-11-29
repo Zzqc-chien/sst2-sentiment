@@ -1,0 +1,113 @@
+{
+  "purpose": "Reconstruct unchanged baseline training to audit feature dimension, fitted parameter arrays, and solver iterations. Timings below are from this audit, not the original A run.",
+  "train_rows": 6920,
+  "validation_rows": 872,
+  "test_rows": 1821,
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "dimension": 18364,
+    "unigram_features": 7135,
+    "bigram_features": 11229,
+    "idf_statistics": 18364,
+    "train_nonzero_features": 149402,
+    "vectorization_seconds_this_audit": 0.18348423391580582
+  },
+  "candidates": [
+    {
+      "model": "nb",
+      "hyperparameter": "alpha",
+      "value": 0.1,
+      "validation_accuracy": 0.7958715596330275,
+      "fit_seconds_this_audit": 0.007688045967370272,
+      "actual_solver_iterations": null
+    },
+    {
+      "model": "nb",
+      "hyperparameter": "alpha",
+      "value": 0.5,
+      "validation_accuracy": 0.8096330275229358,
+      "fit_seconds_this_audit": 0.0018313080072402954,
+      "actual_solver_iterations": null
+    },
+    {
+      "model": "nb",
+      "hyperparameter": "alpha",
+      "value": 1.0,
+      "validation_accuracy": 0.8061926605504587,
+      "fit_seconds_this_audit": 0.0018766119610518217,
+      "actual_solver_iterations": null
+    },
+    {
+      "model": "lr",
+      "hyperparameter": "C",
+      "value": 0.1,
+      "validation_accuracy": 0.7385321100917431,
+      "fit_seconds_this_audit": 0.030238095903769135,
+      "actual_solver_iterations": [
+        11
+      ]
+    },
+    {
+      "model": "lr",
+      "hyperparameter": "C",
+      "value": 1.0,
+      "validation_accuracy": 0.7970183486238532,
+      "fit_seconds_this_audit": 0.04469599202275276,
+      "actual_solver_iterations": [
+        24
+      ]
+    },
+    {
+      "model": "lr",
+      "hyperparameter": "C",
+      "value": 10.0,
+      "validation_accuracy": 0.7970183486238532,
+      "fit_seconds_this_audit": 0.058979521971195936,
+      "actual_solver_iterations": [
+        33
+      ]
+    }
+  ],
+  "selected": {
+    "nb": {
+      "selected_hyperparameter_value": 0.5,
+      "validation_accuracy": 0.8096330275229358,
+      "test_accuracy": 0.8187808896210873,
+      "test_negation_accuracy": 0.77088948787062,
+      "matches_original_predictions": true,
+      "class_conditional_log_probabilities": 36728,
+      "class_log_priors": 2,
+      "prediction_probability_table_entries": 36730,
+      "independent_probability_degrees_of_freedom": 36727,
+      "test_negation_rows": 371
+    },
+    "lr": {
+      "selected_hyperparameter_value": 1.0,
+      "validation_accuracy": 0.7970183486238532,
+      "test_accuracy": 0.7968149368478857,
+      "test_negation_accuracy": 0.7574123989218329,
+      "matches_original_predictions": true,
+      "weight_coefficients": 18364,
+      "intercepts": 1,
+      "learned_classifier_parameters": 18365,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "actual_solver_iterations": [
+        24
+      ],
+      "test_negation_rows": 371
+    }
+  },
+  "environment": {
+    "python": "3.10.22",
+    "sklearn": "1.7.2",
+    "numpy": "1.24.4",
+    "cpu_threads": 4
+  },
+  "baseline_source_sha256": "e2a12d137da3f210926155b77d42cf607b448322934e77f415c37316ce617f92",
+  "negation_pattern": "\\b(not|no|never|nothing|none|nobody|neither|nor|cannot|without)\\b|n't"
+}

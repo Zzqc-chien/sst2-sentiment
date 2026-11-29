@@ -1,0 +1,121 @@
+{
+  "lstm_h128_d0": {
+    "dropout": 0.0,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "lstm_h128_d02": {
+    "dropout": 0.2,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "lstm_h128_d05": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "lstm_h128_d05_l1_1e-03": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 0.001,
+    "regularization": "l1"
+  },
+  "lstm_h128_d05_l1_1e-04": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 0.0001,
+    "regularization": "l1"
+  },
+  "lstm_h128_d05_l1_1e-05": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 1e-05,
+    "regularization": "l1"
+  },
+  "lstm_h128_d05_l1_1e-06": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 1e-06,
+    "regularization": "l1"
+  },
+  "lstm_h128_d05_l2_1e-03": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 0.001,
+    "regularization": "l2"
+  },
+  "lstm_h128_d05_l2_1e-04": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 0.0001,
+    "regularization": "l2"
+  },
+  "lstm_h128_d05_l2_1e-05": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 1e-05,
+    "regularization": "l2"
+  },
+  "lstm_h128_d05_l2_1e-06": {
+    "dropout": 0.5,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "reg_lambda": 1e-06,
+    "regularization": "l2"
+  },
+  "lstm_h256_d05": {
+    "dropout": 0.5,
+    "hidden_size": 256,
+    "kind": "lstm",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "lstm_h32_d05": {
+    "dropout": 0.5,
+    "hidden_size": 32,
+    "kind": "lstm",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "lstm_h512_d05": {
+    "dropout": 0.5,
+    "hidden_size": 512,
+    "kind": "lstm",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "lstm_h64_d05": {
+    "dropout": 0.5,
+    "hidden_size": 64,
+    "kind": "lstm",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "rnn_h128_d0": {
+    "dropout": 0.0,
+    "hidden_size": 128,
+    "kind": "rnn",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "rnn_h304_d0": {
+    "dropout": 0.0,
+    "hidden_size": 304,
+    "kind": "rnn",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  }
+}

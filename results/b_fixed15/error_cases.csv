@@ -1,0 +1,19 @@
+category,row_id,text,label,has_negation,pred_nb,pred_lr,pred_lstm,pred_rnn,pred_lstm_size_none
+lstm_right_both_baselines_wrong,176,"city by the sea is the cinematic equivalent of defensive driving : it 's careful , conscientious and makes no major mistakes .",1,True,0,0,1,0,0
+lstm_right_both_baselines_wrong,301,"this is n't a narrative film -- i do n't know if it 's possible to make a narrative film about september 11th , though i 'm sure some will try -- but it 's as close as anyone has dared to come .",1,True,0,0,1,1,0
+lstm_right_both_baselines_wrong,440,"though avary has done his best to make something out of ellis ' nothing novel , in the end , his rules is barely worth following .",0,True,1,1,0,0,0
+lstm_right_both_baselines_wrong,78,"this cuddly sequel to the 1999 hit is a little more visually polished , a little funnier , and a little more madcap .",1,False,0,0,1,0,1
+lstm_right_both_baselines_wrong,125,sucking all the ` classic ' out of robert louis stevenson 's treasure island and filling the void with sci-fi video game graphics and disney-fied adolescent angst ...,0,False,1,1,0,0,0
+lstm_right_both_baselines_wrong,127,despite some gulps the film is a fuzzy huggy .,1,False,0,0,1,1,1
+lstm_wrong_both_baselines_right,37,"all the performances are top notch and , once you get through the accents , all or nothing becomes an emotional , though still positive , wrench of a sit .",1,True,1,1,0,1,0
+lstm_wrong_both_baselines_right,59,"sluggishly directed by episodic tv veteran joe zwick , it 's a sitcom without the snap-crackle .",0,True,0,0,1,0,1
+lstm_wrong_both_baselines_right,86,"truth to tell , if you 've seen more than half-a-dozen horror films , there 's nothing here you have n't seen before .",0,True,0,0,1,1,1
+lstm_wrong_both_baselines_right,8,arnold 's jump from little screen to big will leave frowns on more than a few faces .,0,False,0,0,1,0,0
+lstm_wrong_both_baselines_right,9,"if this holiday movie is supposed to be a gift , somebody unwrapped it early , took out all the good stuff , and left behind the crap -lrb- literally -rrb- .",0,False,0,0,1,0,0
+lstm_wrong_both_baselines_right,10,"jason x has cheesy effects and a hoary plot , but its macabre , self-deprecating sense of humor makes up for a lot .",1,False,1,1,0,0,1
+all_three_wrong,16,"if your senses have n't been dulled by slasher films and gorefests , if you 're a connoisseur of psychological horror , this is your ticket .",1,True,0,0,0,0,0
+all_three_wrong,21,but what saves lives on the freeway does not necessarily make for persuasive viewing .,0,True,1,1,1,1,1
+all_three_wrong,52,"it represents better-than-average movie-making that does n't demand a dumb , distracted audience .",1,True,0,0,0,0,0
+all_three_wrong,7,the movie exists for its soccer action and its fine acting .,1,False,0,0,0,1,0
+all_three_wrong,19,those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .,0,False,1,1,1,1,1
+all_three_wrong,43,much monkeyfun for all .,1,False,0,0,0,1,0
