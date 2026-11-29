@@ -1,0 +1,1049 @@
+{
+  "study": "Validation-BCE stopping replay and lower embedding learning rates",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_policy": "Restore the strict validation-BCE best checkpoint observed before patience-3 stopping",
+  "across_lr_selection": "Higher mean selected-checkpoint validation accuracy, then lower mean selected validation BCE, then config ID",
+  "rule": {
+    "monitor": "val_loss",
+    "patience": 3,
+    "min_delta": 0.0,
+    "restore_best": true
+  },
+  "selection": {
+    "lr_selection": "higher mean accuracy at BCE-selected checkpoints, then lower mean selected BCE, then config id",
+    "per_run": [
+      {
+        "best_val_accuracy": 0.8153669724770642,
+        "best_val_loss": 0.4414092717914406,
+        "config_id": "emb_lr_1e-3",
+        "embedding_learning_rate": 0.001,
+        "seed": 42,
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.7970183486238532,
+        "best_val_loss": 0.45470917771715635,
+        "config_id": "emb_lr_1e-3",
+        "embedding_learning_rate": 0.001,
+        "seed": 43,
+        "selected_epoch": 2,
+        "stop_epoch": 5,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.7958715596330275,
+        "best_val_loss": 0.4424362204490452,
+        "config_id": "emb_lr_1e-3",
+        "embedding_learning_rate": 0.001,
+        "seed": 44,
+        "selected_epoch": 1,
+        "stop_epoch": 4,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.7970183486238532,
+        "best_val_loss": 0.4315083792450231,
+        "config_id": "emb_lr_3e-4",
+        "embedding_learning_rate": 0.0003,
+        "seed": 42,
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.8302752293577982,
+        "best_val_loss": 0.46475598899596327,
+        "config_id": "emb_lr_3e-4",
+        "embedding_learning_rate": 0.0003,
+        "seed": 43,
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.8073394495412844,
+        "best_val_loss": 0.43896186898607725,
+        "config_id": "emb_lr_3e-4",
+        "embedding_learning_rate": 0.0003,
+        "seed": 44,
+        "selected_epoch": 2,
+        "stop_epoch": 5,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.8084862385321101,
+        "best_val_loss": 0.41497430013954095,
+        "config_id": "emb_lr_1e-4",
+        "embedding_learning_rate": 0.0001,
+        "seed": 42,
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.8073394495412844,
+        "best_val_loss": 0.43537648008504043,
+        "config_id": "emb_lr_1e-4",
+        "embedding_learning_rate": 0.0001,
+        "seed": 43,
+        "selected_epoch": 5,
+        "stop_epoch": 8,
+        "stopped_early": true
+      },
+      {
+        "best_val_accuracy": 0.8107798165137615,
+        "best_val_loss": 0.4193138923120061,
+        "config_id": "emb_lr_1e-4",
+        "embedding_learning_rate": 0.0001,
+        "seed": 44,
+        "selected_epoch": 5,
+        "stop_epoch": 8,
+        "stopped_early": true
+      }
+    ],
+    "ranking": [
+      {
+        "config_id": "emb_lr_3e-4",
+        "n_runs": 3,
+        "selected_val_accuracy_mean": 0.8115443425076453,
+        "selected_val_loss_mean": 0.4450754124090212
+      },
+      {
+        "config_id": "emb_lr_1e-4",
+        "n_runs": 3,
+        "selected_val_accuracy_mean": 0.808868501529052,
+        "selected_val_loss_mean": 0.4232215575121958
+      },
+      {
+        "config_id": "emb_lr_1e-3",
+        "n_runs": 3,
+        "selected_val_accuracy_mean": 0.8027522935779816,
+        "selected_val_loss_mean": 0.44618488998588074
+      }
+    ],
+    "rule": {
+      "min_delta": 0.0,
+      "monitor": "val_loss",
+      "patience": 3,
+      "restore_best": true
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selected_config_id": "emb_lr_3e-4",
+    "test_used": false
+  },
+  "verification": {
+    "common_settings": {
+      "kind": "lstm",
+      "hidden_size": 128,
+      "embedding_dim": 300,
+      "dropout": 0.5,
+      "pooling": "last",
+      "embedding_source": "glove",
+      "trainable_embeddings": true,
+      "regularization": "none",
+      "reg_lambda": 0.0,
+      "learning_rate": 0.001,
+      "max_epochs": 15,
+      "early_stopping": false,
+      "primary_endpoint": "final_epoch",
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+      "batch_size": 64,
+      "optimizer": "Adam",
+      "optimizer_weight_decay": 0.0,
+      "clip_grad_norm": 1.0,
+      "vocab_size": 7142,
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+      "vocab_min_freq": 2,
+      "max_vocab": 20000,
+      "max_length": 128,
+      "effective_rows": {
+        "train": 6920,
+        "validation": 872
+      },
+      "data_sha256": {
+        "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+        "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+        "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+      },
+      "device": "cuda",
+      "num_threads": 4,
+      "num_layers": 1,
+      "bidirectional": false
+    },
+    "runs_verified": 9,
+    "matching_initial_weights_per_seed": true,
+    "epoch_checkpoints_verified": 135,
+    "effective_optimizer_groups_verified": true,
+    "hardware": {
+      "environment": {
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "device": "cuda",
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "num_threads": 4,
+        "packages": {
+          "numpy": "1.24.4",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "torch": "2.7.1+cu128"
+        },
+        "platform": "Linux-7.0.14-555-g6247fe22-coreweave-amd64-x86_64-with-glibc2.35",
+        "python": "3.10.22",
+        "torch_cuda_version": "12.8"
+      },
+      "execution": {
+        "device": "cuda",
+        "hostname": "slurm-rtxp6000-195-065",
+        "num_threads": 4,
+        "qos": "rtx-intern",
+        "slurm_job_id": "1949426",
+        "slurm_step_id": "70"
+      }
+    },
+    "validation_only_ranking_verified": [
+      {
+        "config_id": "emb_lr_3e-4",
+        "n_runs": 3,
+        "selected_val_loss_mean": 0.4450754124090212,
+        "selected_val_accuracy_mean": 0.8115443425076453
+      },
+      {
+        "config_id": "emb_lr_1e-4",
+        "n_runs": 3,
+        "selected_val_loss_mean": 0.4232215575121958,
+        "selected_val_accuracy_mean": 0.808868501529052
+      },
+      {
+        "config_id": "emb_lr_1e-3",
+        "n_runs": 3,
+        "selected_val_loss_mean": 0.44618488998588074,
+        "selected_val_accuracy_mean": 0.8027522935779816
+      }
+    ]
+  },
+  "summary": [
+    {
+      "config_id": "emb_lr_1e-3",
+      "embedding_learning_rate": 0.001,
+      "n_runs": 3,
+      "selected_epochs": "3;2;1",
+      "stop_epochs": "6;5;4",
+      "fixed15_checkpoint_epoch_mean": 15,
+      "fixed15_checkpoint_epoch_std": 0.0,
+      "fixed15_train_accuracy_mean": 0.9973988439306358,
+      "fixed15_train_accuracy_std": 0.0037793921475786072,
+      "fixed15_train_loss_mean": 0.009168637658447845,
+      "fixed15_train_loss_std": 0.013563270022046516,
+      "fixed15_val_accuracy_mean": 0.797782874617737,
+      "fixed15_val_accuracy_std": 0.004634692527898342,
+      "fixed15_val_loss_mean": 1.5848516849202847,
+      "fixed15_val_loss_std": 0.14119480162646184,
+      "fixed15_test_accuracy_mean": 0.8063335163829398,
+      "fixed15_test_accuracy_std": 0.00624518473704264,
+      "fixed15_test_loss_mean": 1.4741959171200898,
+      "fixed15_test_loss_std": 0.1332398526092455,
+      "fixed15_test_negation_accuracy_mean": 0.7681940700808625,
+      "fixed15_test_negation_accuracy_std": 0.01886792452830186,
+      "fixed15_test_no_negation_accuracy_mean": 0.8160919540229885,
+      "fixed15_test_no_negation_accuracy_std": 0.00625777360405347,
+      "early_stop_checkpoint_epoch_mean": 2,
+      "early_stop_checkpoint_epoch_std": 1.0,
+      "early_stop_train_accuracy_mean": 0.8890655105973025,
+      "early_stop_train_accuracy_std": 0.051326081207248464,
+      "early_stop_train_loss_mean": 0.2871447949740239,
+      "early_stop_train_loss_std": 0.1068391132756403,
+      "early_stop_val_accuracy_mean": 0.8027522935779816,
+      "early_stop_val_accuracy_std": 0.010939669741020043,
+      "early_stop_val_loss_mean": 0.44618488998588074,
+      "early_stop_val_loss_std": 0.0074000855995401274,
+      "early_stop_test_accuracy_mean": 0.8081640124473732,
+      "early_stop_test_accuracy_std": 0.023429634576312225,
+      "early_stop_test_loss_mean": 0.42694114918632864,
+      "early_stop_test_loss_std": 0.031621258238595545,
+      "early_stop_test_negation_accuracy_mean": 0.7439353099730458,
+      "early_stop_test_negation_accuracy_std": 0.025712646938462147,
+      "early_stop_test_no_negation_accuracy_mean": 0.8245977011494253,
+      "early_stop_test_no_negation_accuracy_std": 0.023813917266354335,
+      "actual_train_seconds_mean": 10.489741448992087,
+      "actual_train_seconds_std": 0.3527618692254572
+    },
+    {
+      "config_id": "emb_lr_3e-4",
+      "embedding_learning_rate": 0.0003,
+      "n_runs": 3,
+      "selected_epochs": "3;4;2",
+      "stop_epochs": "6;7;5",
+      "fixed15_checkpoint_epoch_mean": 15,
+      "fixed15_checkpoint_epoch_std": 0.0,
+      "fixed15_train_accuracy_mean": 0.9990366088631984,
+      "fixed15_train_accuracy_std": 0.0007415609016542165,
+      "fixed15_train_loss_mean": 0.004300714954949183,
+      "fixed15_train_loss_std": 0.003203476214477778,
+      "fixed15_val_accuracy_mean": 0.8054281345565749,
+      "fixed15_val_accuracy_std": 0.0036864108413581557,
+      "fixed15_val_loss_mean": 1.353831423896533,
+      "fixed15_val_loss_std": 0.09713138027063631,
+      "fixed15_test_accuracy_mean": 0.8231740801757276,
+      "fixed15_test_accuracy_std": 0.0021965952773201347,
+      "fixed15_test_loss_mean": 1.1681624225223324,
+      "fixed15_test_loss_std": 0.08337199420694101,
+      "fixed15_test_negation_accuracy_mean": 0.7924528301886793,
+      "fixed15_test_negation_accuracy_std": 0.010781671159029671,
+      "fixed15_test_no_negation_accuracy_mean": 0.8310344827586207,
+      "fixed15_test_no_negation_accuracy_std": 0.0027586206896551557,
+      "early_stop_checkpoint_epoch_mean": 3,
+      "early_stop_checkpoint_epoch_std": 1.0,
+      "early_stop_train_accuracy_mean": 0.8885356454720617,
+      "early_stop_train_accuracy_std": 0.030259416289148033,
+      "early_stop_train_loss_mean": 0.2853499138860574,
+      "early_stop_train_loss_std": 0.07313048891738612,
+      "early_stop_val_accuracy_mean": 0.8115443425076453,
+      "early_stop_val_accuracy_std": 0.01702251076315926,
+      "early_stop_val_loss_mean": 0.4450754124090212,
+      "early_stop_val_loss_std": 0.017446559787702237,
+      "early_stop_test_accuracy_mean": 0.8173164927695405,
+      "early_stop_test_accuracy_std": 0.0035729857763030027,
+      "early_stop_test_loss_mean": 0.4265988238364507,
+      "early_stop_test_loss_std": 0.031747458112534065,
+      "early_stop_test_negation_accuracy_mean": 0.766397124887691,
+      "early_stop_test_negation_accuracy_std": 0.028312580874373276,
+      "early_stop_test_no_negation_accuracy_mean": 0.8303448275862069,
+      "early_stop_test_no_negation_accuracy_std": 0.006650793628270978,
+      "actual_train_seconds_mean": 10.431705175345996,
+      "actual_train_seconds_std": 0.04485368892138823
+    },
+    {
+      "config_id": "emb_lr_1e-4",
+      "embedding_learning_rate": 0.0001,
+      "n_runs": 3,
+      "selected_epochs": "4;5;5",
+      "stop_epochs": "7;8;8",
+      "fixed15_checkpoint_epoch_mean": 15,
+      "fixed15_checkpoint_epoch_std": 0.0,
+      "fixed15_train_accuracy_mean": 0.9969653179190752,
+      "fixed15_train_accuracy_std": 0.0012346826221556867,
+      "fixed15_train_loss_mean": 0.012039024244735075,
+      "fixed15_train_loss_std": 0.003712417870746669,
+      "fixed15_val_accuracy_mean": 0.8065749235474006,
+      "fixed15_val_accuracy_std": 0.006620989325569095,
+      "fixed15_val_loss_mean": 1.1493020655547443,
+      "fixed15_val_loss_std": 0.05835138400493551,
+      "fixed15_test_accuracy_mean": 0.8198791872597474,
+      "fixed15_test_accuracy_std": 0.002853460967988217,
+      "fixed15_test_loss_mean": 1.0408922415741542,
+      "fixed15_test_loss_std": 0.033772858775963074,
+      "fixed15_test_negation_accuracy_mean": 0.7861635220125787,
+      "fixed15_test_negation_accuracy_std": 0.010893401305464658,
+      "fixed15_test_no_negation_accuracy_mean": 0.8285057471264368,
+      "fixed15_test_no_negation_accuracy_std": 0.0014356317237697513,
+      "early_stop_checkpoint_epoch_mean": 4.666666666666667,
+      "early_stop_checkpoint_epoch_std": 0.5773502691896257,
+      "early_stop_train_accuracy_mean": 0.8938342967244701,
+      "early_stop_train_accuracy_std": 0.01430879098058892,
+      "early_stop_train_loss_mean": 0.2597865579100702,
+      "early_stop_train_loss_std": 0.02773535909226136,
+      "early_stop_val_accuracy_mean": 0.808868501529052,
+      "early_stop_val_accuracy_std": 0.001751749118866919,
+      "early_stop_val_loss_mean": 0.4232215575121958,
+      "early_stop_val_loss_std": 0.01074777289114892,
+      "early_stop_test_accuracy_mean": 0.8178656415888707,
+      "early_stop_test_accuracy_std": 0.0016776773549170478,
+      "early_stop_test_loss_mean": 0.3991740730553784,
+      "early_stop_test_loss_std": 0.016744023020997152,
+      "early_stop_test_negation_accuracy_mean": 0.7789757412398922,
+      "early_stop_test_negation_accuracy_std": 0.00933720111896966,
+      "early_stop_test_no_negation_accuracy_mean": 0.827816091954023,
+      "early_stop_test_no_negation_accuracy_std": 0.0015926903977644751,
+      "actual_train_seconds_mean": 10.465451343673825,
+      "actual_train_seconds_std": 0.052630426346010686
+    }
+  ],
+  "endpoint_summary": [
+    {
+      "config_id": "emb_lr_1e-3",
+      "embedding_learning_rate": 0.001,
+      "endpoint": "fixed15",
+      "n_runs": 3,
+      "checkpoint_epoch_mean": 15,
+      "checkpoint_epoch_std": 0.0,
+      "train_accuracy_mean": 0.9973988439306358,
+      "train_accuracy_std": 0.0037793921475786072,
+      "train_loss_mean": 0.009168637658447845,
+      "train_loss_std": 0.013563270022046516,
+      "val_accuracy_mean": 0.797782874617737,
+      "val_accuracy_std": 0.004634692527898342,
+      "val_loss_mean": 1.5848516849202847,
+      "val_loss_std": 0.14119480162646184,
+      "test_accuracy_mean": 0.8063335163829398,
+      "test_accuracy_std": 0.00624518473704264,
+      "test_loss_mean": 1.4741959171200898,
+      "test_loss_std": 0.1332398526092455,
+      "test_negation_accuracy_mean": 0.7681940700808625,
+      "test_negation_accuracy_std": 0.01886792452830186,
+      "test_no_negation_accuracy_mean": 0.8160919540229885,
+      "test_no_negation_accuracy_std": 0.00625777360405347
+    },
+    {
+      "config_id": "emb_lr_1e-3",
+      "embedding_learning_rate": 0.001,
+      "endpoint": "early_stop",
+      "n_runs": 3,
+      "checkpoint_epoch_mean": 2,
+      "checkpoint_epoch_std": 1.0,
+      "train_accuracy_mean": 0.8890655105973025,
+      "train_accuracy_std": 0.051326081207248464,
+      "train_loss_mean": 0.2871447949740239,
+      "train_loss_std": 0.1068391132756403,
+      "val_accuracy_mean": 0.8027522935779816,
+      "val_accuracy_std": 0.010939669741020043,
+      "val_loss_mean": 0.44618488998588074,
+      "val_loss_std": 0.0074000855995401274,
+      "test_accuracy_mean": 0.8081640124473732,
+      "test_accuracy_std": 0.023429634576312225,
+      "test_loss_mean": 0.42694114918632864,
+      "test_loss_std": 0.031621258238595545,
+      "test_negation_accuracy_mean": 0.7439353099730458,
+      "test_negation_accuracy_std": 0.025712646938462147,
+      "test_no_negation_accuracy_mean": 0.8245977011494253,
+      "test_no_negation_accuracy_std": 0.023813917266354335
+    },
+    {
+      "config_id": "emb_lr_3e-4",
+      "embedding_learning_rate": 0.0003,
+      "endpoint": "fixed15",
+      "n_runs": 3,
+      "checkpoint_epoch_mean": 15,
+      "checkpoint_epoch_std": 0.0,
+      "train_accuracy_mean": 0.9990366088631984,
+      "train_accuracy_std": 0.0007415609016542165,
+      "train_loss_mean": 0.004300714954949183,
+      "train_loss_std": 0.003203476214477778,
+      "val_accuracy_mean": 0.8054281345565749,
+      "val_accuracy_std": 0.0036864108413581557,
+      "val_loss_mean": 1.353831423896533,
+      "val_loss_std": 0.09713138027063631,
+      "test_accuracy_mean": 0.8231740801757276,
+      "test_accuracy_std": 0.0021965952773201347,
+      "test_loss_mean": 1.1681624225223324,
+      "test_loss_std": 0.08337199420694101,
+      "test_negation_accuracy_mean": 0.7924528301886793,
+      "test_negation_accuracy_std": 0.010781671159029671,
+      "test_no_negation_accuracy_mean": 0.8310344827586207,
+      "test_no_negation_accuracy_std": 0.0027586206896551557
+    },
+    {
+      "config_id": "emb_lr_3e-4",
+      "embedding_learning_rate": 0.0003,
+      "endpoint": "early_stop",
+      "n_runs": 3,
+      "checkpoint_epoch_mean": 3,
+      "checkpoint_epoch_std": 1.0,
+      "train_accuracy_mean": 0.8885356454720617,
+      "train_accuracy_std": 0.030259416289148033,
+      "train_loss_mean": 0.2853499138860574,
+      "train_loss_std": 0.07313048891738612,
+      "val_accuracy_mean": 0.8115443425076453,
+      "val_accuracy_std": 0.01702251076315926,
+      "val_loss_mean": 0.4450754124090212,
+      "val_loss_std": 0.017446559787702237,
+      "test_accuracy_mean": 0.8173164927695405,
+      "test_accuracy_std": 0.0035729857763030027,
+      "test_loss_mean": 0.4265988238364507,
+      "test_loss_std": 0.031747458112534065,
+      "test_negation_accuracy_mean": 0.766397124887691,
+      "test_negation_accuracy_std": 0.028312580874373276,
+      "test_no_negation_accuracy_mean": 0.8303448275862069,
+      "test_no_negation_accuracy_std": 0.006650793628270978
+    },
+    {
+      "config_id": "emb_lr_1e-4",
+      "embedding_learning_rate": 0.0001,
+      "endpoint": "fixed15",
+      "n_runs": 3,
+      "checkpoint_epoch_mean": 15,
+      "checkpoint_epoch_std": 0.0,
+      "train_accuracy_mean": 0.9969653179190752,
+      "train_accuracy_std": 0.0012346826221556867,
+      "train_loss_mean": 0.012039024244735075,
+      "train_loss_std": 0.003712417870746669,
+      "val_accuracy_mean": 0.8065749235474006,
+      "val_accuracy_std": 0.006620989325569095,
+      "val_loss_mean": 1.1493020655547443,
+      "val_loss_std": 0.05835138400493551,
+      "test_accuracy_mean": 0.8198791872597474,
+      "test_accuracy_std": 0.002853460967988217,
+      "test_loss_mean": 1.0408922415741542,
+      "test_loss_std": 0.033772858775963074,
+      "test_negation_accuracy_mean": 0.7861635220125787,
+      "test_negation_accuracy_std": 0.010893401305464658,
+      "test_no_negation_accuracy_mean": 0.8285057471264368,
+      "test_no_negation_accuracy_std": 0.0014356317237697513
+    },
+    {
+      "config_id": "emb_lr_1e-4",
+      "embedding_learning_rate": 0.0001,
+      "endpoint": "early_stop",
+      "n_runs": 3,
+      "checkpoint_epoch_mean": 4.666666666666667,
+      "checkpoint_epoch_std": 0.5773502691896257,
+      "train_accuracy_mean": 0.8938342967244701,
+      "train_accuracy_std": 0.01430879098058892,
+      "train_loss_mean": 0.2597865579100702,
+      "train_loss_std": 0.02773535909226136,
+      "val_accuracy_mean": 0.808868501529052,
+      "val_accuracy_std": 0.001751749118866919,
+      "val_loss_mean": 0.4232215575121958,
+      "val_loss_std": 0.01074777289114892,
+      "test_accuracy_mean": 0.8178656415888707,
+      "test_accuracy_std": 0.0016776773549170478,
+      "test_loss_mean": 0.3991740730553784,
+      "test_loss_std": 0.016744023020997152,
+      "test_negation_accuracy_mean": 0.7789757412398922,
+      "test_negation_accuracy_std": 0.00933720111896966,
+      "test_no_negation_accuracy_mean": 0.827816091954023,
+      "test_no_negation_accuracy_std": 0.0015926903977644751
+    }
+  ],
+  "paired_seed_effects": [
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-3",
+      "seed": 42,
+      "val_accuracy_difference_pp": 1.2614678899082632,
+      "test_accuracy_difference_pp": 2.5809994508511847,
+      "val_loss_difference": -1.1549432704208094,
+      "test_loss_difference": -1.1741816331108215
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-3",
+      "seed": 43,
+      "val_accuracy_difference_pp": 0.0,
+      "test_accuracy_difference_pp": -1.75727622185613,
+      "val_loss_difference": -0.9835490108629978,
+      "test_loss_difference": -0.8673638234355828
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-3",
+      "seed": 44,
+      "val_accuracy_difference_pp": 0.2293577981651307,
+      "test_accuracy_difference_pp": -0.2745744096650182,
+      "val_loss_difference": -1.2775081035194047,
+      "test_loss_difference": -1.1002188472548793
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_3e-4",
+      "seed": 42,
+      "val_accuracy_difference_pp": -0.6880733944954143,
+      "test_accuracy_difference_pp": 0.0,
+      "val_loss_difference": -0.9781157467343391,
+      "test_loss_difference": -0.8270196707807747
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_3e-4",
+      "seed": 43,
+      "val_accuracy_difference_pp": 2.064220183486243,
+      "test_accuracy_difference_pp": -0.6040637012630357,
+      "val_loss_difference": -0.7769182636103499,
+      "test_loss_difference": -0.6128846987599137
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_3e-4",
+      "seed": 44,
+      "val_accuracy_difference_pp": 0.4587155963302836,
+      "test_accuracy_difference_pp": -1.1532125205930832,
+      "val_loss_difference": -0.9712340241178461,
+      "test_loss_difference": -0.7847864265169566
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-4",
+      "seed": 42,
+      "val_accuracy_difference_pp": 0.5733944954128489,
+      "test_accuracy_difference_pp": -0.38440417353101664,
+      "val_loss_difference": -0.8015914444529681,
+      "test_loss_difference": -0.6832402730498714
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-4",
+      "seed": 43,
+      "val_accuracy_difference_pp": 0.4587155963302836,
+      "test_accuracy_difference_pp": 0.0,
+      "val_loss_difference": -0.6768904935329334,
+      "test_loss_difference": -0.594575457491762
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-4",
+      "seed": 44,
+      "val_accuracy_difference_pp": -0.34403669724769603,
+      "test_accuracy_difference_pp": -0.21965952773201902,
+      "val_loss_difference": -0.6997595861417438,
+      "test_loss_difference": -0.6473387750146942
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_fixed15",
+      "seed": 42,
+      "val_accuracy_difference_pp": 0.11467889908257645,
+      "test_accuracy_difference_pp": 1.6474464579901205,
+      "val_loss_difference": -0.18672841623288772,
+      "test_loss_difference": -0.34343618825528077
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_fixed15",
+      "seed": 43,
+      "val_accuracy_difference_pp": 1.261467889908252,
+      "test_accuracy_difference_pp": 2.196595277320146,
+      "val_loss_difference": -0.19658393597384105,
+      "test_loss_difference": -0.24921593516819573
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_fixed15",
+      "seed": 44,
+      "val_accuracy_difference_pp": 0.917431192660545,
+      "test_accuracy_difference_pp": 1.2081274025260824,
+      "val_loss_difference": -0.3097484308645264,
+      "test_loss_difference": -0.32544836036979596
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_early_stop",
+      "seed": 42,
+      "val_accuracy_difference_pp": -1.834862385321101,
+      "test_accuracy_difference_pp": -0.9335529928610642,
+      "val_loss_difference": -0.009900892546417517,
+      "test_loss_difference": 0.003725774074765986
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_early_stop",
+      "seed": 43,
+      "val_accuracy_difference_pp": 3.325688073394495,
+      "test_accuracy_difference_pp": 3.34980779791324,
+      "val_loss_difference": 0.01004681127880691,
+      "test_loss_difference": 0.005263189507473398
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_early_stop",
+      "seed": 44,
+      "val_accuracy_difference_pp": 1.1467889908256979,
+      "test_accuracy_difference_pp": 0.32948929159801743,
+      "val_loss_difference": -0.0034743514629679284,
+      "test_loss_difference": -0.01001593963187325
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_fixed15",
+      "seed": 42,
+      "val_accuracy_difference_pp": 0.0,
+      "test_accuracy_difference_pp": 1.8671059857221284,
+      "val_loss_difference": -0.3797867976197409,
+      "test_loss_difference": -0.48827196882688884
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_fixed15",
+      "seed": 43,
+      "val_accuracy_difference_pp": 0.5733944954128378,
+      "test_accuracy_difference_pp": 1.7023613399231197,
+      "val_loss_difference": -0.3259912149621804,
+      "test_loss_difference": -0.30920923810159695
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_fixed15",
+      "seed": 44,
+      "val_accuracy_difference_pp": 2.0642201834862317,
+      "test_accuracy_difference_pp": 0.49423393739703725,
+      "val_loss_difference": -0.6008708455146998,
+      "test_loss_difference": -0.5024298197093211
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_early_stop",
+      "seed": 42,
+      "val_accuracy_difference_pp": -0.6880733944954143,
+      "test_accuracy_difference_pp": -1.098297638660073,
+      "val_loss_difference": -0.026434971651899675,
+      "test_loss_difference": 0.0026693912340611248
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_early_stop",
+      "seed": 43,
+      "val_accuracy_difference_pp": 1.0321100917431214,
+      "test_accuracy_difference_pp": 3.4596375617792496,
+      "val_loss_difference": -0.019332697632115925,
+      "test_loss_difference": -0.03642087215777612
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_early_stop",
+      "seed": 44,
+      "val_accuracy_difference_pp": 1.490825688073405,
+      "test_accuracy_difference_pp": 0.5491488193300365,
+      "val_loss_difference": -0.023122328137039072,
+      "test_loss_difference": -0.049549747469135874
+    }
+  ],
+  "effects": [
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-3",
+      "control_config": "emb_lr_1e-3",
+      "control_endpoint": "fixed15",
+      "treatment_config": "emb_lr_1e-3",
+      "treatment_endpoint": "early_stop",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.49694189602446465,
+      "val_accuracy_difference_pp_std": 0.6719570271883438,
+      "test_accuracy_difference_pp_mean": 0.18304960644334548,
+      "test_accuracy_difference_pp_std": 2.20504506942384,
+      "val_loss_difference_mean": -1.138666794934404,
+      "val_loss_difference_std": 0.1476539189440604,
+      "test_loss_difference_mean": -1.0472547679337612,
+      "test_loss_difference_std": 0.1601192910215006
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_3e-4",
+      "control_config": "emb_lr_3e-4",
+      "control_endpoint": "fixed15",
+      "treatment_config": "emb_lr_3e-4",
+      "treatment_endpoint": "early_stop",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.6116207951070374,
+      "val_accuracy_difference_pp_std": 1.38250315902333,
+      "test_accuracy_difference_pp_mean": -0.5857587406187063,
+      "test_accuracy_difference_pp_std": 0.5768241353318235,
+      "val_loss_difference_mean": -0.9087560114875117,
+      "val_loss_difference_std": 0.11422667530193703,
+      "test_loss_difference_mean": -0.7415635986858816,
+      "test_loss_difference_std": 0.11342224735421085
+    },
+    {
+      "effect": "early_stop_minus_fixed15_at_emb_lr_1e-4",
+      "control_config": "emb_lr_1e-4",
+      "control_endpoint": "fixed15",
+      "treatment_config": "emb_lr_1e-4",
+      "treatment_endpoint": "early_stop",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.22935779816514548,
+      "val_accuracy_difference_pp_std": 0.4998737320574143,
+      "test_accuracy_difference_pp_mean": -0.20135456708767854,
+      "test_accuracy_difference_pp_std": 0.19285472730830097,
+      "val_loss_difference_mean": -0.7260805080425484,
+      "val_loss_difference_std": 0.06638655727910148,
+      "test_loss_difference_mean": -0.6417181685187758,
+      "test_loss_difference_std": 0.044598831739462205
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_fixed15",
+      "control_config": "emb_lr_1e-3",
+      "control_endpoint": "fixed15",
+      "treatment_config": "emb_lr_3e-4",
+      "treatment_endpoint": "fixed15",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.7645259938837912,
+      "val_accuracy_difference_pp_std": 0.5884864036062871,
+      "test_accuracy_difference_pp_mean": 1.6840563792787828,
+      "test_accuracy_difference_pp_std": 0.49524983556538876,
+      "val_loss_difference_mean": -0.23102026102375173,
+      "val_loss_difference_std": 0.068358440314269,
+      "test_loss_difference_mean": -0.30603349459775747,
+      "test_loss_difference_std": 0.05002066355675715
+    },
+    {
+      "effect": "emb_lr_3e-4_minus_1e-3_at_early_stop",
+      "control_config": "emb_lr_1e-3",
+      "control_endpoint": "early_stop",
+      "treatment_config": "emb_lr_3e-4",
+      "treatment_endpoint": "early_stop",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.879204892966364,
+      "val_accuracy_difference_pp_std": 2.590660378418567,
+      "test_accuracy_difference_pp_mean": 0.9152480322167311,
+      "test_accuracy_difference_pp_std": 2.2009384118243935,
+      "val_loss_difference_mean": -0.0011094775768595115,
+      "val_loss_difference_std": 0.010181954299033976,
+      "test_loss_difference_mean": -0.0003423253498779551,
+      "test_loss_difference_std": 0.008412789163577038
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_fixed15",
+      "control_config": "emb_lr_1e-3",
+      "control_endpoint": "fixed15",
+      "treatment_config": "emb_lr_1e-4",
+      "treatment_endpoint": "fixed15",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.8792048929663565,
+      "val_accuracy_difference_pp_std": 1.065547390272654,
+      "test_accuracy_difference_pp_mean": 1.3545670876807618,
+      "test_accuracy_difference_pp_std": 0.7496099296885671,
+      "val_loss_difference_mean": -0.4355496193655404,
+      "val_loss_difference_std": 0.14567711570443295,
+      "test_loss_difference_mean": -0.43330367554593563,
+      "test_loss_difference_std": 0.10770182560603354
+    },
+    {
+      "effect": "emb_lr_1e-4_minus_1e-3_at_early_stop",
+      "control_config": "emb_lr_1e-3",
+      "control_endpoint": "early_stop",
+      "treatment_config": "emb_lr_1e-4",
+      "treatment_endpoint": "early_stop",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.6116207951070374,
+      "val_accuracy_difference_pp_std": 1.148698715697002,
+      "test_accuracy_difference_pp_mean": 0.9701629141497378,
+      "test_accuracy_difference_pp_std": 2.307949950470894,
+      "val_loss_difference_mean": -0.02296333247368489,
+      "val_loss_difference_std": 0.003553805534739891,
+      "test_loss_difference_mean": -0.02776707613095029,
+      "test_loss_difference_std": 0.027163868483361525
+    }
+  ],
+  "protocol": {
+    "comparison_endpoint": "epoch 15",
+    "configurations": {
+      "emb_lr_1e-3": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_learning_rate": 0.001,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 128,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "save_every_epoch": true,
+        "trainable_embeddings": true
+      },
+      "emb_lr_1e-4": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_learning_rate": 0.0001,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 128,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "save_every_epoch": true,
+        "trainable_embeddings": true
+      },
+      "emb_lr_3e-4": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_learning_rate": 0.0003,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 128,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "save_every_epoch": true,
+        "trainable_embeddings": true
+      }
+    },
+    "created_at_utc": "2026-11-29T01:03:25.171250+00:00",
+    "early_stop_rule": {
+      "min_delta": 0.0,
+      "monitor": "val_loss",
+      "patience": 3,
+      "restore_best": true,
+      "ties": "earliest epoch"
+    },
+    "execution": {
+      "device": "cuda",
+      "hostname": "slurm-rtxp6000-195-065",
+      "num_threads": 4,
+      "qos": "rtx-intern",
+      "slurm_job_id": "1949426",
+      "slurm_step_id": "70"
+    },
+    "fixed": {
+      "batch_size": 64,
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "encoder_classifier_learning_rate": 0.001,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "max_epochs": 15,
+      "max_length": 128,
+      "max_vocab": 20000,
+      "pooling": "last",
+      "regularization": "none",
+      "trainable_embeddings": true,
+      "vocab_min_freq": 2
+    },
+    "limitations": "Three seeds on a repeatedly used test set; exploratory model-development analysis. Full trajectories allow policy replay because there is no future-dependent LR schedule or training intervention.",
+    "lr_selection": "higher mean validation accuracy at BCE-selected checkpoints, then lower mean validation BCE, then config id",
+    "primary_endpoint": "replayed validation early stopping",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "study": "GloVe 6B 300d embedding learning rate and validation-BCE early stopping",
+    "test_policy": "Write all stopping and LR decisions before evaluating any checkpoint on test. Per-epoch test curves are descriptive and never select epochs or LR.",
+    "training_execution": "Train all 15 epochs and save each checkpoint; replay the fixed stopping policy on the validation prefix. No actual stopping-time or compute-saving claim."
+  },
+  "run_source_sha256": {
+    "emb_lr_1e-3_seed42": {
+      "config.json": "f9826d84634777c78e85e8ff29a65bb817e5a7028f849b36bf117465dc57cb02",
+      "metrics.json": "e070fe5d7bc8cb21c1be159906b63d277ac66bbdad218b083174e76ae2ac8dab",
+      "history.csv": "e5a607def061eb89ef0e9a87a04d325d5affde6e6d243a12774276fb16a55354",
+      "epoch_test_metrics.csv": "0413752ef4a036eea2e9ac29f2cc564eee955a0ba2c82ee2d223d65e3b4910d5"
+    },
+    "emb_lr_1e-3_seed43": {
+      "config.json": "5783373becb5eb75cd1cbd357abd3ad25d66ebbf17aea11a9258c36160833c0c",
+      "metrics.json": "f6672c2be5b850154e46114fd71d4577be1cb06c4791c08db3caeb49154948ed",
+      "history.csv": "b79850384c1c5eb3b9efc19dcd234c150623b4dfc24d639dbf501c2e15611551",
+      "epoch_test_metrics.csv": "cdee0d262001c6924568ea59047f46c223f72144bfe580e531d4db16ff5a7bb5"
+    },
+    "emb_lr_1e-3_seed44": {
+      "config.json": "683333e7990169ebe3eddf6cdf8592a88f25c496893c540e3b13eaaa8c6f0625",
+      "metrics.json": "05a2a4f36524a3d81954db5966f5dc0243b4dee9eccece778a5053f0c78b4b3a",
+      "history.csv": "6e233c79e1674754db9e9a10a86d0d54b3da14d883c31810ebea2a496e217ca1",
+      "epoch_test_metrics.csv": "51fab6da936192bdcd2526a71b811f4e7b4edabf51b5f4308d334820aab3be35"
+    },
+    "emb_lr_3e-4_seed42": {
+      "config.json": "daed8223a1df504ef037a78642f05b18d8b07612d2499c66121bd1f6478b9b16",
+      "metrics.json": "972f2751bd0d887848e0cf22fee308d2e0b7788cfb38501f210949efb293142e",
+      "history.csv": "882ba241dd06548912cf487887e444746a43bdee048c034b1f21b567f92f9596",
+      "epoch_test_metrics.csv": "2bfccd6275225d47a0a6a0c4ddc7ff65b56871befde357d94c6cccde5209ef13"
+    },
+    "emb_lr_3e-4_seed43": {
+      "config.json": "b590aecb72f02d776afec24b9a76660b3fbca9f1f6236d30fd7845295f8f5a4c",
+      "metrics.json": "887176636a8e9604f0da7a56e831894fa8eb4b2c93bfb223f1cfb1d99e2987df",
+      "history.csv": "7841cc2e7198db2faa06ec0cdcf1a13f79931a1470746ecdfa79007da42e8f36",
+      "epoch_test_metrics.csv": "d3e8115502f126ca040eafab2a34d159f32a43887eea8d78c2a4e4f7a3bd4ce5"
+    },
+    "emb_lr_3e-4_seed44": {
+      "config.json": "827531a6b6630e8ad152d42e5f0079436cededf92bf1e2f4db8b112b4dadb630",
+      "metrics.json": "57cf8bf011f6667a2d74102f764b92f40f108ff474bc9acec426bf61799c49c3",
+      "history.csv": "f44aef1ddba08ffe8ed0730461c4ee880a6a1dce43c01e725f7cb48be3e9dd99",
+      "epoch_test_metrics.csv": "a5d0932a3ef83f372329114c8cce2fe88b9092445e4829e259cdc5b1041a422d"
+    },
+    "emb_lr_1e-4_seed42": {
+      "config.json": "078c8dadc54c6f553b6740f4af750f26e226347e9dbfcf9bcbe32e56fec941cb",
+      "metrics.json": "74fbdfeb4d7e523c26aed58b6902dfce40ed927e3fe80c821b3ca8958ce88db5",
+      "history.csv": "df09faeec6fe691fe2d31b53857349e9dee4216d26a288e7e8e44c230061245b",
+      "epoch_test_metrics.csv": "8e178cd03fcdce684ab5b12ff9158a8b8b1bf11ecac6973f37b263569dc78e37"
+    },
+    "emb_lr_1e-4_seed43": {
+      "config.json": "0126770840ca7622f932bc7ab3d6fe4d6ca564b2609827dce601373efe339285",
+      "metrics.json": "8e2218f4a96a7135be5274b2c3aafbbba0b2b33126aeafaa23bfdaaa29ea63c2",
+      "history.csv": "05da1113e9eafc14ef35a08406ea2fdc8504882ffa82508dbbf627522178d364",
+      "epoch_test_metrics.csv": "fb5d68da575f9a4958b78dcdb93cd09be4a71c65f037af592bd3c39a0bdaf823"
+    },
+    "emb_lr_1e-4_seed44": {
+      "config.json": "87f1933bf2446175e252638a03ec4b2cbee91ec5eb526b69a51415d965fbd537",
+      "metrics.json": "73f0fe8c2faead7d43a2494a8a13e81582f9b9a20c3035bd0bd9615273ab1dc0",
+      "history.csv": "8be0a30f19c91225bea67c6e79726e7b273eee1b52adeee1c1dedc20a9857ca3",
+      "epoch_test_metrics.csv": "9e320ca162709182163fd4767ea70507d86ab1d3723183c7ebc8c7d358b21ff0"
+    }
+  },
+  "optimizer_groups": {
+    "emb_lr_1e-3_seed42": [
+      {
+        "learning_rate": 0.001,
+        "name": "all_trainable",
+        "parameter_count": 2362889
+      }
+    ],
+    "emb_lr_1e-3_seed43": [
+      {
+        "learning_rate": 0.001,
+        "name": "all_trainable",
+        "parameter_count": 2362889
+      }
+    ],
+    "emb_lr_1e-3_seed44": [
+      {
+        "learning_rate": 0.001,
+        "name": "all_trainable",
+        "parameter_count": 2362889
+      }
+    ],
+    "emb_lr_3e-4_seed42": [
+      {
+        "learning_rate": 0.0003,
+        "name": "embedding",
+        "parameter_count": 2142600
+      },
+      {
+        "learning_rate": 0.001,
+        "name": "encoder_classifier",
+        "parameter_count": 220289
+      }
+    ],
+    "emb_lr_3e-4_seed43": [
+      {
+        "learning_rate": 0.0003,
+        "name": "embedding",
+        "parameter_count": 2142600
+      },
+      {
+        "learning_rate": 0.001,
+        "name": "encoder_classifier",
+        "parameter_count": 220289
+      }
+    ],
+    "emb_lr_3e-4_seed44": [
+      {
+        "learning_rate": 0.0003,
+        "name": "embedding",
+        "parameter_count": 2142600
+      },
+      {
+        "learning_rate": 0.001,
+        "name": "encoder_classifier",
+        "parameter_count": 220289
+      }
+    ],
+    "emb_lr_1e-4_seed42": [
+      {
+        "learning_rate": 0.0001,
+        "name": "embedding",
+        "parameter_count": 2142600
+      },
+      {
+        "learning_rate": 0.001,
+        "name": "encoder_classifier",
+        "parameter_count": 220289
+      }
+    ],
+    "emb_lr_1e-4_seed43": [
+      {
+        "learning_rate": 0.0001,
+        "name": "embedding",
+        "parameter_count": 2142600
+      },
+      {
+        "learning_rate": 0.001,
+        "name": "encoder_classifier",
+        "parameter_count": 220289
+      }
+    ],
+    "emb_lr_1e-4_seed44": [
+      {
+        "learning_rate": 0.0001,
+        "name": "embedding",
+        "parameter_count": 2142600
+      },
+      {
+        "learning_rate": 0.001,
+        "name": "encoder_classifier",
+        "parameter_count": 220289
+      }
+    ]
+  },
+  "limitations": [
+    "All 15 epochs were actually trained for diagnostic trajectories; stopping was replayed retrospectively using a predeclared validation-only rule.",
+    "Test curves were evaluated only after validation selection and are never used to choose epochs or learning rates.",
+    "Displayed restored endpoints use validation BCE, not the global best validation-accuracy checkpoint or the best test epoch.",
+    "Three seeds and a previously reused test set: descriptive exploratory comparisons; seed SD is not a confidence interval.",
+    "Replay stopping epochs do not represent actual compute savings in this diagnostic experiment."
+  ]
+}

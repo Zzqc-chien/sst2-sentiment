@@ -1,0 +1,6 @@
+effect,control,treatment,n,both_correct,both_wrong,control_wrong_treatment_correct,control_correct_treatment_wrong,net_additional_correct,test_accuracy_difference_pp
+pretrained_at_last,random_last,glove_last,1821,1224,182,241,174,67,3.6792970895112576
+pretrained_at_mean,random_mean,glove_mean,1821,1221,241,190,169,21,1.1532125205930808
+mean_at_random,random_last,random_mean,1821,1226,259,164,172,-8,-0.43931905546403077
+mean_at_glove,glove_last,glove_mean,1821,1328,273,83,137,-54,-2.9654036243822075
+combined_vs_random_last,random_last,glove_mean,1821,1177,189,234,221,13,0.7138934651290499

@@ -1,0 +1,216 @@
+{
+  "architecture_selection": "higher mean BCE-selected validation accuracy, lower selected BCE, fewer non-embedding parameters, config id",
+  "per_run": [
+    {
+      "best_val_accuracy": 0.7970183486238532,
+      "best_val_loss": 0.4315083792450231,
+      "config_id": "lstm1_fc1",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 1,
+      "num_layers": 1,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed42",
+      "seed": 42,
+      "selected_epoch": 3,
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8302752293577982,
+      "best_val_loss": 0.46475598899596327,
+      "config_id": "lstm1_fc1",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 1,
+      "num_layers": 1,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed43",
+      "seed": 43,
+      "selected_epoch": 4,
+      "stop_epoch": 7,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8073394495412844,
+      "best_val_loss": 0.43896186898607725,
+      "config_id": "lstm1_fc1",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 1,
+      "num_layers": 1,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed44",
+      "seed": 44,
+      "selected_epoch": 2,
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8107798165137615,
+      "best_val_loss": 0.4136691355923994,
+      "config_id": "lstm2_fc1",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 1,
+      "num_layers": 2,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc1_seed42",
+      "seed": 42,
+      "selected_epoch": 3,
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.819954128440367,
+      "best_val_loss": 0.4467977799406839,
+      "config_id": "lstm2_fc1",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 1,
+      "num_layers": 2,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc1_seed43",
+      "seed": 43,
+      "selected_epoch": 4,
+      "stop_epoch": 7,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.7924311926605505,
+      "best_val_loss": 0.44233814073265143,
+      "config_id": "lstm2_fc1",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 1,
+      "num_layers": 2,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc1_seed44",
+      "seed": 44,
+      "selected_epoch": 2,
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8176605504587156,
+      "best_val_loss": 0.41817880989214695,
+      "config_id": "lstm1_fc2",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 2,
+      "num_layers": 1,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc2_seed42",
+      "seed": 42,
+      "selected_epoch": 3,
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8061926605504587,
+      "best_val_loss": 0.435861740637263,
+      "config_id": "lstm1_fc2",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 2,
+      "num_layers": 1,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc2_seed43",
+      "seed": 43,
+      "selected_epoch": 2,
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.7775229357798165,
+      "best_val_loss": 0.4689935412975626,
+      "config_id": "lstm1_fc2",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 2,
+      "num_layers": 1,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc2_seed44",
+      "seed": 44,
+      "selected_epoch": 1,
+      "stop_epoch": 4,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8096330275229358,
+      "best_val_loss": 0.4192147648662602,
+      "config_id": "lstm2_fc2",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 2,
+      "num_layers": 2,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc2_seed42",
+      "seed": 42,
+      "selected_epoch": 3,
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8176605504587156,
+      "best_val_loss": 0.43012653359579384,
+      "config_id": "lstm2_fc2",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 2,
+      "num_layers": 2,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc2_seed43",
+      "seed": 43,
+      "selected_epoch": 4,
+      "stop_epoch": 7,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8027522935779816,
+      "best_val_loss": 0.4335157280668206,
+      "config_id": "lstm2_fc2",
+      "embedding_learning_rate": 0.0003,
+      "fc_layers": 2,
+      "num_layers": 2,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc2_seed44",
+      "seed": 44,
+      "selected_epoch": 4,
+      "stop_epoch": 7,
+      "stopped_early": true
+    }
+  ],
+  "ranking": [
+    {
+      "config_id": "lstm1_fc1",
+      "fc_layers": 1,
+      "n_runs": 3,
+      "non_embedding_params": 220289,
+      "num_layers": 1,
+      "selected_val_accuracy_mean": 0.8115443425076453,
+      "selected_val_loss_mean": 0.4450754124090212,
+      "total_params": 2362889
+    },
+    {
+      "config_id": "lstm2_fc2",
+      "fc_layers": 2,
+      "n_runs": 3,
+      "non_embedding_params": 368897,
+      "num_layers": 2,
+      "selected_val_accuracy_mean": 0.8100152905198776,
+      "selected_val_loss_mean": 0.4276190088429582,
+      "total_params": 2511497
+    },
+    {
+      "config_id": "lstm2_fc1",
+      "fc_layers": 1,
+      "n_runs": 3,
+      "non_embedding_params": 352385,
+      "num_layers": 2,
+      "selected_val_accuracy_mean": 0.8077217125382263,
+      "selected_val_loss_mean": 0.4342683520885782,
+      "total_params": 2494985
+    },
+    {
+      "config_id": "lstm1_fc2",
+      "fc_layers": 2,
+      "n_runs": 3,
+      "non_embedding_params": 236801,
+      "num_layers": 1,
+      "selected_val_accuracy_mean": 0.8004587155963302,
+      "selected_val_loss_mean": 0.4410113639423242,
+      "total_params": 2379401
+    }
+  ],
+  "rule": {
+    "min_delta": 0.0,
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best": true
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_config_id": "lstm1_fc1",
+  "test_used": false
+}

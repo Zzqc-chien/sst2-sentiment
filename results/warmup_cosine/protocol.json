@@ -1,0 +1,127 @@
+{
+  "comparison_endpoint": "epoch 15",
+  "configurations": {
+    "fixed_lr": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "fc_layers": 1,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "lr_scheduler": "none",
+      "min_lr_ratio": 0.01,
+      "num_layers": 1,
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true,
+      "warmup_ratio": 0.03
+    },
+    "warmup_cosine": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "fc_layers": 1,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "lr_scheduler": "warmup_cosine",
+      "min_lr_ratio": 0.01,
+      "num_layers": 1,
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true,
+      "warmup_ratio": 0.03
+    }
+  },
+  "created_at_utc": "2026-11-29T06:12:10.764622+00:00",
+  "early_stop_rule": {
+    "min_delta": 0.0,
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best": true
+  },
+  "execution": {
+    "device": "cuda",
+    "hostname": "slurm-rtxp6000-195-065",
+    "num_threads": 4,
+    "qos": "rtx-intern",
+    "slurm_job_id": "1949426",
+    "slurm_step_id": "73"
+  },
+  "fixed": {
+    "batch_size": 64,
+    "dropout": 0.5,
+    "embedding_dim": 300,
+    "embedding_learning_rate": 0.0003,
+    "embedding_source": "glove",
+    "encoder_classifier_learning_rate": 0.001,
+    "fc_layers": 1,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "max_epochs": 15,
+    "num_layers": 1,
+    "pooling": "last",
+    "reg_lambda": 0.0,
+    "regularization": "none",
+    "save_every_epoch": true,
+    "trainable_embeddings": true
+  },
+  "limitations": [
+    "Three paired seeds on a repeatedly used development test set; exploratory comparison.",
+    "All 15 epochs execute; early stopping is replayed without actual compute savings.",
+    "Warmup and cosine are changed together; their separate effects are not isolated.",
+    "One architecture, peak learning rate pair and user-specified schedule."
+  ],
+  "previous_artifact_sha256": {
+    "42": {
+      "checkpoint_final.pt": "2436ded5375f5fd791f369380e6b58cd370ac5d3e7ccda596d41343aaf70ec2a",
+      "config.json": "b5b7679f7d8cc1913f9959f85efa36847ef78bb1e42174a770b9c6a970205a5b",
+      "epoch_test_evaluation.json": "97734c27023afa0e3a85096b2264805cf05b57f837cafcc1298ec8dc7923e142",
+      "epoch_test_metrics.csv": "2bfccd6275225d47a0a6a0c4ddc7ff65b56871befde357d94c6cccde5209ef13",
+      "history.csv": "c0fae162fe00a03f69502a16a44a5f90cbddfc52c08da9938990b36d4e06fee7",
+      "training_metrics.json": "b0fb55d749fcdf2abfaaeb01a37195f8672efa692497f2c7212d8b339fcb7d4c"
+    },
+    "43": {
+      "checkpoint_final.pt": "c6f5e42e9ada68b4667e3681287becb69050a86e2590d9d6ed91dfe2ba097da5",
+      "config.json": "84f14a7ab65517821e3678d8f49be24f18d0ee8a16ad29d2f52f88bc0ee72b79",
+      "epoch_test_evaluation.json": "a7ceca213fdf7989a037b1689b6335051d46bed954871c11113f5f15699874b6",
+      "epoch_test_metrics.csv": "d3e8115502f126ca040eafab2a34d159f32a43887eea8d78c2a4e4f7a3bd4ce5",
+      "history.csv": "95db61860f50d64f6bfc7e952c8db28f4ccc242690717a6915347dca27d4d827",
+      "training_metrics.json": "25dfa20c6e8b462d67a586ac343ac6f5448a1e25d81d81d24bec78bf6f48e142"
+    },
+    "44": {
+      "checkpoint_final.pt": "bddc02f86b7e23a2144467f3e9baaa65414dcf8ddd344db4cc62a021bcf61e6d",
+      "config.json": "bfec1d749433bce536526667f63a1d4455465c7b526cedca35d5aeb1c965bd58",
+      "epoch_test_evaluation.json": "26e1a96e5e2d4c80abb7befe4044758c3f9c7375ec2ce3ee7d8e590d05210a9a",
+      "epoch_test_metrics.csv": "a5d0932a3ef83f372329114c8cce2fe88b9092445e4829e259cdc5b1041a422d",
+      "history.csv": "432ab95eed0dc7901722e8fb1b49f73213cf1df55d067f1d26c53d7f6a1640ee",
+      "training_metrics.json": "cd6f0a7303a582ba0c4ecdc1a99f0105be1e4008ee222fcedc82f9309b8b8820"
+    }
+  },
+  "previous_control_dir": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128",
+  "primary_endpoint": "replayed validation-BCE early stopping",
+  "scheduler": {
+    "convention": "1-based optimizer updates; first factor 1/50, step 50 peak, step 1635 floor; LR applied before optimizer.step",
+    "horizon": "Fixed at the planned 15 epochs, including early-stopping replay",
+    "min_lr_ratio": 0.01,
+    "minimum_embedding_lr": 3e-06,
+    "minimum_encoder_classifier_lr": 1e-05,
+    "planned_total_steps": 1635,
+    "warmup_ratio": 0.03,
+    "warmup_steps": 50
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "study": "Fixed LR versus linear warmup plus cosine at hidden size 128",
+  "test_policy": "Freeze all validation stopping and schedule choices before test evaluation; test curves never choose the schedule or checkpoints."
+}

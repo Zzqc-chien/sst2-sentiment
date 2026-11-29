@@ -6,6 +6,29 @@ __pycache__/
 *.pth
 *.ckpt
 *.zip
+data/pretrained/
+results/pretrained_pooling_seed42/runs/
+results/pretrained_pooling_seed42/pipeline.log
+results/glove_freeze_seed42/runs/
+results/glove_freeze_seed42/pipeline.log
+results/dolma_scaling/runs/
+results/dolma_scaling/pipeline.log
+results/dolma_scaling/baseline_pipeline.log
+results/early_stop_embed_lr/runs/
+results/early_stop_embed_lr/pipeline.log
+results/small_hidden/runs/
+results/small_hidden/pipeline.log
+results/depth_h128/runs/
+results/depth_h128/pipeline.log
+results/warmup_cosine/runs/
+results/warmup_cosine/pipeline.log
+results/warmup_cosine_lstm2_fc2/runs/
+results/warmup_cosine_lstm2_fc2/pipeline.log
+# Raw trajectories and inference weights remain in local delivery archives.
+results/**/runs/
+results/**/pipeline.log
+results/final_repro/
+results/final_repro_verify/
 
 # Historical study and smoke runs are retained locally.
 results/b/

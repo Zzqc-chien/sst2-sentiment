@@ -1,0 +1,40 @@
+{
+  "config_specs": {
+    "dolma300_h128": [
+      "dolma300",
+      300,
+      128
+    ],
+    "dolma300_h256": [
+      "dolma300",
+      300,
+      256
+    ],
+    "dolma300_h512": [
+      "dolma300",
+      300,
+      512
+    ],
+    "old100_h128": [
+      "old100",
+      100,
+      128
+    ],
+    "old300_h128": [
+      "old300",
+      300,
+      128
+    ]
+  },
+  "dropout": 0.5,
+  "epochs": 15,
+  "pooling": "last",
+  "primary_endpoint": "final_epoch",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_policy": "Defer all test evaluation until every declared configuration has completed training and validation-only selection is frozen.",
+  "trainable_embeddings": true
+}

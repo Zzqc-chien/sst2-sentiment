@@ -1,0 +1,31 @@
+{
+  "control_artifact_sha256": {
+    "config.json": "a4d252384bda0494548334e21640a3c585f6c90a3aff06b01bc4e599ba63d38b",
+    "history.csv": "98cd23542fd6e09c80cd609ab3d107c4173a21054ef4a8e06b09314556c0df4b",
+    "metrics.json": "15be02414b5f37b5d16d25503ad14767d8e7cf25f20190310f8162343b301456",
+    "predictions_final.csv": "5d17eff4af69879e35d962e0824b8dbe08b3f4ee10fcad68fee57c17f9c80882"
+  },
+  "control_run": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/pretrained_pooling_seed42/runs/glove_last_seed42",
+  "created_at_utc": "2026-11-29T00:17:31.408196+00:00",
+  "freeze_scope": "entire embedding table, including unmatched random rows and UNK",
+  "limitations": "One reused-control seed, reused test set; descriptive exploratory comparison.",
+  "primary_endpoint": "final_epoch",
+  "secondary_endpoint": "best_validation_checkpoint",
+  "seed": 42,
+  "study": "Frozen versus fine-tuned GloVe, last hidden state only",
+  "test_policy": "One prespecified treatment. Train without parsing test; evaluate after all 15 epochs. No test-led selection.",
+  "treatment": {
+    "glove_last_frozen": {
+      "dropout": 0.5,
+      "embedding_dim": 100,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.txt",
+      "embedding_source": "glove",
+      "hidden_size": 128,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "trainable_embeddings": false
+    }
+  }
+}

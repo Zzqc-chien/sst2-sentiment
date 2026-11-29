@@ -1,0 +1,28 @@
+{
+  "all_exactly_reproduced": true,
+  "note": "Core source hashes change to support depth; the default model trajectory is independently verified.",
+  "per_seed": [
+    {
+      "identical_final_state_dict": true,
+      "identical_non_timing_history": true,
+      "matching_initial_hashes": true,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr/runs/emb_lr_3e-4_seed42",
+      "seed": 42
+    },
+    {
+      "identical_final_state_dict": true,
+      "identical_non_timing_history": true,
+      "matching_initial_hashes": true,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr/runs/emb_lr_3e-4_seed43",
+      "seed": 43
+    },
+    {
+      "identical_final_state_dict": true,
+      "identical_non_timing_history": true,
+      "matching_initial_hashes": true,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr/runs/emb_lr_3e-4_seed44",
+      "seed": 44
+    }
+  ],
+  "previous_control_dir": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr"
+}

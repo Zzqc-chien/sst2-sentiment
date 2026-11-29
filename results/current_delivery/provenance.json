@@ -1,0 +1,138 @@
+{
+  "created_at_utc": "2026-11-29T17:30:40.558127+00:00",
+  "final_configuration_basis": "User-confirmed 1 LSTM / 1 FC warmup-cosine configuration, reported at fixed epoch 15",
+  "historical_bce_policy": "The frozen two-schedule BCE early-stop comparison selected fixed_lr; that decision is unchanged",
+  "evaluation_scope": "Exploratory development on the repeatedly used original SST-2 test split",
+  "source_runs": [
+    {
+      "seed": 42,
+      "path": "results/warmup_cosine/runs/warmup_cosine_seed42",
+      "source_config_sha256": "aaf4e572533587e3ac86baa6570422e7d98e84f2159af49e61724884cbcea4e6",
+      "metrics_sha256": "47a43c2529e2df6eb0a6cdfcbeff0d11592e0a12e3b5fc88084e930e3079f8b0",
+      "checkpoint_epoch15_sha256": "6abe4f7bd1408b300bb5cb00e73ebad9e942a6ec522a4df56c4ded6652c03f69",
+      "initial_embedding_sha256": "dbe9c79ff3a96ecb1cc3dbf27f23d7acf414258aa3d8f5df8b2afd3c1eadfeb4",
+      "code_sha256": {
+        "lr_schedule.py": "d818327064226090ba897fc8b8252e31610596756d634099137ac082db959f00",
+        "neural.py": "7bf9b7c41db0bcff2fc11e478cc7616695c7b01046499dd219c6c418151edc24",
+        "pretrained.py": "ce31a06f8ec87d85f5254a9883b6685c0f13e3596c5ddc59e47047e731fcb763",
+        "train_neural.py": "5a80fd5da3e424b4fc5251b874e6035dfe95f64dbcd0e8c23d98c9f478b4ec50"
+      },
+      "data_sha256": {
+        "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+        "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+        "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+      },
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+    },
+    {
+      "seed": 43,
+      "path": "results/warmup_cosine/runs/warmup_cosine_seed43",
+      "source_config_sha256": "b8a4fc95a32163f6ca713e844f17aaacf419ee719f3d005e841728f52bd23e0f",
+      "metrics_sha256": "d22cdcb646d9fa8e7ef043289ee3c128d27bb56224c62de9b24d32b310de21d2",
+      "checkpoint_epoch15_sha256": "01cc9ac558886ecf275ff9d870b8acfa6c2a6757b21e3ffeb508cf5e37054a2f",
+      "initial_embedding_sha256": "03e63f368117749bbe19359aa0800e4614c3828117c3758b0410df590100545a",
+      "code_sha256": {
+        "lr_schedule.py": "d818327064226090ba897fc8b8252e31610596756d634099137ac082db959f00",
+        "neural.py": "7bf9b7c41db0bcff2fc11e478cc7616695c7b01046499dd219c6c418151edc24",
+        "pretrained.py": "ce31a06f8ec87d85f5254a9883b6685c0f13e3596c5ddc59e47047e731fcb763",
+        "train_neural.py": "5a80fd5da3e424b4fc5251b874e6035dfe95f64dbcd0e8c23d98c9f478b4ec50"
+      },
+      "data_sha256": {
+        "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+        "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+        "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+      },
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+    },
+    {
+      "seed": 44,
+      "path": "results/warmup_cosine/runs/warmup_cosine_seed44",
+      "source_config_sha256": "634a621897f79503f3350941e9eec82bfb33d0f8993610461b80af8052633a28",
+      "metrics_sha256": "4cda1f9c7d82f43b00d90b0897dd43ecf1937f84e2246a2be1d24918b8ef1772",
+      "checkpoint_epoch15_sha256": "07f3e407488ae236e5592a356de25844e9b0cf1de3d28ba744d6b529ba8eca24",
+      "initial_embedding_sha256": "41bb8caac9d7eb067239b2bb61e533eedfa8658f4ac8b9a361aaf51b558bc9fd",
+      "code_sha256": {
+        "lr_schedule.py": "d818327064226090ba897fc8b8252e31610596756d634099137ac082db959f00",
+        "neural.py": "7bf9b7c41db0bcff2fc11e478cc7616695c7b01046499dd219c6c418151edc24",
+        "pretrained.py": "ce31a06f8ec87d85f5254a9883b6685c0f13e3596c5ddc59e47047e731fcb763",
+        "train_neural.py": "5a80fd5da3e424b4fc5251b874e6035dfe95f64dbcd0e8c23d98c9f478b4ec50"
+      },
+      "data_sha256": {
+        "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+        "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+        "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+      },
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+    }
+  ],
+  "canonical_predictions": {
+    "nb": {
+      "source": "results/preds_nb.csv",
+      "source_sha256": "c808b0c82ecdc5a0c80402237d373090fb8f9c4cd37ce518ecd5a2a47f6422f9",
+      "export_sha256": "727098ef546d3b322882c3375c21d962c3cc2545bdff9ad1ce70615b6e97c8dd",
+      "n": 1821,
+      "test_accuracy": 0.8187808896210873
+    },
+    "lr": {
+      "source": "results/preds_lr.csv",
+      "source_sha256": "08caa1774026acaef12e05b923e37100c647d526a735f93d03ab29544df8e756",
+      "export_sha256": "639ef011358c47c4d0f8e346b9dbd48e88dbdf861b437109279d98beb0c960f1",
+      "n": 1821,
+      "test_accuracy": 0.7968149368478857
+    },
+    "rnn": {
+      "source": "results/b_fixed15/runs/rnn_h128_d0_seed42/predictions_final.csv",
+      "source_sha256": "6edcf7a00e14603b73652a0c5947a21bf7916b3c1ab20c8f696fa6c20db5d855",
+      "export_sha256": "20f231ab21b273e93f53698e9cb5f709ac6bbcbf3466e58499fa2d4cbc56b8c1",
+      "n": 1821,
+      "test_accuracy": 0.7479406919275123
+    },
+    "lstm": {
+      "source": "results/warmup_cosine/runs/warmup_cosine_seed42/predictions_final.csv",
+      "source_sha256": "0fd7603947e211d992863bee996853f5e050958c9ab7d702e6050f21a362aa01",
+      "export_sha256": "d49a43d87db4c92d9e7d862c2966a579999b782f2d99e9f8a3f77a209530d6e1",
+      "n": 1821,
+      "test_accuracy": 0.8390993959362988
+    }
+  },
+  "representative_seed": 42,
+  "representative_epoch": 15,
+  "tested_environment": {
+    "cublas_workspace_config": ":4096:8",
+    "deterministic_algorithms": true,
+    "device": "cuda",
+    "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "num_threads": 4,
+    "packages": {
+      "numpy": "1.24.4",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.7.1+cu128"
+    },
+    "platform": "Linux-7.0.14-555-g6247fe22-coreweave-amd64-x86_64-with-glibc2.35",
+    "python": "3.10.22",
+    "torch_cuda_version": "12.8"
+  },
+  "embedding_source_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+  "full_glove_source": {
+    "dimension": 300,
+    "filter_definition": "build_vocab(train.text,min_freq=2,max_vocab=20000); exclude PAD/UNK; copy source bytes without rewriting floats",
+    "filter_uses_validation_or_test": false,
+    "filtered_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+    "filtered_rows": 7063,
+    "filtered_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+    "matched_lexical_type_fraction": 0.9892156862745098,
+    "pretraining_tokens": 6000000000,
+    "pretraining_tokens_precision": "rounded corpus size published by Stanford",
+    "provenance_json": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.txt.provenance.json",
+    "source_file": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.txt",
+    "source_rows": 400000,
+    "source_sha256": "91125602f730fea7ca768736c6f442e668b49db095682bf2aad375db061c21ed",
+    "source_url": "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip",
+    "source_vocabulary_size": 400000,
+    "task_lexical_types": 7140,
+    "train_sha256": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+    "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+  },
+  "checkpoint_distribution": "Weights are excluded from GitHub; optional model_seed42.pt is included only in the local delivery archive"
+}

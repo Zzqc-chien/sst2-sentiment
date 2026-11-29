@@ -1,0 +1,27 @@
+{
+  "all_exactly_reproduced": true,
+  "per_seed": [
+    {
+      "identical_final_state_dict": true,
+      "identical_non_timing_history": true,
+      "matching_initial_hashes": true,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed42",
+      "seed": 42
+    },
+    {
+      "identical_final_state_dict": true,
+      "identical_non_timing_history": true,
+      "matching_initial_hashes": true,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed43",
+      "seed": 43
+    },
+    {
+      "identical_final_state_dict": true,
+      "identical_non_timing_history": true,
+      "matching_initial_hashes": true,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed44",
+      "seed": 44
+    }
+  ],
+  "previous_control_dir": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128"
+}

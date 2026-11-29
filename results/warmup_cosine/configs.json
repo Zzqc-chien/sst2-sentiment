@@ -1,0 +1,40 @@
+{
+  "fixed_lr": {
+    "dropout": 0.5,
+    "embedding_dim": 300,
+    "embedding_learning_rate": 0.0003,
+    "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+    "embedding_source": "glove",
+    "fc_layers": 1,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "lr_scheduler": "none",
+    "min_lr_ratio": 0.01,
+    "num_layers": 1,
+    "pooling": "last",
+    "reg_lambda": 0.0,
+    "regularization": "none",
+    "save_every_epoch": true,
+    "trainable_embeddings": true,
+    "warmup_ratio": 0.03
+  },
+  "warmup_cosine": {
+    "dropout": 0.5,
+    "embedding_dim": 300,
+    "embedding_learning_rate": 0.0003,
+    "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+    "embedding_source": "glove",
+    "fc_layers": 1,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "lr_scheduler": "warmup_cosine",
+    "min_lr_ratio": 0.01,
+    "num_layers": 1,
+    "pooling": "last",
+    "reg_lambda": 0.0,
+    "regularization": "none",
+    "save_every_epoch": true,
+    "trainable_embeddings": true,
+    "warmup_ratio": 0.03
+  }
+}

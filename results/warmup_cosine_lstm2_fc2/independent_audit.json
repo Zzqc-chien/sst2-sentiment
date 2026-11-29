@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "passed": true,
+  "checks_passed": 1302,
+  "architecture": {
+    "hidden_size": 128,
+    "num_layers": 2,
+    "fc_layers": 2,
+    "embedding_dim": 300
+  },
+  "total_runs": 6,
+  "total_checkpoints_checked": 90,
+  "total_predictions_checked": 163890,
+  "total_optimizer_updates_checked": 9810,
+  "fresh_inference_performed": false,
+  "metric_scope": "Original saved probabilities/labels/predictions, overall and subgroup accuracies and denominators reconciled. Saved BCE checked finite only; no CPU forward.",
+  "validation_only_selection_reproduced": true,
+  "selected_config_id": "fixed_lr",
+  "paired_initial_states": true,
+  "test_csv_sha256": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+  "selection_sha256": "777d54b7c387127983dbe3088f983bb4e7bae18086c9ffae2cf3ad8f2c36a6b9",
+  "runs": [
+    {
+      "config_id": "fixed_lr",
+      "seed": 42,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "validation_stopping": {
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "best_val_loss": 0.4192147648662602,
+        "best_val_accuracy": 0.8096330275229358,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "fixed_lr",
+      "seed": 43,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "validation_stopping": {
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "best_val_loss": 0.43012653359579384,
+        "best_val_accuracy": 0.8176605504587156,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "fixed_lr",
+      "seed": 44,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "validation_stopping": {
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "best_val_loss": 0.4335157280668206,
+        "best_val_accuracy": 0.8027522935779816,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "warmup_cosine",
+      "seed": 42,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "0.02",
+        "embedding_lr": "5.999999999999999e-06",
+        "encoder_classifier_lr": "2e-05"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "0.01",
+        "embedding_lr": "2.9999999999999997e-06",
+        "encoder_classifier_lr": "1e-05"
+      },
+      "validation_stopping": {
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "best_val_loss": 0.41920972089155006,
+        "best_val_accuracy": 0.8084862385321101,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "warmup_cosine",
+      "seed": 43,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "0.02",
+        "embedding_lr": "5.999999999999999e-06",
+        "encoder_classifier_lr": "2e-05"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "0.01",
+        "embedding_lr": "2.9999999999999997e-06",
+        "encoder_classifier_lr": "1e-05"
+      },
+      "validation_stopping": {
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "best_val_loss": 0.4261434898463958,
+        "best_val_accuracy": 0.8222477064220184,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "warmup_cosine",
+      "seed": 44,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "0.02",
+        "embedding_lr": "5.999999999999999e-06",
+        "encoder_classifier_lr": "2e-05"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "0.01",
+        "embedding_lr": "2.9999999999999997e-06",
+        "encoder_classifier_lr": "1e-05"
+      },
+      "validation_stopping": {
+        "selected_epoch": 2,
+        "stop_epoch": 5,
+        "best_val_loss": 0.44261133780173206,
+        "best_val_accuracy": 0.7947247706422018,
+        "stopped_early": true
+      }
+    }
+  ],
+  "baseline_comparisons": [
+    {
+      "seed": 42,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc2_seed42",
+      "exact_initial_hashes": true,
+      "exact_non_timing_history": true,
+      "exact_final_state_dict": true,
+      "exact_all_epoch_saved_predictions": true,
+      "previous_artifact_hashes_preserved": true
+    },
+    {
+      "seed": 43,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc2_seed43",
+      "exact_initial_hashes": true,
+      "exact_non_timing_history": true,
+      "exact_final_state_dict": true,
+      "exact_all_epoch_saved_predictions": true,
+      "previous_artifact_hashes_preserved": true
+    },
+    {
+      "seed": 44,
+      "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm2_fc2_seed44",
+      "exact_initial_hashes": true,
+      "exact_non_timing_history": true,
+      "exact_final_state_dict": true,
+      "exact_all_epoch_saved_predictions": true,
+      "previous_artifact_hashes_preserved": true
+    }
+  ],
+  "elapsed_seconds": 2.9935832545161247,
+  "audited_at_utc": "2026-11-29T06:49:05.774231+00:00"
+}

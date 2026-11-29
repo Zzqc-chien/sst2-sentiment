@@ -1,0 +1,170 @@
+{
+  "architecture": {
+    "dropout": "p=0.5 on the last valid hidden state before the classifier",
+    "extra_classifier_dropout": 0.0,
+    "fc1": "Linear(128, 1)",
+    "fc2": "Linear(128, 128) -> ReLU -> Linear(128, 1)",
+    "recurrent_dropout": 0.0
+  },
+  "comparison_endpoint": "epoch 15",
+  "configurations": {
+    "lstm1_fc1": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "fc_layers": 1,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "num_layers": 1,
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "lstm1_fc2": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "fc_layers": 2,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "num_layers": 1,
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "lstm2_fc1": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "fc_layers": 1,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "num_layers": 2,
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "lstm2_fc2": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "fc_layers": 2,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "num_layers": 2,
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    }
+  },
+  "created_at_utc": "2026-11-29T05:45:55.798354+00:00",
+  "depths": {
+    "lstm1_fc1": [
+      1,
+      1
+    ],
+    "lstm1_fc2": [
+      1,
+      2
+    ],
+    "lstm2_fc1": [
+      2,
+      1
+    ],
+    "lstm2_fc2": [
+      2,
+      2
+    ]
+  },
+  "early_stop_rule": {
+    "min_delta": 0.0,
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best": true
+  },
+  "execution": {
+    "device": "cuda",
+    "hostname": "slurm-rtxp6000-195-065",
+    "num_threads": 4,
+    "qos": "rtx-intern",
+    "slurm_job_id": "1949426",
+    "slurm_step_id": "72"
+  },
+  "fixed": {
+    "batch_size": 64,
+    "bidirectional": false,
+    "dropout": 0.5,
+    "embedding_dim": 300,
+    "embedding_learning_rate": 0.0003,
+    "embedding_source": "glove",
+    "encoder_classifier_learning_rate": 0.001,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "max_epochs": 15,
+    "max_length": 128,
+    "max_vocab": 20000,
+    "pooling": "last",
+    "reg_lambda": 0.0,
+    "regularization": "none",
+    "save_every_epoch": true,
+    "trainable_embeddings": true,
+    "vocab_min_freq": 2
+  },
+  "limitations": [
+    "One hidden size and previously validation-selected embedding learning rate.",
+    "Three paired seeds on a repeatedly used development test set; exploratory analysis.",
+    "All 15 epochs execute; early stopping is replayed and does not save actual compute.",
+    "Same initial embeddings; shared encoder initializations match when LSTM depth matches; different shapes/added layers change other initial weights."
+  ],
+  "previous_artifact_sha256": {
+    "42": {
+      "checkpoint_final.pt": "20fc042de431ba3a1b69ec46715c00d45973a092f36880eed9e2733136c258c0",
+      "config.json": "daed8223a1df504ef037a78642f05b18d8b07612d2499c66121bd1f6478b9b16",
+      "epoch_test_evaluation.json": "24fba658a97f5ca0279ccbd4ca8bf482faf5f9fd96859a45c9e68f3240ad7c11",
+      "epoch_test_metrics.csv": "2bfccd6275225d47a0a6a0c4ddc7ff65b56871befde357d94c6cccde5209ef13",
+      "history.csv": "882ba241dd06548912cf487887e444746a43bdee048c034b1f21b567f92f9596",
+      "training_metrics.json": "6ea8f2fa68aa4936f0363ee01e9031fe34cd0eeab97e74a7856614fbb5783360"
+    },
+    "43": {
+      "checkpoint_final.pt": "39e1c6994dac0b2c774046b60148dcd544519c3307cf1acab545285bb942220a",
+      "config.json": "b590aecb72f02d776afec24b9a76660b3fbca9f1f6236d30fd7845295f8f5a4c",
+      "epoch_test_evaluation.json": "c91ca7e0ddd356c2cb6ab64c2335db137ad80455b3e67fd5f754692089974c0e",
+      "epoch_test_metrics.csv": "d3e8115502f126ca040eafab2a34d159f32a43887eea8d78c2a4e4f7a3bd4ce5",
+      "history.csv": "7841cc2e7198db2faa06ec0cdcf1a13f79931a1470746ecdfa79007da42e8f36",
+      "training_metrics.json": "feaeedf38d6539417a2c022292d2286fc5d2d5714088b9defb10e33e61ab6ff7"
+    },
+    "44": {
+      "checkpoint_final.pt": "5b4826f891f61740420887aa4744c2f91863cc8bd9ef30a4439dc0a5f735663c",
+      "config.json": "827531a6b6630e8ad152d42e5f0079436cededf92bf1e2f4db8b112b4dadb630",
+      "epoch_test_evaluation.json": "6e54a2be48b1e04d769cbb77f5ebd22d07f5491bcc3c64e6be4b0801bee0a70c",
+      "epoch_test_metrics.csv": "a5d0932a3ef83f372329114c8cce2fe88b9092445e4829e259cdc5b1041a422d",
+      "history.csv": "f44aef1ddba08ffe8ed0730461c4ee880a6a1dce43c01e725f7cb48be3e9dd99",
+      "training_metrics.json": "a48f156a03cb6ab21f377a333b15daf2c604f71b6b89699c7890dff44da22d86"
+    }
+  },
+  "previous_control_dir": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr",
+  "primary_endpoint": "replayed validation-BCE early stopping",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "study": "2x2 LSTM and classifier depth at hidden size 128",
+  "test_policy": "Write all validation stopping and architecture choices before test evaluation; test curves never choose epochs or architectures."
+}

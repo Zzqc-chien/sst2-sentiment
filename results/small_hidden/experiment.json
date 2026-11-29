@@ -1,0 +1,183 @@
+{
+  "configurations": {
+    "hidden32": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+      "embedding_source": "glove",
+      "hidden_size": 32,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "hidden64": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+      "embedding_source": "glove",
+      "hidden_size": 64,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    }
+  },
+  "created_at_utc": "2026-11-29T01:16:38.817809+00:00",
+  "data": {
+    "effective_splits": {
+      "train": {
+        "empty_rows": 0,
+        "max_original_length": 52,
+        "mean_original_length": 19.29985549132948,
+        "original_length_p50": 19.0,
+        "original_length_p90": 32.0,
+        "original_length_p95": 36.0,
+        "positive_rows": 3610,
+        "removed_tokens": 0,
+        "retained_tokens": 133555,
+        "rows": 6920,
+        "rows_with_unknown_tokens": 4041,
+        "truncated_rows": 0,
+        "unknown_token_rate": 0.05756429935232676,
+        "unknown_token_rate_definition": "unknown lexical tokens / retained lexical tokens; excludes synthetic empty UNK",
+        "unknown_tokens": 7688
+      },
+      "validation": {
+        "empty_rows": 0,
+        "max_original_length": 47,
+        "mean_original_length": 19.548165137614678,
+        "original_length_p50": 19.0,
+        "original_length_p90": 31.899999999999977,
+        "original_length_p95": 34.44999999999993,
+        "positive_rows": 444,
+        "removed_tokens": 0,
+        "retained_tokens": 17046,
+        "rows": 872,
+        "rows_with_unknown_tokens": 639,
+        "truncated_rows": 0,
+        "unknown_token_rate": 0.09257303766279479,
+        "unknown_token_rate_definition": "unknown lexical tokens / retained lexical tokens; excludes synthetic empty UNK",
+        "unknown_tokens": 1578
+      }
+    },
+    "sha256": {
+      "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+      "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+    },
+    "source_rows": {
+      "train": 6920,
+      "validation": 872
+    }
+  },
+  "environment": {
+    "cublas_workspace_config": ":4096:8",
+    "deterministic_algorithms": true,
+    "device": "cuda",
+    "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "num_threads": 4,
+    "packages": {
+      "numpy": "1.24.4",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.7.1+cu128"
+    },
+    "platform": "Linux-7.0.14-555-g6247fe22-coreweave-amd64-x86_64-with-glibc2.35",
+    "python": "3.10.22",
+    "torch_cuda_version": "12.8"
+  },
+  "protocol": {
+    "batch_order": "dedicated torch.Generator(seed); independent of model RNG",
+    "batch_size": 64,
+    "bidirectional": false,
+    "checkpoint_selection_uses_test": false,
+    "clip_grad_norm": 1.0,
+    "code_sha256": {
+      "neural.py": "d7737123a943207126f149944758b0d62bb5a4915909c78df8d2a8c92d714c30",
+      "pretrained.py": "ce31a06f8ec87d85f5254a9883b6685c0f13e3596c5ddc59e47047e731fcb763",
+      "train_neural.py": "180715a1f2a1606e05abd4f435c23f30f2a3bb012d4c0ef773e30f64d4cb78b9"
+    },
+    "curve_loss": "train and validation BCE only, excluding the regularization penalty",
+    "data_sha256": {
+      "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+      "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+    },
+    "device": "cuda",
+    "dropout_location": "last or pooled sentence representation, before classifier",
+    "early_stopping": false,
+    "effective_rows": {
+      "train": 6920,
+      "validation": 872
+    },
+    "embedding": "see per-configuration embedding_source and trainable_embeddings",
+    "embedding_dim": 300,
+    "embedding_dimension_by_configuration": {
+      "hidden32": 300,
+      "hidden64": 300
+    },
+    "embedding_learning_rate_by_configuration": {
+      "hidden32": 0.0003,
+      "hidden64": 0.0003
+    },
+    "epoch_timing": "training plus full train/validation evaluation; excludes all checkpoint/CSV writes, including per-epoch snapshots",
+    "gradient_limit": "global parameter norms do not prove temporal vanishing gradients",
+    "gradient_logging": "total objective gradient before clipping; RMS uses all scalar parameters in each group",
+    "inactive_gradient_group_rms": "zero for a frozen/inactive group with no gradients",
+    "learning_rate": 0.001,
+    "max_epochs": 15,
+    "max_length": 128,
+    "max_vocab": 20000,
+    "negation_pattern": "\\b(not|no|never|nothing|none|nobody|neither|nor|cannot|without)\\b|n't",
+    "num_layers": 1,
+    "num_threads": 4,
+    "online_train_loss": "sample-weighted minibatch loss while training with dropout",
+    "optimizer": "Adam",
+    "optimizer_weight_decay": 0.0,
+    "padding_id": 0,
+    "patience": 5,
+    "primary_endpoint": "final_epoch",
+    "regularization_scope": "encoder and classifier matrix weights only; excludes all embedding parameters and biases",
+    "resume": "skip matching completed training even if test is deferred; interrupted runs restart from epoch 1",
+    "save_every_epoch_by_configuration": {
+      "hidden32": true,
+      "hidden64": true
+    },
+    "schema_version": 2,
+    "selection": "highest validation accuracy; lowest validation loss breaks exact ties",
+    "smoke": false,
+    "smoke_eval_size": 64,
+    "tokenizer": "str(text).lower().split()",
+    "train_curve": "full training split, eval mode, after every epoch",
+    "train_timing": "epoch loop including evaluation/checkpoint/logging; excludes setup and final test",
+    "training_objective": "mean BCE + lambda*sum(abs(W)) for L1; mean BCE + lambda/2*sum(W^2) for L2",
+    "truncation": "retain first 128 tokens; empty sequence becomes UNK",
+    "unknown_id": 1,
+    "vocab_min_freq": 2,
+    "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+    "vocab_size": 7142,
+    "vocabulary_fit_split": "train only"
+  },
+  "requested_configs": [
+    "hidden32",
+    "hidden64"
+  ],
+  "schema_version": 2,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_access": "deferred; test labels and text not parsed",
+  "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+  "vocab_size": 7142
+}

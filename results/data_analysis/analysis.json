@@ -1,0 +1,695 @@
+{
+  "source": {
+    "dataset": "SetFit/sst2",
+    "csv_sha256": {
+      "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d",
+      "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5"
+    }
+  },
+  "definitions": {
+    "word_length": "len(text.lower().split()); whitespace-delimited tokens, including separated punctuation",
+    "character_length": "len(text); Unicode code points, including spaces and punctuation",
+    "percentiles": "numpy.percentile, linear interpolation; fractional percentiles are not literal sentence lengths",
+    "labels": {
+      "0": "negative",
+      "1": "positive"
+    },
+    "unknown_rate": "Unknown lexical token occurrences / all lexical token occurrences; train-only vocab, min_freq=2, max_vocab=20000 including PAD/UNK",
+    "negation": "Lexical regex presence only, not a semantic negation annotation",
+    "normalized_duplicate": "lowercase and collapse whitespace; punctuation preserved",
+    "row_id": "zero-based row number within source CSV, excluding header"
+  },
+  "splits": {
+    "train": {
+      "rows": 6920,
+      "negative": 3310,
+      "positive": 3610,
+      "positive_rate": 0.5216763005780347,
+      "words": {
+        "min": 2,
+        "mean": 19.29985549132948,
+        "std": 9.318494524422372,
+        "p25": 12.0,
+        "median": 19.0,
+        "p75": 25.0,
+        "p90": 32.0,
+        "p95": 36.0,
+        "p99": 43.0,
+        "max": 52
+      },
+      "characters": {
+        "min": 5,
+        "mean": 103.75708092485549,
+        "std": 51.632332578113854,
+        "p25": 64.0,
+        "median": 99.0,
+        "p75": 138.25,
+        "p90": 175.0,
+        "p95": 195.0,
+        "p99": 236.0,
+        "max": 283
+      },
+      "by_label": {
+        "0": {
+          "rows": 3310,
+          "words": {
+            "min": 2,
+            "mean": 19.175528700906344,
+            "std": 9.181969168948156,
+            "p25": 12.0,
+            "median": 18.0,
+            "p75": 25.0,
+            "p90": 32.0,
+            "p95": 35.0,
+            "p99": 42.0,
+            "max": 52
+          },
+          "characters": {
+            "min": 5,
+            "mean": 101.90453172205439,
+            "std": 50.73019499471616,
+            "p25": 62.0,
+            "median": 98.0,
+            "p75": 137.0,
+            "p90": 171.0,
+            "p95": 190.0,
+            "p99": 232.0,
+            "max": 266
+          }
+        },
+        "1": {
+          "rows": 3610,
+          "words": {
+            "min": 2,
+            "mean": 19.413850415512464,
+            "std": 9.441771608995735,
+            "p25": 12.0,
+            "median": 19.0,
+            "p75": 25.0,
+            "p90": 33.0,
+            "p95": 36.0,
+            "p99": 44.0,
+            "max": 52
+          },
+          "characters": {
+            "min": 5,
+            "mean": 105.45567867036011,
+            "std": 52.39534002730815,
+            "p25": 65.0,
+            "median": 101.0,
+            "p75": 140.0,
+            "p90": 179.0,
+            "p95": 200.0,
+            "p99": 238.0,
+            "max": 283
+          }
+        }
+      },
+      "tokens": 133555,
+      "unique_tokens": 14828,
+      "unknown_tokens": 7688,
+      "unknown_token_rate": 0.05756429935232676,
+      "rows_with_unknown_tokens": 4041,
+      "negation_rows": 1470,
+      "negation_positive": 568,
+      "longer_than_64": 0,
+      "longer_than_128": 0
+    },
+    "validation": {
+      "rows": 872,
+      "negative": 428,
+      "positive": 444,
+      "positive_rate": 0.5091743119266054,
+      "words": {
+        "min": 2,
+        "mean": 19.548165137614678,
+        "std": 8.763900034605363,
+        "p25": 13.0,
+        "median": 19.0,
+        "p75": 26.0,
+        "p90": 31.899999999999977,
+        "p95": 34.44999999999993,
+        "p99": 42.0,
+        "max": 47
+      },
+      "characters": {
+        "min": 5,
+        "mean": 105.25,
+        "std": 48.46445191978539,
+        "p25": 67.0,
+        "median": 103.0,
+        "p75": 138.0,
+        "p90": 172.0,
+        "p95": 188.0,
+        "p99": 222.15999999999985,
+        "max": 252
+      },
+      "by_label": {
+        "0": {
+          "rows": 428,
+          "words": {
+            "min": 2,
+            "mean": 19.161214953271028,
+            "std": 8.904104804031736,
+            "p25": 12.0,
+            "median": 19.0,
+            "p75": 25.0,
+            "p90": 32.0,
+            "p95": 35.0,
+            "p99": 40.73000000000002,
+            "max": 44
+          },
+          "characters": {
+            "min": 5,
+            "mean": 101.95560747663552,
+            "std": 48.76392869033719,
+            "p25": 62.75,
+            "median": 98.5,
+            "p75": 136.0,
+            "p90": 167.60000000000002,
+            "p95": 183.0,
+            "p99": 222.84000000000015,
+            "max": 233
+          }
+        },
+        "1": {
+          "rows": 444,
+          "words": {
+            "min": 2,
+            "mean": 19.92117117117117,
+            "std": 8.620182233594948,
+            "p25": 13.0,
+            "median": 19.0,
+            "p75": 26.0,
+            "p90": 31.0,
+            "p95": 34.0,
+            "p99": 42.56999999999999,
+            "max": 47
+          },
+          "characters": {
+            "min": 6,
+            "mean": 108.42567567567568,
+            "std": 48.01505941570492,
+            "p25": 71.0,
+            "median": 105.5,
+            "p75": 142.0,
+            "p90": 176.0,
+            "p95": 188.84999999999997,
+            "p99": 217.98999999999995,
+            "max": 252
+          }
+        }
+      },
+      "tokens": 17046,
+      "unique_tokens": 4339,
+      "unknown_tokens": 1578,
+      "unknown_token_rate": 0.09257303766279479,
+      "rows_with_unknown_tokens": 639,
+      "negation_rows": 198,
+      "negation_positive": 73,
+      "longer_than_64": 0,
+      "longer_than_128": 0
+    },
+    "test": {
+      "rows": 1821,
+      "negative": 912,
+      "positive": 909,
+      "positive_rate": 0.49917627677100496,
+      "words": {
+        "min": 2,
+        "mean": 19.232839099395935,
+        "std": 8.922846224007426,
+        "p25": 12.0,
+        "median": 18.0,
+        "p75": 25.0,
+        "p90": 31.0,
+        "p95": 35.0,
+        "p99": 42.799999999999955,
+        "max": 56
+      },
+      "characters": {
+        "min": 5,
+        "mean": 103.28775398132893,
+        "std": 49.01676780222054,
+        "p25": 64.0,
+        "median": 100.0,
+        "p75": 136.0,
+        "p90": 169.0,
+        "p95": 192.0,
+        "p99": 231.0,
+        "max": 256
+      },
+      "by_label": {
+        "0": {
+          "rows": 912,
+          "words": {
+            "min": 2,
+            "mean": 19.06578947368421,
+            "std": 8.995794396794265,
+            "p25": 12.0,
+            "median": 18.0,
+            "p75": 25.0,
+            "p90": 31.899999999999977,
+            "p95": 35.0,
+            "p99": 42.0,
+            "max": 48
+          },
+          "characters": {
+            "min": 5,
+            "mean": 100.99561403508773,
+            "std": 49.237433913792486,
+            "p25": 61.0,
+            "median": 98.0,
+            "p75": 134.0,
+            "p90": 166.0,
+            "p95": 185.0,
+            "p99": 231.0,
+            "max": 254
+          }
+        },
+        "1": {
+          "rows": 909,
+          "words": {
+            "min": 3,
+            "mean": 19.4004400440044,
+            "std": 8.850834340818666,
+            "p25": 13.0,
+            "median": 19.0,
+            "p75": 25.0,
+            "p90": 31.0,
+            "p95": 35.0,
+            "p99": 42.91999999999996,
+            "max": 56
+          },
+          "characters": {
+            "min": 12,
+            "mean": 105.58745874587459,
+            "std": 48.71308946099061,
+            "p25": 69.0,
+            "median": 102.0,
+            "p75": 139.0,
+            "p90": 170.0,
+            "p95": 194.0,
+            "p99": 230.91999999999996,
+            "max": 256
+          }
+        }
+      },
+      "tokens": 35023,
+      "unique_tokens": 7055,
+      "unknown_tokens": 3335,
+      "unknown_token_rate": 0.09522313908003312,
+      "rows_with_unknown_tokens": 1351,
+      "negation_rows": 371,
+      "negation_positive": 136,
+      "longer_than_64": 0,
+      "longer_than_128": 0
+    },
+    "all": {
+      "rows": 9613,
+      "negative": 4650,
+      "positive": 4963,
+      "positive_rate": 0.5162800374492874,
+      "words": {
+        "min": 2,
+        "mean": 19.309684801830855,
+        "std": 9.194962956580238,
+        "p25": 12.0,
+        "median": 19.0,
+        "p75": 25.0,
+        "p90": 32.0,
+        "p95": 35.0,
+        "p99": 43.0,
+        "max": 56
+      },
+      "characters": {
+        "min": 5,
+        "mean": 103.80359929262457,
+        "std": 50.862606126538616,
+        "p25": 64.0,
+        "median": 100.0,
+        "p75": 138.0,
+        "p90": 173.0,
+        "p95": 194.0,
+        "p99": 234.0,
+        "max": 283
+      },
+      "by_label": {
+        "0": {
+          "rows": 4650,
+          "words": {
+            "min": 2,
+            "mean": 19.15268817204301,
+            "std": 9.11862964620332,
+            "p25": 12.0,
+            "median": 18.0,
+            "p75": 25.0,
+            "p90": 32.0,
+            "p95": 35.0,
+            "p99": 42.0,
+            "max": 52
+          },
+          "characters": {
+            "min": 5,
+            "mean": 101.73096774193549,
+            "std": 50.25303245098251,
+            "p25": 62.0,
+            "median": 98.0,
+            "p75": 136.0,
+            "p90": 170.0,
+            "p95": 188.55000000000018,
+            "p99": 231.0,
+            "max": 266
+          }
+        },
+        "1": {
+          "rows": 4963,
+          "words": {
+            "min": 2,
+            "mean": 19.45678017328229,
+            "std": 9.264415756222586,
+            "p25": 12.0,
+            "median": 19.0,
+            "p75": 25.0,
+            "p90": 32.0,
+            "p95": 36.0,
+            "p99": 43.38000000000011,
+            "max": 56
+          },
+          "characters": {
+            "min": 5,
+            "mean": 105.74551682450131,
+            "std": 51.35638178424993,
+            "p25": 66.0,
+            "median": 101.0,
+            "p75": 140.0,
+            "p90": 177.0,
+            "p95": 197.0,
+            "p99": 234.3800000000001,
+            "max": 283
+          }
+        }
+      },
+      "tokens": 185624,
+      "unique_tokens": 17573,
+      "unknown_tokens": 12601,
+      "unknown_token_rate": 0.06788454079213894,
+      "rows_with_unknown_tokens": 6031,
+      "negation_rows": 2039,
+      "negation_positive": 777,
+      "longer_than_64": 0,
+      "longer_than_128": 0
+    }
+  },
+  "quality": {
+    "empty_or_missing_text": 0,
+    "invalid_or_missing_label": 0,
+    "exact_duplicates": {
+      "within_split": {
+        "train": {
+          "duplicated_text_groups": 9,
+          "extra_duplicate_rows": 9
+        },
+        "validation": {
+          "duplicated_text_groups": 0,
+          "extra_duplicate_rows": 0
+        },
+        "test": {
+          "duplicated_text_groups": 0,
+          "extra_duplicate_rows": 0
+        }
+      },
+      "cross_split": [
+        {
+          "left": "train",
+          "right": "validation",
+          "shared_texts": 0,
+          "left_rows": 0,
+          "right_rows": 0
+        },
+        {
+          "left": "train",
+          "right": "test",
+          "shared_texts": 2,
+          "left_rows": 3,
+          "right_rows": 2
+        },
+        {
+          "left": "validation",
+          "right": "test",
+          "shared_texts": 0,
+          "left_rows": 0,
+          "right_rows": 0
+        }
+      ],
+      "conflicting_label_texts": []
+    },
+    "normalized_duplicates": {
+      "within_split": {
+        "train": {
+          "duplicated_text_groups": 9,
+          "extra_duplicate_rows": 9
+        },
+        "validation": {
+          "duplicated_text_groups": 0,
+          "extra_duplicate_rows": 0
+        },
+        "test": {
+          "duplicated_text_groups": 0,
+          "extra_duplicate_rows": 0
+        }
+      },
+      "cross_split": [
+        {
+          "left": "train",
+          "right": "validation",
+          "shared_texts": 0,
+          "left_rows": 0,
+          "right_rows": 0
+        },
+        {
+          "left": "train",
+          "right": "test",
+          "shared_texts": 2,
+          "left_rows": 3,
+          "right_rows": 2
+        },
+        {
+          "left": "validation",
+          "right": "test",
+          "shared_texts": 0,
+          "left_rows": 0,
+          "right_rows": 0
+        }
+      ],
+      "conflicting_label_texts": []
+    }
+  },
+  "vocabulary": {
+    "train_unique_types": 14828,
+    "retained_lexical_types": 7140,
+    "with_special_tokens": 7142,
+    "singleton_types": 7688
+  },
+  "length_examples": {
+    "train": {
+      "shortest": [
+        {
+          "split": "train",
+          "row_id": 104,
+          "text": "why ?",
+          "label": 0,
+          "words": 2,
+          "characters": 5,
+          "has_negation": false,
+          "unknown_tokens": 0
+        },
+        {
+          "split": "train",
+          "row_id": 335,
+          "text": "wow .",
+          "label": 1,
+          "words": 2,
+          "characters": 5,
+          "has_negation": false,
+          "unknown_tokens": 0
+        },
+        {
+          "split": "train",
+          "row_id": 712,
+          "text": "amazing !",
+          "label": 1,
+          "words": 2,
+          "characters": 9,
+          "has_negation": false,
+          "unknown_tokens": 0
+        }
+      ],
+      "longest": [
+        {
+          "split": "train",
+          "row_id": 4115,
+          "text": "there are n't too many films that can be as simultaneously funny , offbeat and heartwarming -lrb- without a thick shmear of the goo , at least -rrb- , but `` elling '' manages to do all three quite well , making it one of the year 's most enjoyable releases .",
+          "label": 1,
+          "words": 52,
+          "characters": 259,
+          "has_negation": true,
+          "unknown_tokens": 2
+        },
+        {
+          "split": "train",
+          "row_id": 5920,
+          "text": "build some robots , haul 'em to the theatre with you for the late show , and put on your own mystery science theatre 3000 tribute to what is almost certainly going to go down as the worst -- and only -- killer website movie of this or any other year .",
+          "label": 0,
+          "words": 52,
+          "characters": 251,
+          "has_negation": false,
+          "unknown_tokens": 1
+        },
+        {
+          "split": "train",
+          "row_id": 6212,
+          "text": "it cuts to the core of what it actually means to face your fears , to be a girl in a world of boys , to be a boy truly in love with a girl , and to ride the big metaphorical wave that is life -- wherever it takes you .",
+          "label": 1,
+          "words": 52,
+          "characters": 218,
+          "has_negation": false,
+          "unknown_tokens": 0
+        }
+      ]
+    },
+    "validation": {
+      "shortest": [
+        {
+          "split": "validation",
+          "row_id": 79,
+          "text": "cool ?",
+          "label": 1,
+          "words": 2,
+          "characters": 6,
+          "has_negation": false,
+          "unknown_tokens": 0
+        },
+        {
+          "split": "validation",
+          "row_id": 830,
+          "text": "bad .",
+          "label": 0,
+          "words": 2,
+          "characters": 5,
+          "has_negation": false,
+          "unknown_tokens": 0
+        },
+        {
+          "split": "validation",
+          "row_id": 601,
+          "text": "very bad .",
+          "label": 0,
+          "words": 3,
+          "characters": 10,
+          "has_negation": false,
+          "unknown_tokens": 0
+        }
+      ],
+      "longest": [
+        {
+          "split": "validation",
+          "row_id": 560,
+          "text": "it 's one of those baseball pictures where the hero is stoic , the wife is patient , the kids are as cute as all get-out and the odds against success are long enough to intimidate , but short enough to make a dream seem possible .",
+          "label": 1,
+          "words": 47,
+          "characters": 230,
+          "has_negation": false,
+          "unknown_tokens": 4
+        },
+        {
+          "split": "validation",
+          "row_id": 550,
+          "text": "what really makes it special is that it pulls us into its world , gives us a hero whose suffering and triumphs we can share , surrounds him with interesting characters and sends us out of the theater feeling we 've shared a great adventure .",
+          "label": 1,
+          "words": 46,
+          "characters": 241,
+          "has_negation": false,
+          "unknown_tokens": 2
+        },
+        {
+          "split": "validation",
+          "row_id": 340,
+          "text": "this is wild surreal stuff , but brilliant and the camera just kind of sits there and lets you look at this and its like you 're going from one room to the next and none of them have any relation to the other .",
+          "label": 1,
+          "words": 45,
+          "characters": 210,
+          "has_negation": true,
+          "unknown_tokens": 1
+        }
+      ]
+    },
+    "test": {
+      "shortest": [
+        {
+          "split": "test",
+          "row_id": 151,
+          "text": "ridiculous .",
+          "label": 0,
+          "words": 2,
+          "characters": 12,
+          "has_negation": false,
+          "unknown_tokens": 0
+        },
+        {
+          "split": "test",
+          "row_id": 152,
+          "text": "no. .",
+          "label": 0,
+          "words": 2,
+          "characters": 5,
+          "has_negation": true,
+          "unknown_tokens": 0
+        },
+        {
+          "split": "test",
+          "row_id": 206,
+          "text": "moot point .",
+          "label": 0,
+          "words": 3,
+          "characters": 12,
+          "has_negation": false,
+          "unknown_tokens": 1
+        }
+      ],
+      "longest": [
+        {
+          "split": "test",
+          "row_id": 1193,
+          "text": "the film is faithful to what one presumes are the book 's twin premises -- that we become who we are on the backs of our parents , but we have no idea who they were at our age ; and that time is a fleeting and precious commodity no matter how old you are .",
+          "label": 1,
+          "words": 56,
+          "characters": 256,
+          "has_negation": true,
+          "unknown_tokens": 5
+        },
+        {
+          "split": "test",
+          "row_id": 945,
+          "text": "the furious coherence that -lrb- deniro -rrb- brings to this part only underscores the fuzzy sentimentality of the movie itself , which feels , as it plods toward the end , less like a movie than like the filmed reading of a script in need of polishing .",
+          "label": 0,
+          "words": 48,
+          "characters": 254,
+          "has_negation": false,
+          "unknown_tokens": 5
+        },
+        {
+          "split": "test",
+          "row_id": 1394,
+          "text": "its scenes and sensibility are all more than familiar , but it exudes a kind of nostalgic spy-movie charm and , at the same time , is so fresh and free of the usual thriller nonsense that it all seems to be happening for the first time .",
+          "label": 1,
+          "words": 48,
+          "characters": 237,
+          "has_negation": false,
+          "unknown_tokens": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "filename": "glove.6B.100d.txt",
+  "header_offset": 69182559,
+  "compressed_size": 134300389,
+  "uncompressed_size": 347116733,
+  "crc32": 441848486,
+  "compression": 8,
+  "source_url": "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip",
+  "archive_total_bytes": 862182613,
+  "member_compressed_byte_range": [
+    69182634,
+    203483022
+  ],
+  "compressed_member_sha256": "7712ec4316719a6c9f1be2a3b7350d76abc77d6cbc1a70df57275033378dc9a8",
+  "sha256": "95dde4dfd627ab26608d33e76d1195ec059734bd29089ea52cadb08d07c64544",
+  "download_method": "HTTP byte-range extraction of official ZIP member, raw DEFLATE decoding; archive CRC32 and uncompressed size verified",
+  "embedding_dim": 100,
+  "path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.txt"
+}

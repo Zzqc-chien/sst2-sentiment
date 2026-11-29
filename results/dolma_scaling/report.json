@@ -1,0 +1,861 @@
+{
+  "study": "GloVe source, embedding dimension and modest LSTM width scaling",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_endpoint": "epoch-15 final checkpoint",
+  "secondary_endpoint": "Best-validation checkpoint test metrics are supplemental",
+  "selection": {
+    "primary_endpoint": "final_epoch",
+    "ranking": [
+      {
+        "config_id": "old100_h128",
+        "final_val_accuracy_mean": 0.8061926605504587,
+        "final_val_loss_mean": 1.378730227094178,
+        "n_runs": 3,
+        "non_embedding_params": 117889,
+        "total_params": 832089
+      },
+      {
+        "config_id": "dolma300_h128",
+        "final_val_accuracy_mean": 0.8008409785932722,
+        "final_val_loss_mean": 1.4561618154566587,
+        "n_runs": 3,
+        "non_embedding_params": 220289,
+        "total_params": 2362889
+      },
+      {
+        "config_id": "old300_h128",
+        "final_val_accuracy_mean": 0.797782874617737,
+        "final_val_loss_mean": 1.5848516849202847,
+        "n_runs": 3,
+        "non_embedding_params": 220289,
+        "total_params": 2362889
+      },
+      {
+        "config_id": "dolma300_h256",
+        "final_val_accuracy_mean": 0.797782874617737,
+        "final_val_loss_mean": 1.710283683345223,
+        "n_runs": 3,
+        "non_embedding_params": 571649,
+        "total_params": 2714249
+      },
+      {
+        "config_id": "dolma300_h512",
+        "final_val_accuracy_mean": 0.7909021406727829,
+        "final_val_loss_mean": 1.6837978260961877,
+        "n_runs": 3,
+        "non_embedding_params": 1667585,
+        "total_params": 3810185
+      }
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selected_config_id": "old100_h128",
+    "test_used": false,
+    "tie_breakers": [
+      "mean final validation accuracy descending (rounded to 12 decimal places)",
+      "mean final validation BCE ascending",
+      "non-embedding parameters ascending",
+      "config id"
+    ]
+  },
+  "verification": {
+    "common_settings": {
+      "kind": "lstm",
+      "dropout": 0.5,
+      "embedding_source": "glove",
+      "pooling": "last",
+      "trainable_embeddings": true,
+      "regularization": "none",
+      "reg_lambda": 0.0,
+      "max_epochs": 15,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "optimizer_weight_decay": 0.0,
+      "early_stopping": false,
+      "primary_endpoint": "final_epoch",
+      "vocab_size": 7142,
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+      "vocab_min_freq": 2,
+      "max_vocab": 20000,
+      "max_length": 128,
+      "effective_rows": {
+        "train": 6920,
+        "validation": 872
+      },
+      "data_sha256": {
+        "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+        "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+        "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+      },
+      "clip_grad_norm": 1.0,
+      "num_layers": 1,
+      "bidirectional": false,
+      "device": "cuda",
+      "num_threads": 4
+    },
+    "source_filtered_hashes": {
+      "old100": "326be994c82de0018bdfe0bfaa2517e741b36ab61a8cfb0dc13f48d14bf16677",
+      "old300": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+      "dolma300": "92ba1b691738e77cff51352f676aa9b596363af93fae83d5e6ba23b9b058a189"
+    },
+    "matched_source_encoder_classifier_initialization": true,
+    "matched_dolma_embeddings_across_widths": true,
+    "runs_verified": 15,
+    "hardware": {
+      "experiment_environment": {
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "device": "cuda",
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "num_threads": 4,
+        "packages": {
+          "numpy": "1.24.4",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "torch": "2.7.1+cu128"
+        },
+        "platform": "Linux-7.0.14-555-g6247fe22-coreweave-amd64-x86_64-with-glibc2.35",
+        "python": "3.10.22",
+        "torch_cuda_version": "12.8"
+      },
+      "baseline_experiment_environment": {
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "device": "cuda",
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "num_threads": 4,
+        "packages": {
+          "numpy": "1.24.4",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "torch": "2.7.1+cu128"
+        },
+        "platform": "Linux-7.0.14-555-g6247fe22-coreweave-amd64-x86_64-with-glibc2.35",
+        "python": "3.10.22",
+        "torch_cuda_version": "12.8"
+      },
+      "protocol_execution": {
+        "device": "cuda",
+        "hostname": "slurm-rtxp6000-195-065",
+        "num_threads": 4,
+        "slurm_job_id": "1949426",
+        "slurm_job_qos": "rtx-intern",
+        "slurm_node_list": "slurm-rtxp6000-195-065",
+        "slurm_step_id": "69"
+      }
+    },
+    "validation_ranking": [
+      {
+        "config_id": "old100_h128",
+        "n_runs": 3,
+        "final_val_accuracy_mean": 0.8061926605504587,
+        "final_val_loss_mean": 1.378730227094178,
+        "non_embedding_params": 117889,
+        "total_params": 832089
+      },
+      {
+        "config_id": "dolma300_h128",
+        "n_runs": 3,
+        "final_val_accuracy_mean": 0.8008409785932722,
+        "final_val_loss_mean": 1.4561618154566587,
+        "non_embedding_params": 220289,
+        "total_params": 2362889
+      },
+      {
+        "config_id": "old300_h128",
+        "n_runs": 3,
+        "final_val_accuracy_mean": 0.797782874617737,
+        "final_val_loss_mean": 1.5848516849202847,
+        "non_embedding_params": 220289,
+        "total_params": 2362889
+      },
+      {
+        "config_id": "dolma300_h256",
+        "n_runs": 3,
+        "final_val_accuracy_mean": 0.797782874617737,
+        "final_val_loss_mean": 1.710283683345223,
+        "non_embedding_params": 571649,
+        "total_params": 2714249
+      },
+      {
+        "config_id": "dolma300_h512",
+        "n_runs": 3,
+        "final_val_accuracy_mean": 0.7909021406727829,
+        "final_val_loss_mean": 1.6837978260961877,
+        "non_embedding_params": 1667585,
+        "total_params": 3810185
+      }
+    ]
+  },
+  "summary": [
+    {
+      "config_id": "old100_h128",
+      "source_asset": "old100",
+      "embedding_dim": 100,
+      "hidden_size": 128,
+      "n_runs": 3,
+      "train_accuracy_mean": 0.9969171483622351,
+      "train_accuracy_std": 0.003963684311593566,
+      "train_loss_mean": 0.009451540354042635,
+      "train_loss_std": 0.010357236731415526,
+      "final_val_accuracy_mean": 0.8061926605504587,
+      "final_val_accuracy_std": 0.006975645103552986,
+      "final_val_loss_mean": 1.378730227094178,
+      "final_val_loss_std": 0.04336909515619381,
+      "test_accuracy_mean": 0.7991945817316493,
+      "test_accuracy_std": 0.00682212892315,
+      "test_loss_mean": 1.3283115277333115,
+      "test_loss_std": 0.04083648469390076,
+      "test_negation_accuracy_mean": 0.7448337825696316,
+      "test_negation_accuracy_std": 0.015326794347917297,
+      "test_no_negation_accuracy_mean": 0.813103448275862,
+      "test_no_negation_accuracy_std": 0.004973174173053779,
+      "best_val_accuracy_mean": 0.8260703363914372,
+      "best_val_accuracy_std": 0.005884864036062932,
+      "best_val_loss_mean": 0.5622717503013961,
+      "best_val_loss_std": 0.12459801726560865,
+      "best_epoch_mean": 6.333333333333333,
+      "best_epoch_std": 2.0816659994661326,
+      "best_checkpoint_test_accuracy_mean": 0.8262859234852645,
+      "best_checkpoint_test_accuracy_std": 0.0019285472730830625,
+      "best_checkpoint_test_loss_mean": 0.5135755325092537,
+      "best_checkpoint_test_loss_std": 0.09957440585204605,
+      "train_seconds_mean": 10.322404464008287,
+      "train_seconds_std": 0.6888689907899791,
+      "epoch_seconds_median_mean": 0.6421047136633812,
+      "epoch_seconds_median_std": 0.003218930921199857,
+      "total_params": 832089,
+      "non_embedding_params": 117889,
+      "embedding_params": 714200,
+      "trainable_params": 832089,
+      "epochs_trained": 15,
+      "optimizer_steps": 1635,
+      "test_rows": 1821
+    },
+    {
+      "config_id": "old300_h128",
+      "source_asset": "old300",
+      "embedding_dim": 300,
+      "hidden_size": 128,
+      "n_runs": 3,
+      "train_accuracy_mean": 0.9973988439306358,
+      "train_accuracy_std": 0.0037793921475786072,
+      "train_loss_mean": 0.009168637658447845,
+      "train_loss_std": 0.013563270022046516,
+      "final_val_accuracy_mean": 0.797782874617737,
+      "final_val_accuracy_std": 0.004634692527898342,
+      "final_val_loss_mean": 1.5848516849202847,
+      "final_val_loss_std": 0.14119480162646184,
+      "test_accuracy_mean": 0.8063335163829398,
+      "test_accuracy_std": 0.00624518473704264,
+      "test_loss_mean": 1.4741959171200898,
+      "test_loss_std": 0.1332398526092455,
+      "test_negation_accuracy_mean": 0.7681940700808625,
+      "test_negation_accuracy_std": 0.01886792452830186,
+      "test_no_negation_accuracy_mean": 0.8160919540229885,
+      "test_no_negation_accuracy_std": 0.00625777360405347,
+      "best_val_accuracy_mean": 0.8214831804281345,
+      "best_val_accuracy_std": 0.004027390578307669,
+      "best_val_loss_mean": 0.5308670498180098,
+      "best_val_loss_std": 0.0884534056727019,
+      "best_epoch_mean": 3,
+      "best_epoch_std": 1.0,
+      "best_checkpoint_test_accuracy_mean": 0.8240893282079443,
+      "best_checkpoint_test_accuracy_std": 0.0016776773549170478,
+      "best_checkpoint_test_loss_mean": 0.46684621241466695,
+      "best_checkpoint_test_loss_std": 0.05808133914167302,
+      "train_seconds_mean": 9.878461978669899,
+      "train_seconds_std": 0.009286425982314092,
+      "epoch_seconds_median_mean": 0.6406507010008985,
+      "epoch_seconds_median_std": 0.0015975845903235736,
+      "total_params": 2362889,
+      "non_embedding_params": 220289,
+      "embedding_params": 2142600,
+      "trainable_params": 2362889,
+      "epochs_trained": 15,
+      "optimizer_steps": 1635,
+      "test_rows": 1821
+    },
+    {
+      "config_id": "dolma300_h128",
+      "source_asset": "dolma300",
+      "embedding_dim": 300,
+      "hidden_size": 128,
+      "n_runs": 3,
+      "train_accuracy_mean": 0.9990847784200385,
+      "train_accuracy_std": 0.0005074977722954038,
+      "train_loss_mean": 0.002398205547554729,
+      "train_loss_std": 0.0008547009506663098,
+      "final_val_accuracy_mean": 0.8008409785932722,
+      "final_val_accuracy_std": 0.007635697383577272,
+      "final_val_loss_mean": 1.4561618154566587,
+      "final_val_loss_std": 0.089510367662569,
+      "test_accuracy_mean": 0.7944352919641223,
+      "test_accuracy_std": 0.006866190493688865,
+      "test_loss_mean": 1.4009791658231459,
+      "test_loss_std": 0.07433094749306579,
+      "test_negation_accuracy_mean": 0.7592093441150045,
+      "test_negation_accuracy_std": 0.006783319348850636,
+      "test_no_negation_accuracy_mean": 0.803448275862069,
+      "test_no_negation_accuracy_std": 0.010298747946943498,
+      "best_val_accuracy_mean": 0.8103975535168196,
+      "best_val_accuracy_std": 0.0006620989325569544,
+      "best_val_loss_mean": 0.5777328827330097,
+      "best_val_loss_std": 0.13030782343289096,
+      "best_epoch_mean": 4,
+      "best_epoch_std": 1.0,
+      "best_checkpoint_test_accuracy_mean": 0.8193300384404174,
+      "best_checkpoint_test_accuracy_std": 0.003959968451909932,
+      "best_checkpoint_test_loss_mean": 0.5200952374191047,
+      "best_checkpoint_test_loss_std": 0.11871232683670097,
+      "train_seconds_mean": 10.073163430332594,
+      "train_seconds_std": 0.31913806408100304,
+      "epoch_seconds_median_mean": 0.6378994896561684,
+      "epoch_seconds_median_std": 0.0015741516454059535,
+      "total_params": 2362889,
+      "non_embedding_params": 220289,
+      "embedding_params": 2142600,
+      "trainable_params": 2362889,
+      "epochs_trained": 15,
+      "optimizer_steps": 1635,
+      "test_rows": 1821
+    },
+    {
+      "config_id": "dolma300_h256",
+      "source_asset": "dolma300",
+      "embedding_dim": 300,
+      "hidden_size": 256,
+      "n_runs": 3,
+      "train_accuracy_mean": 0.9982177263969172,
+      "train_accuracy_std": 0.0013349139172014462,
+      "train_loss_mean": 0.007813423158165097,
+      "train_loss_std": 0.0064466334969346785,
+      "final_val_accuracy_mean": 0.797782874617737,
+      "final_val_accuracy_std": 0.004774463301527789,
+      "final_val_loss_mean": 1.710283683345223,
+      "final_val_loss_std": 0.15500676953340167,
+      "test_accuracy_mean": 0.7929708951125755,
+      "test_accuracy_std": 0.015168838349185214,
+      "test_loss_mean": 1.655207965480044,
+      "test_loss_std": 0.20840371893289594,
+      "test_negation_accuracy_mean": 0.7556154537286613,
+      "test_negation_accuracy_std": 0.009465996184054568,
+      "test_no_negation_accuracy_mean": 0.8025287356321839,
+      "test_no_negation_accuracy_std": 0.016671025985577844,
+      "best_val_accuracy_mean": 0.8149847094801224,
+      "best_val_accuracy_std": 0.0006620989325569544,
+      "best_val_loss_mean": 0.4343890666232561,
+      "best_val_loss_std": 0.022521981584087657,
+      "best_epoch_mean": 2.6666666666666665,
+      "best_epoch_std": 0.5773502691896257,
+      "best_checkpoint_test_accuracy_mean": 0.8295808164012448,
+      "best_checkpoint_test_accuracy_std": 0.0015852560933268085,
+      "best_checkpoint_test_loss_mean": 0.3967014705002275,
+      "best_checkpoint_test_loss_std": 0.013118310085118021,
+      "train_seconds_mean": 9.843361970997648,
+      "train_seconds_std": 0.053241437571999575,
+      "epoch_seconds_median_mean": 0.6376764233282302,
+      "epoch_seconds_median_std": 0.0013951940086923337,
+      "total_params": 2714249,
+      "non_embedding_params": 571649,
+      "embedding_params": 2142600,
+      "trainable_params": 2714249,
+      "epochs_trained": 15,
+      "optimizer_steps": 1635,
+      "test_rows": 1821
+    },
+    {
+      "config_id": "dolma300_h512",
+      "source_asset": "dolma300",
+      "embedding_dim": 300,
+      "hidden_size": 512,
+      "n_runs": 3,
+      "train_accuracy_mean": 0.9984104046242774,
+      "train_accuracy_std": 0.0010011854379010686,
+      "train_loss_mean": 0.00546128039472819,
+      "train_loss_std": 0.0027289259922981786,
+      "final_val_accuracy_mean": 0.7909021406727829,
+      "final_val_accuracy_std": 0.008136007895180705,
+      "final_val_loss_mean": 1.6837978260961877,
+      "final_val_loss_std": 0.22605209800504864,
+      "test_accuracy_mean": 0.7872963573128318,
+      "test_accuracy_std": 0.003737978740007691,
+      "test_loss_mean": 1.5773635887301014,
+      "test_loss_std": 0.22041325318462754,
+      "test_negation_accuracy_mean": 0.7538185085354897,
+      "test_negation_accuracy_std": 0.0031124003729898863,
+      "test_no_negation_accuracy_mean": 0.7958620689655173,
+      "test_no_negation_accuracy_std": 0.005473968229788807,
+      "best_val_accuracy_mean": 0.8123088685015291,
+      "best_val_accuracy_std": 0.0057720446752834425,
+      "best_val_loss_mean": 0.5616257278197403,
+      "best_val_loss_std": 0.0922350287602478,
+      "best_epoch_mean": 4,
+      "best_epoch_std": 1.0,
+      "best_checkpoint_test_accuracy_mean": 0.8184147904082006,
+      "best_checkpoint_test_accuracy_std": 0.0046704560945169515,
+      "best_checkpoint_test_loss_mean": 0.5023137385343732,
+      "best_checkpoint_test_loss_std": 0.06774306444853206,
+      "train_seconds_mean": 9.982032622327097,
+      "train_seconds_std": 0.029580224575721247,
+      "epoch_seconds_median_mean": 0.6453221210006935,
+      "epoch_seconds_median_std": 0.0003269818115855015,
+      "total_params": 3810185,
+      "non_embedding_params": 1667585,
+      "embedding_params": 2142600,
+      "trainable_params": 3810185,
+      "epochs_trained": 15,
+      "optimizer_steps": 1635,
+      "test_rows": 1821
+    }
+  ],
+  "paired_seed_effects": [
+    {
+      "effect": "dimension_300_minus_100",
+      "control": "old100_h128",
+      "treatment": "old300_h128",
+      "seed": 42,
+      "val_accuracy_difference_pp": -1.1467889908256867,
+      "test_accuracy_difference_pp": 0.16474464579900872,
+      "val_loss_difference": 0.26264387970670633,
+      "test_loss_difference": 0.2809241659886099
+    },
+    {
+      "effect": "dimension_300_minus_100",
+      "control": "old100_h128",
+      "treatment": "old300_h128",
+      "seed": 43,
+      "val_accuracy_difference_pp": -0.5733944954128378,
+      "test_accuracy_difference_pp": 0.9884678747940745,
+      "val_loss_difference": 0.05600855766086399,
+      "test_loss_difference": -0.04536014831308344
+    },
+    {
+      "effect": "dimension_300_minus_100",
+      "control": "old100_h128",
+      "treatment": "old300_h128",
+      "seed": 44,
+      "val_accuracy_difference_pp": -0.8027522935779796,
+      "test_accuracy_difference_pp": 0.9884678747940745,
+      "val_loss_difference": 0.2997119361107501,
+      "test_loss_difference": 0.2020891504848088
+    },
+    {
+      "effect": "dolma_minus_old_same_dimension",
+      "control": "old300_h128",
+      "treatment": "dolma300_h128",
+      "seed": 42,
+      "val_accuracy_difference_pp": -1.0321100917431103,
+      "test_accuracy_difference_pp": -1.317957166392092,
+      "val_loss_difference": -0.06889213771995051,
+      "test_loss_difference": -0.14108788345227974
+    },
+    {
+      "effect": "dolma_minus_old_same_dimension",
+      "control": "old300_h128",
+      "treatment": "dolma300_h128",
+      "seed": 43,
+      "val_accuracy_difference_pp": 0.5733944954128378,
+      "test_accuracy_difference_pp": 0.10982976386600951,
+      "val_loss_difference": -0.08254913452568391,
+      "test_loss_difference": -0.003898289621301787
+    },
+    {
+      "effect": "dolma_minus_old_same_dimension",
+      "control": "old300_h128",
+      "treatment": "dolma300_h128",
+      "seed": 44,
+      "val_accuracy_difference_pp": 1.3761467889908285,
+      "test_accuracy_difference_pp": -2.3613399231191656,
+      "val_loss_difference": -0.23462833614524348,
+      "test_loss_difference": -0.07466408081725029
+    },
+    {
+      "effect": "width_256_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h256",
+      "seed": 42,
+      "val_accuracy_difference_pp": 0.917431192660545,
+      "test_accuracy_difference_pp": 1.5925315760571102,
+      "val_loss_difference": 0.004319554075188581,
+      "test_loss_difference": 0.0034616251426498046
+    },
+    {
+      "effect": "width_256_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h256",
+      "seed": 43,
+      "val_accuracy_difference_pp": -1.0321100917431103,
+      "test_accuracy_difference_pp": -2.5260845689181854,
+      "val_loss_difference": 0.45520250950384566,
+      "test_loss_difference": 0.5214319936133294
+    },
+    {
+      "effect": "width_256_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h256",
+      "seed": 44,
+      "val_accuracy_difference_pp": -0.8027522935779907,
+      "test_accuracy_difference_pp": 0.49423393739703725,
+      "val_loss_difference": 0.3028435400866587,
+      "test_loss_difference": 0.23779278021471484
+    },
+    {
+      "effect": "width_512_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h512",
+      "seed": 42,
+      "val_accuracy_difference_pp": 0.5733944954128378,
+      "test_accuracy_difference_pp": -0.10982976386600951,
+      "val_loss_difference": 0.2575521556609268,
+      "test_loss_difference": 0.2591336170177678
+    },
+    {
+      "effect": "width_512_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h512",
+      "seed": 43,
+      "val_accuracy_difference_pp": -2.0642201834862317,
+      "test_accuracy_difference_pp": -1.9220208676551387,
+      "val_loss_difference": 0.06911577872180064,
+      "test_loss_difference": 0.00633493745019309
+    },
+    {
+      "effect": "width_512_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h512",
+      "seed": 44,
+      "val_accuracy_difference_pp": -1.4908256880733939,
+      "test_accuracy_difference_pp": -0.10982976386600951,
+      "val_loss_difference": 0.3562400975358597,
+      "test_loss_difference": 0.2636847142529055
+    }
+  ],
+  "effects": [
+    {
+      "effect": "dimension_300_minus_100",
+      "control": "old100_h128",
+      "treatment": "old300_h128",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": -0.8409785932721681,
+      "val_accuracy_difference_pp_std": 0.2886022337641747,
+      "test_accuracy_difference_pp_mean": 0.7138934651290526,
+      "test_accuracy_difference_pp_std": 0.47557682799804896,
+      "val_loss_difference_mean": 0.2061214578261068,
+      "val_loss_difference_std": 0.13131611591274112,
+      "test_loss_difference_mean": 0.14588438938677842,
+      "test_loss_difference_std": 0.17024862647726868
+    },
+    {
+      "effect": "dolma_minus_old_same_dimension",
+      "control": "old300_h128",
+      "treatment": "dolma300_h128",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 0.3058103975535187,
+      "val_accuracy_difference_pp_std": 1.2262243832068336,
+      "test_accuracy_difference_pp_mean": -1.1898224418817493,
+      "test_accuracy_difference_pp_std": 1.2405578528176782,
+      "val_loss_difference_mean": -0.12868986946362596,
+      "val_loss_difference_std": 0.09199917082548674,
+      "test_loss_difference_mean": -0.07321675129694394,
+      "test_loss_difference_std": 0.06860624779079846
+    },
+    {
+      "effect": "width_256_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h256",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": -0.3058103975535187,
+      "val_accuracy_difference_pp_std": 1.0655473902726529,
+      "test_accuracy_difference_pp_mean": -0.14643968515467934,
+      "test_accuracy_difference_pp_std": 2.1327439497951803,
+      "val_loss_difference_mean": 0.25412186788856433,
+      "val_loss_difference_std": 0.229356078795296,
+      "test_loss_difference_mean": 0.254228799656898,
+      "test_loss_difference_std": 0.25937604497088923
+    },
+    {
+      "effect": "width_512_minus_128",
+      "control": "dolma300_h128",
+      "treatment": "dolma300_h512",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": -0.9938837920489293,
+      "val_accuracy_difference_pp_std": 1.3872513235186523,
+      "test_accuracy_difference_pp_mean": -0.7138934651290526,
+      "test_accuracy_difference_pp_std": 1.046269021595699,
+      "val_loss_difference_mean": 0.22763601063952907,
+      "val_loss_difference_std": 0.1458812030842745,
+      "test_loss_difference_mean": 0.17638442290695547,
+      "test_loss_difference_std": 0.14728475396181762
+    }
+  ],
+  "source_assets": {
+    "dolma300": {
+      "dimension": 300,
+      "filter_definition": "build_vocab(train.text,min_freq=2,max_vocab=20000); exclude PAD/UNK; copy source bytes without rewriting floats",
+      "filter_uses_validation_or_test": false,
+      "filtered_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.task-vocab.txt",
+      "filtered_rows": 6898,
+      "filtered_sha256": "92ba1b691738e77cff51352f676aa9b596363af93fae83d5e6ba23b9b058a189",
+      "matched_lexical_type_fraction": 0.9661064425770308,
+      "pretraining_tokens": 220000000000,
+      "pretraining_tokens_precision": "rounded corpus size published by Stanford",
+      "provenance_json": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.txt.provenance.json",
+      "source_file": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.txt",
+      "source_rows": 1200001,
+      "source_sha256": "4ffd1518cd06992f57245b974016ad23f765a6b870aa084a6383ab02460bb425",
+      "source_url": "https://downloads.cs.stanford.edu/nlp/data/wordvecs/glove.2024.dolma.300d.zip",
+      "source_vocabulary_size": 1200001,
+      "task_lexical_types": 7140,
+      "train_sha256": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+    },
+    "old100": {
+      "dimension": 100,
+      "filter_definition": "build_vocab(train.text,min_freq=2,max_vocab=20000); exclude PAD/UNK; copy source bytes without rewriting floats",
+      "filter_uses_validation_or_test": false,
+      "filtered_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.task-vocab.txt",
+      "filtered_rows": 7063,
+      "filtered_sha256": "326be994c82de0018bdfe0bfaa2517e741b36ab61a8cfb0dc13f48d14bf16677",
+      "matched_lexical_type_fraction": 0.9892156862745098,
+      "pretraining_tokens": 6000000000,
+      "pretraining_tokens_precision": "rounded corpus size published by Stanford",
+      "provenance_json": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/provenance.json",
+      "source_file": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.txt",
+      "source_rows": 400000,
+      "source_sha256": "95dde4dfd627ab26608d33e76d1195ec059734bd29089ea52cadb08d07c64544",
+      "source_url": "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip",
+      "source_vocabulary_size": 400000,
+      "task_lexical_types": 7140,
+      "train_sha256": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+    },
+    "old300": {
+      "dimension": 300,
+      "filter_definition": "build_vocab(train.text,min_freq=2,max_vocab=20000); exclude PAD/UNK; copy source bytes without rewriting floats",
+      "filter_uses_validation_or_test": false,
+      "filtered_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "filtered_rows": 7063,
+      "filtered_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+      "matched_lexical_type_fraction": 0.9892156862745098,
+      "pretraining_tokens": 6000000000,
+      "pretraining_tokens_precision": "rounded corpus size published by Stanford",
+      "provenance_json": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.txt.provenance.json",
+      "source_file": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.txt",
+      "source_rows": 400000,
+      "source_sha256": "91125602f730fea7ca768736c6f442e668b49db095682bf2aad375db061c21ed",
+      "source_url": "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip",
+      "source_vocabulary_size": 400000,
+      "task_lexical_types": 7140,
+      "train_sha256": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+    }
+  },
+  "protocol": {
+    "config_source_asset": {
+      "dolma300_h128": "dolma300",
+      "dolma300_h256": "dolma300",
+      "dolma300_h512": "dolma300",
+      "old100_h128": "old100",
+      "old300_h128": "old300"
+    },
+    "configurations": {
+      "dolma300_h128": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 128,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "trainable_embeddings": true
+      },
+      "dolma300_h256": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 256,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "trainable_embeddings": true
+      },
+      "dolma300_h512": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 512,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "trainable_embeddings": true
+      },
+      "old100_h128": {
+        "dropout": 0.5,
+        "embedding_dim": 100,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 128,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "trainable_embeddings": true
+      },
+      "old300_h128": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+        "embedding_source": "glove",
+        "hidden_size": 128,
+        "kind": "lstm",
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "trainable_embeddings": true
+      }
+    },
+    "created_at_utc": "2026-11-29T00:38:29.219379+00:00",
+    "execution": {
+      "device": "cuda",
+      "hostname": "slurm-rtxp6000-195-065",
+      "num_threads": 4,
+      "slurm_job_id": "1949426",
+      "slurm_job_qos": "rtx-intern",
+      "slurm_node_list": "slurm-rtxp6000-195-065",
+      "slurm_step_id": "69"
+    },
+    "filtered_vectors": "Raw source lines selected using training-only vocabulary, preserving original values. Source and subset hashes are recorded separately.",
+    "fixed": {
+      "batch_size": 64,
+      "bidirectional": false,
+      "dropout": 0.5,
+      "epochs": 15,
+      "learning_rate": 0.001,
+      "max_length": 128,
+      "max_vocab": 20000,
+      "num_layers": 1,
+      "pooling": "last",
+      "regularization": "none",
+      "trainable_embeddings": true,
+      "vocab_min_freq": 2
+    },
+    "limitations": [
+      "Three training seeds; reused test set; exploratory results.",
+      "Equal epochs and updates control data exposure, not FLOPs or elapsed time.",
+      "Pretraining-source comparison includes corpus, vocabulary, and source training changes.",
+      "The task vocabulary is unchanged; larger source vocabulary does not automatically eliminate UNK."
+    ],
+    "primary_endpoint": "final_epoch",
+    "secondary_endpoint": "best_validation_checkpoint",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selection": "mean final validation accuracy, then mean validation BCE, fewer non-embedding parameters, config id",
+    "study": "GloVe dimensionality, updated pretraining source, and LSTM width",
+    "test_policy": "Select from all completed training-only metrics before parsing test data. Evaluate all declared configurations afterward; do not select from test."
+  },
+  "run_source_sha256": {
+    "old100_h128_seed42": {
+      "config.json": "224bb2a4a77ba8ac75bb0028ad1f633d7f8296fd81f292a96fd7062377df1db3",
+      "metrics.json": "8ee3d4c1d39d4fa64232e27a8be3c8476a020801e8d76be4fa7d29ed45baaafc",
+      "history.csv": "c6c073a174dc839613f63f21de2b0ed9cb1797b8e68fd28eb6d8b943f00f2518"
+    },
+    "old100_h128_seed43": {
+      "config.json": "0b5e1537c1566b03fb624cf615f94f31ed68cf408dbf2510277f578365a7743b",
+      "metrics.json": "f1375d73b4ea0a320396f3b892d5152483cc904c20afc1adee8c470a36f631ce",
+      "history.csv": "da07e2fc056453b80eb7a381a19eed48ee9c0d7bf832de0be38a3a1a420eb769"
+    },
+    "old100_h128_seed44": {
+      "config.json": "dae100d1472e97b5b144c594be4fbe2097cd73ed3c608f55f1504007182f8db0",
+      "metrics.json": "bef1257c33687a07da69f30f50a4cada2c94e865dedcb5c5bf82e785fb2b0e0c",
+      "history.csv": "2a4b01a79f82a685410c2d876225c10fa3e0f12fddc31a33978abf8dbf03d123"
+    },
+    "old300_h128_seed42": {
+      "config.json": "a8f1fd08199ee5a616ad653866841d8fa0396fbefd0857f0e1724db6a6cb45e3",
+      "metrics.json": "04d904d3132cfb6000970d23eb9ea81f8516db4cd6ef41b8015d32ab63802f0a",
+      "history.csv": "9a4049ea75a7f560f4ff1aaeb0a857f080cc02991d85baec3b7024d8f9629f41"
+    },
+    "old300_h128_seed43": {
+      "config.json": "f1cebeb62b7d8b7a229151b18db06a44cbb34537d4caf4b5a8b2dd80507cc416",
+      "metrics.json": "3f17c57a866d4106a9deb2fb9dc2ee24fa55500deb56619630a3e07917608aac",
+      "history.csv": "309cd06a9afd6d55d1e0869321311efacf21f1998d5ab1c0f8aa95b923879e0b"
+    },
+    "old300_h128_seed44": {
+      "config.json": "a531cb4540908b9cd014bf8b738929cb1b8d5c70fb6534d3b17bcebff390c0c0",
+      "metrics.json": "368c9d6d43f32f6649d3bb3c7d8f223aea01154fdecbb4db45647d5b1c65031c",
+      "history.csv": "fd2950f5b145d3787322e274ee186100f520f29bbc8d641465a36f7d1fdf026a"
+    },
+    "dolma300_h128_seed42": {
+      "config.json": "c2c77e98248451befed84dd11bfdf9b8718319e481779ac7191c09fe03ada46d",
+      "metrics.json": "805ef14af847768d8b2e0262ec4eb58b4ab40ec63878513815a21faf6581b5d6",
+      "history.csv": "b0d79962ca4789693aad5cc2bd63559348e1d0a739fed0f6b4cb82ee8284ffbc"
+    },
+    "dolma300_h128_seed43": {
+      "config.json": "6a603d04c2ab7d95464ee85996a7da42da6d66d7e737ff0970f0ddbfdf2b0ace",
+      "metrics.json": "ce354b07b2de6acfa06d36a5f78d7e99c36ea1bf1f206853faaf5e113a75f8f2",
+      "history.csv": "0cfb4abaceaaad89c0f392bd650db4966f63e27ee8cd9a084a4aacfdb315fbe7"
+    },
+    "dolma300_h128_seed44": {
+      "config.json": "1d4cfe21f46955c61673be21f444292e4cb78afe2e7aaa5d75c7dcb9113ad3c2",
+      "metrics.json": "34d400572bee93eb63ca7abe41cc023b8e7a1e45e817bbfcaf54a0f4ca6ce990",
+      "history.csv": "0162e70c5c0d5017111550a3375ecefc4b9729e34fadbda4f5878171e1dc5842"
+    },
+    "dolma300_h256_seed42": {
+      "config.json": "baecbd13377282c8e8f62f4a036a128d70ee9851be37f7f0e5e1a25b20ec148c",
+      "metrics.json": "df2a9cfa26001f0b6326efcd88ad8300dc6b499bd2e7236c51a32db80ae1644a",
+      "history.csv": "67d07fa4215a6e4944eac52a84a4f1d5e06180d562a588bd86a2dd283db58450"
+    },
+    "dolma300_h256_seed43": {
+      "config.json": "386effd94c5fc969bcf23f3bf07c65042e8706b360dcc32cfdaf97c6b4820fa2",
+      "metrics.json": "e7f6ae367ff91636899abb6c6c0f139f1cee44954a4970e3b98db856c4d1a1ee",
+      "history.csv": "4c83e82d262e6076467c4cffa7ed618255a3f995eefdf3892f2e9e3fb148be6e"
+    },
+    "dolma300_h256_seed44": {
+      "config.json": "33ee3e3c078f5143a3afcf79bb9833072a39bf0412361529f757c299919be4c6",
+      "metrics.json": "c8639f8c4c476108b5080176a5e69052be738a0773c731b2f259912ce8b46cae",
+      "history.csv": "48c3134e7401037f2b281eab0a7e0b39d00a285e40af7130e82ed14231588a45"
+    },
+    "dolma300_h512_seed42": {
+      "config.json": "fe4a4f197e3e8776bc747daeec3f726f996ccb52db1b0b00c3353c38c92604ba",
+      "metrics.json": "49cf68dad54cb57347be7e16747a1463bfed98ecbd1de2d3a64561cb65a821bc",
+      "history.csv": "a7174a3204c452b39eb544ec95b8b597daca2d538a1daaa42bab2b038401699c"
+    },
+    "dolma300_h512_seed43": {
+      "config.json": "6de221ad67b18b7e53dea928e49e540f8e3c0d138e47c2070c7924f76b6e8220",
+      "metrics.json": "eb9e8eeb688132184f6a12bbf26aaedbaa111d43bdfedd0f52c853a0f62c9c02",
+      "history.csv": "63a078a5a4c8efe9939f4c111ee6497b2d8f5b1ba331cfa39907072631525d83"
+    },
+    "dolma300_h512_seed44": {
+      "config.json": "75db031c08e54d98665f111b5142502387f6d73f86e6e685204d4e13b8d8da7f",
+      "metrics.json": "03383d67c79f679cc1cb7ea08156e13fd716f79808ea250da43ac4d67333602c",
+      "history.csv": "d74624b2b24fdf668d3df6f4ccbeb3d5a6b13efe2249abbb069bd4beae4747aa"
+    }
+  },
+  "source_provenance_note": "Original corpus/token/vocabulary/full-file hashes belong to source_assets. Loaded filtered rows/hash describe a train-vocabulary subset of that source and are not its original vocabulary size.",
+  "limitations": [
+    "Three training seeds; SD describes seed variability, not a confidence interval.",
+    "Paired effects compare the same declared seeds and report descriptive mean and sample SD.",
+    "The test set was reused from previous experiments; this is an exploratory follow-up.",
+    "The Dolma-versus-6B source contrast changes the released pretraining resource and corpus together; it does not isolate corpus size alone.",
+    "Configuration selection uses only mean final validation accuracy, validation BCE and parameter count.",
+    "Same epochs and updates control data exposure; wider models have different parameter counts and compute.",
+    "Vocabulary and tokenizer remain fixed; loading new vectors does not itself remove UNK tokens."
+  ]
+}
