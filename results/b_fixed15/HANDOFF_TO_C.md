@@ -4,7 +4,7 @@
 
 ## Lightweight GitHub delivery
 
-Start with [the Chinese delivery guide](GITHUB_DELIVERY.md). GitHub includes the
+Start with [the delivery guide](GITHUB_DELIVERY.md). GitHub includes the
 source code, protocols and 16 correctness tests; aggregate and per-run metric
 tables covering all 55 runs (51 selection plus 4 confirmation); all 11 PNG/PDF
 figure pairs; diagnostic summaries, protocols and sample information; and the
@@ -24,6 +24,8 @@ This is an **exploratory, sequential validation-tuning study** on the shared SST
 
 Every run uses exactly **15 epochs and 1,635 optimizer updates**, with early stopping disabled. The final epoch is the primary endpoint for validation ranking, test metrics, learning curves and canonical predictions. The best-validation checkpoint from within those 15 epochs is retained only as a clearly labelled supplementary endpoint; it does not replace the epoch-15 comparison. Shared training settings include Adam, learning rate 0.001, batch size 64, gradient clipping 1, learned 128-dimensional embeddings, and a single unidirectional recurrent layer. Vocabulary and preprocessing are fitted using training data only. Parameters, data/vocabulary/source hashes, initial embeddings within each seed, all 15 epoch records, and every optimizer step are audited before summarization.
 
+The shared train/validation/test splits contain 6,920/872/1,821 rows, and the training vocabulary has 7,142 entries. Classification uses the last valid hidden state; packed sequences exclude padding from recurrent computation. There is no gradient accumulation, and each epoch has 109 optimizer updates. All 55 runs together comprise 825 epochs, 89,925 updates and 5,709,000 training-example presentations over the same 6,920-row training split. Their recorded training loops total 553.5 seconds, including training/validation evaluation, checkpoint saving and logging. Computation used one NVIDIA RTX PRO 6000 Blackwell GPU and four CPU threads in an existing intern-low allocation; see [experiment.json](experiment.json) and [compute.json](compute.json).
+
 Selection seeds: [42, 43, 44]. Configuration ranking is descending **mean final validation accuracy**, then ascending **mean final validation BCE**, **non-embedding parameters**, and **configuration id**. Mean accuracy is rounded to 12 decimal places only for ranking, to remove binary floating-point noise when seed totals are exactly equal. Stage 1 chooses dropout among the declared LSTM candidates; stage 2 freezes dropout and selects width; stage 3 freezes both and selects regularization. Reused configurations refer to the same saved runs rather than independent retrainings. The manifest records the stage dependencies and the exact candidate sets.
 
 L1 and L2 act on encoder and classifier **matrix weights only**; embeddings and biases are excluded. The objectives are `BCE + λ Σ|w|` for L1 and `BCE + (λ/2) Σw²` for L2. These are unnormalized sums, so coefficient strength depends on parameter count. Adam uses no weight decay. Training and validation `loss` curves are evaluation-mode **BCE only**, while online objective/penalty columns separately record regularized optimization. Therefore the plotted BCE curves remain comparable between penalties.
@@ -41,6 +43,9 @@ The tables report **mean ± sample standard deviation across training seeds**. T
 | rnn_h304_d0 | 3 | 3 | 70.80 ± 2.12 | 71.96 ± 1.95 | 66.04 ± 2.96 | 73.13 ± 1.16 |
 | lstm_h128_d02 | 3 | 3 | 75.00 ± 0.20 | 76.51 ± 1.92 | 70.98 ± 4.08 | 76.64 ± 0.58 |
 | lstm_h128_d05 | 3 | 3 | 75.88 ± 0.35 | 77.85 ± 1.08 | 71.25 ± 1.58 | 76.70 ± 1.57 |
+
+This fixed-15-epoch study selects dropout 0.5. The earlier early-stopping study selected 0.2 under a different training and selection policy, so its ranking does not transfer directly to this protocol.
+
 ## stage2: lstm_width
 
 | Configuration | n | n test evaluated | Final val (%) | Final test (%) | Negation test (%) | Best-checkpoint test (%) [supplement] |
@@ -105,6 +110,8 @@ Selected configuration: `lstm_h128_d05_l1_1e-04`. Matched no-penalty control: `l
 | All frozen-configuration seeds | 42, 43, 44, 45, 46 | 76.42 ± 1.23 | 77.21 ± 0.75 | 75.69 ± 0.38 | 77.86 ± 0.81 | -0.65 |
 
 The validation-selected penalty does **not** improve mean final-epoch test accuracy over the no-penalty control in any displayed seed group. Its validation advantage did not translate into a test-accuracy benefit, and the extra-seed check does not support calling the selected L1/L2 model stronger. This is a result for this dataset and training protocol, not evidence that regularization is universally harmful. The recorded validation selection remains unchanged. Test or confirmation scores are not used to replace the selected configuration; the control remains a reported comparison.
+
+L1 does shrink the targeted matrix weights: across five seeds, the mean fraction with absolute value below 1e-3 rises from approximately 0.93% to 83.20%, while mean test BCE falls from 1.456 to 1.009. These changes do not improve mean test accuracy and do not imply pruning or faster dense execution. The recorded values are in [robustness_5seed.csv](robustness_5seed.csv).
 
 ## Parameter accounting
 
@@ -225,7 +232,7 @@ Times use the same machine, fixed input batches and predeclared seed, with warm-
 
 ## Deliverables for C
 
-- [Delivery guide](GITHUB_DELIVERY.md): Chinese reading order, figure index and exact scope.
+- [Delivery guide](GITHUB_DELIVERY.md): reading order, figure index and exact scope.
 - [stages.json](stages.json), [configs.json](configs.json), [validation_decisions.csv](validation_decisions.csv): candidate sets, frozen decisions and reproducible ranking.
 - [runs.csv](runs.csv), [summary.csv](summary.csv), `stage*_summary.csv`, [parameters.csv](parameters.csv): all 51 primary selection-seed runs and model size.
 - [endpoint_comparison.csv](endpoint_comparison.csv): final primary endpoint versus best-checkpoint supplement.
