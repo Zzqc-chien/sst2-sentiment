@@ -6,7 +6,7 @@ schedule. The user-confirmed reporting endpoint is **epoch 15**. Across seeds
 42/43/44, validation accuracy is **81.57% ± 0.29%** and test accuracy is
 **83.05% ± 0.75%** (mean ± sample SD).
 
-- [当前中文交付说明：配置、结果、文件索引与复现](docs/CURRENT_DELIVERY_ZH.md)
+- [Current delivery guide: configuration, results, file index and reproduction](docs/CURRENT_DELIVERY.md)
 - [Current delivery files](results/current_delivery/)
 - [Ten-row experiment progression](results/experiment_progression.csv)
 - [Exact seed-42 standalone reproduction check](results/current_delivery/reproduction_verification.json)
@@ -59,7 +59,7 @@ Use a fresh output directory. The final runner trains the frozen configuration
 without historical run directories or control checkpoints. It saves every epoch,
 records validation-only stopping decisions before test evaluation, then reports
 epoch 15 and the stopping supplement separately. An unchanged-vector, train-only
-vocabulary subset of the official GloVe file is also accepted. The Chinese
+vocabulary subset of the official GloVe file is also accepted. The delivery
 guide includes the optional filtering command and output details.
 
 ## Data and prediction interface
@@ -88,11 +88,11 @@ and reproduction code.
 
 ## Historical experiments
 
-The [original fixed-15 report](results/b_fixed15/HANDOFF_TO_C_ZH.md) and
+The [original fixed-15 report](results/b_fixed15/HANDOFF_TO_C.md) and
 [original protocol](docs/FIXED15_EXPERIMENTS.md) preserve the earlier random-128d
 embedding study, including its validation-selected L1 model. That L1 selection is
 historical and is not the current model. Pooling, frozen embeddings, Dolma,
 width/depth and deeper-model scheduler experiments remain available through the
-[current guide's experiment index](docs/CURRENT_DELIVERY_ZH.md#历史实验与未采纳路线).
+[current guide's experiment index](docs/CURRENT_DELIVERY.md#historical-experiments-and-unadopted-variants).
 The two-LSTM/two-FC scheduled model did not improve the current epoch-15 result,
 so the delivery retains one LSTM layer and one classifier layer.
