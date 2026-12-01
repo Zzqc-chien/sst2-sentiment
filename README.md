@@ -1,78 +1,98 @@
-# SST-2 Sentiment: Baselines vs. LSTM
+# SST-2 Sentiment: TF-IDF, RNN and LSTM
 
-## Start here
+The current delivery is a **single-layer LSTM with one linear classifier**, hidden
+size 128, fine-tuned GloVe 6B 300d embeddings, and a warmup/cosine learning-rate
+schedule. The user-confirmed reporting endpoint is **epoch 15**. Across seeds
+42/43/44, validation accuracy is **81.57% ± 0.29%** and test accuracy is
+**83.05% ± 0.75%** (mean ± sample SD).
 
-This repository provides a **lightweight handoff for C**: code, protocols, 16
-correctness tests, results covering all 55 training runs, 11 PNG/PDF figure pairs,
-diagnostic summaries, and canonical seed-42 predictions. Trained checkpoints,
-raw per-run logs, pipeline logs, and local delivery ZIPs are excluded from GitHub.
+- [当前中文交付说明：配置、结果、文件索引与复现](docs/CURRENT_DELIVERY_ZH.md)
+- [Current delivery files](results/current_delivery/)
+- [Ten-row experiment progression](results/experiment_progression.csv)
+- [Exact seed-42 standalone reproduction check](results/current_delivery/reproduction_verification.json)
+- [Original scheduler study and both checkpoint policies](results/warmup_cosine/report.json)
 
-- [中文快速入口与文件清单](results/b_fixed15/GITHUB_DELIVERY.md)
-- [中文实验说明](results/b_fixed15/HANDOFF_TO_C_ZH.md)
-- [English experimental report](results/b_fixed15/HANDOFF_TO_C.md)
-- [Fixed-epoch protocol](docs/FIXED15_EXPERIMENTS.md)
+## Current model and results
 
-## Current fixed 15 epoch study
+The classifier takes the last valid LSTM hidden state, with dropout 0.5 and no
+L1/L2 penalty. Adam peaks at `1e-3` for the LSTM/classifier and `3e-4` for embeddings.
+Training uses batch size 64 for 15 epochs: 1,635 updates, including 50 warmup
+updates (`warmup_ratio=0.03`). Cosine decay ends at `1e-5` and `3e-6`, respectively.
 
-The completed study contains 51 selection runs and 4 confirmation runs. Every run
-uses exactly 15 epochs and 1,635 optimizer updates, without early stopping.
-Primary results use the epoch-15 checkpoint; best-validation checkpoints are
-labelled secondary results. Selection seeds 42/43/44 choose dropout, LSTM width,
-and L1/L2 regularization using validation data only. Seeds 45/46 check the frozen
-final configuration and its matching no-penalty control.
+The retained improvement sequence uses the same three seeds and epoch-15 endpoint:
 
-Validation selected LSTM hidden=128, dropout=0.5, and L1=1e-4. Its five-seed test
-accuracy is **77.21% ± 0.75%**, compared with **77.86% ± 0.81%** for the matching
-no-L1/L2 control: the validation gain did not translate into a test-accuracy gain.
-The recorded validation selection is retained. TF-IDF NB and LR achieve 81.88%
-and 79.68%, respectively. SDs describe training-seed variation, not confidence
-intervals. The reused test set makes this an exploratory follow-up study.
+| LSTM h128 setting | Test accuracy % |
+| --- | ---: |
+| Random 128d embeddings, dropout 0.5 | 77.85 ± 1.08 |
+| GloVe 6B 300d, fine-tuned | 80.63 ± 0.62 |
+| + Lower embedding learning rate (`3e-4`) | 82.32 ± 0.22 |
+| + Warmup and cosine decay — current delivery | **83.05 ± 0.75** |
 
-The full candidate grid and all seeds remain visible in
-[summary.csv](results/b_fixed15/summary.csv),
-[runs.csv](results/b_fixed15/runs.csv),
-[confirmation_runs.csv](results/b_fixed15/confirmation_runs.csv), and
-[five-seed results](results/b_fixed15/robustness_5seed.csv).
+TF-IDF unigram/bigram NB and LR score 81.88% and 79.68% on the same test split.
+These are single fitted baselines. The GloVe step changes both initialization and
+embedding dimension; it is not an isolated estimate of pretraining alone.
 
-## Setup and reproduction
+Validation-BCE patience-3 stopping replay is a separate supplement: the scheduled
+model scores **81.71% ± 0.98%** on test. That study's frozen validation selection
+chooses `fixed_lr`; warmup/cosine must not be described as its validation winner.
+All 15 epochs were actually trained. Repeated use of the same test set makes the
+follow-up comparisons exploratory; seed SDs are not confidence intervals.
+
+## Reproduce the final configuration
 
 ```bash
-pip install -r requirements.txt
-python src/data.py          # only needed if the shared CSVs are absent
+pip install -r requirements-experiments.txt
 python -m unittest discover -s tests -v
-python src/run_staged.py --output-dir results/b_fixed15_repro --device auto --num-threads 4 --no-publish
+# Only if the shared data CSVs are absent:
+python src/data.py
+# Only if the official GloVe text file is absent:
+python src/download_glove.py \
+  --archive-url https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip \
+  --member glove.6B.300d.txt
+python src/run_final.py \
+  --embedding-path data/pretrained/glove.6B.300d.txt \
+  --output-dir results/final_repro --device auto --num-threads 4 \
+  --seeds 42 43 44
 ```
 
-Use a fresh output directory for reproduction; `--no-publish` preserves the
-published shared prediction files. The staged runner recreates the omitted raw
-training artifacts before generating the reports. Summarization and gradient
-diagnostics require these local training artifacts; the lightweight GitHub copy
-alone does not contain model weights. No ZIP download is needed to read the
-included reports, tables and figures.
+Use a fresh output directory. The final runner trains the frozen configuration
+without historical run directories or control checkpoints. It saves every epoch,
+records validation-only stopping decisions before test evaluation, then reports
+epoch 15 and the stopping supplement separately. An unchanged-vector, train-only
+vocabulary subset of the official GloVe file is also accepted. The Chinese
+guide includes the optional filtering command and output details.
 
-On the existing cluster environment, run `bash scripts/run_fixed15.sh` within an
-allocated compute step. Configure `SST2_PYTHON`, `SST2_DEVICE`, `SST2_THREADS`, and
-`SST2_OUTPUT_DIR` as needed. Checkpoints remain available locally and can be
-provided separately if C needs inference without retraining.
+## Data and prediction interface
 
-## Baselines and prediction interface
+The shared CSVs come from [SetFit/sst2](https://huggingface.co/datasets/SetFit/sst2):
+6,920 train, 872 validation and 1,821 test sentences, with labels 0/1 for
+negative/positive. Training alone defines the 7,142-token vocabulary. See the
+[dataset analysis and visualization](results/data_analysis/dataset_overview.png)
+and [analysis data](results/data_analysis/analysis.json).
+
+Use [current canonical predictions](results/current_delivery/canonical_preds/)
+for the handoff. `preds_lstm.csv` is seed 42, epoch 15, in unchanged test-row order,
+with columns `text,label,pred`. Its test accuracy is **83.91%**, distinct from the
+three-seed mean. `lstm_probabilities.csv` contains probabilities; NB/LR and
+historical RNN predictions are also included.
 
 ```bash
-python src/baselines.py       # TF-IDF unigram+bigram NB and Logistic Regression
-python src/error_analysis.py  # negation comparison over shared predictions
+python src/error_analysis.py \
+  --predictions-dir results/current_delivery/canonical_preds \
+  --output-dir results/current_delivery/error_analysis
 ```
 
-Shared predictions use `text,label,pred` in the original `data/test.csv` row order.
-The [canonical predictions](results/b_fixed15/canonical_preds/) distinguish the
-selected LSTM, RNN, no-penalty LSTM control, and best-checkpoint supplement. Neural
-canonical files use fixed seed 42 and are distinct from multi-seed mean scores.
+Large pretrained vectors, trained checkpoints and raw run directories are
+excluded from Git; the repository includes readable reports, figures, provenance
+and reproduction code.
 
-## Earlier experiment context
+## Historical experiments
 
-The earlier early-stopping study is preserved locally. Its full run directory and
-archives are excluded from this lightweight delivery. The current repository
-retains the [paired comparison](results/b_fixed15/early_stopping_vs_fixed15.csv)
-and [comparison summary](results/b_fixed15/early_stopping_vs_fixed15_summary.csv)
-of old early-stop best checkpoints, new epoch-15 endpoints, and new within-budget
-best-validation checkpoints. These explain changes in training budget and
-checkpoint policy; they do not determine the current selected configuration.
+The [original fixed-15 report](results/b_fixed15/HANDOFF_TO_C_ZH.md) and
+[original protocol](docs/FIXED15_EXPERIMENTS.md) preserve the earlier random-128d
+embedding study, including its validation-selected L1 model. That L1 selection is
+historical and is not the current model. Pooling, frozen embeddings, Dolma,
+width/depth and deeper-model scheduler experiments remain available through the
+[current guide's experiment index](docs/CURRENT_DELIVERY_ZH.md#历史实验与未采纳路线).
+The two-LSTM/two-FC scheduled model did not improve the current epoch-15 result,
+so the delivery retains one LSTM layer and one classifier layer.

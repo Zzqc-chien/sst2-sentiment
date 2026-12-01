@@ -30,10 +30,14 @@ try:
     from .data import DATA_DIR
     from .neural import (SentimentRNN, TextDataset, build_vocab, load_checkpoint,
                          make_loader, tokenize)
+    from .lr_schedule import (compute_warmup_steps, learning_rate_factor,
+                              set_optimizer_learning_rates, validate_schedule_parameters)
 except ImportError:
     from data import DATA_DIR
     from neural import (SentimentRNN, TextDataset, build_vocab, load_checkpoint,
                         make_loader, tokenize)
+    from lr_schedule import (compute_warmup_steps, learning_rate_factor,
+                             set_optimizer_learning_rates, validate_schedule_parameters)
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,7 +68,7 @@ REGULARIZATION_SCOPE = (
 def regularized_parameters(model):
     return [parameter for module in (model.encoder, model.classifier)
             for name, parameter in module.named_parameters()
-            if name.startswith("weight") and parameter.ndim >= 2]
+            if name.rsplit(".", 1)[-1].startswith("weight") and parameter.ndim >= 2]
 
 
 def regularization_penalty(model, kind, strength):
@@ -110,6 +114,15 @@ def hash_json(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def module_hash(module):
+    """Fingerprint initial component values without advancing any RNG."""
+    digest = hashlib.sha256()
+    for name, tensor in module.state_dict().items():
+        digest.update(name.encode())
+        digest.update(tensor.detach().cpu().numpy().tobytes())
+    return digest.hexdigest()
+
+
 def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
@@ -134,23 +147,57 @@ def parameter_counts(model):
                                    ("classifier", model.classifier))}
     counts["total_params"] = sum(p.numel() for p in model.parameters())
     counts["non_embedding_params"] = counts["recurrent_params"] + counts["classifier_params"]
+    counts["trainable_params"] = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    counts["embedding_trainable_params"] = sum(p.numel() for p in model.embedding.parameters()
+                                              if p.requires_grad)
     return counts
 
 
+def build_optimizer(model, learning_rate=LEARNING_RATE, embedding_learning_rate=None):
+    """Build Adam with an optional lower embedding rate and auditable groups.
+
+    Equal rates retain the previous single group and model parameter order.
+    Frozen parameters never enter an optimizer group.
+    """
+    embedding_learning_rate = (learning_rate if embedding_learning_rate is None
+                               else embedding_learning_rate)
+    for name, value in (("learning_rate", learning_rate),
+                        ("embedding_learning_rate", embedding_learning_rate)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value) or value <= 0:
+            raise ValueError(f"{name} must be a positive finite number")
+    embedding = [parameter for parameter in model.embedding.parameters() if parameter.requires_grad]
+    non_embedding = [parameter for name, parameter in model.named_parameters()
+                     if not name.startswith("embedding.") and parameter.requires_grad]
+    if embedding and embedding_learning_rate != learning_rate:
+        groups = [{"params": embedding, "lr": float(embedding_learning_rate)},
+                  {"params": non_embedding, "lr": float(learning_rate)}]
+        names = ["embedding", "encoder_classifier"]
+        optimizer = torch.optim.Adam(groups, lr=float(learning_rate), weight_decay=0.0)
+    else:
+        parameters = [parameter for parameter in model.parameters() if parameter.requires_grad]
+        optimizer = torch.optim.Adam(parameters, lr=float(learning_rate), weight_decay=0.0)
+        names = ["all_trainable" if embedding else "encoder_classifier"]
+    metadata = [{"name": name, "learning_rate": group["lr"],
+                 "parameter_count": sum(parameter.numel() for parameter in group["params"])}
+                for name, group in zip(names, optimizer.param_groups)]
+    return optimizer, metadata
+
+
 def gradient_stats(model):
-    """Pre-clipping norms; RMS divides each group's squared norm by its size."""
+    """Pre-clipping norms; inactive/frozen gradient groups have RMS zero."""
     sums = []
     sizes = []
     for module in (model.embedding, model.encoder, model.classifier):
         gradients = [p.grad.detach() for p in module.parameters() if p.grad is not None]
-        sums.append(torch.stack([grad.float().square().sum() for grad in gradients]).sum())
+        sums.append(torch.stack([grad.float().square().sum() for grad in gradients]).sum()
+                    if gradients else next(module.parameters()).new_zeros(()))
         sizes.append(sum(grad.numel() for grad in gradients))
     values = torch.stack(sums).cpu().tolist()
     return {
         "total_norm_pre_clip": float(sum(values) ** 0.5),
-        "embedding_rms": float((values[0] / sizes[0]) ** 0.5),
-        "recurrent_rms": float((values[1] / sizes[1]) ** 0.5),
-        "classifier_rms": float((values[2] / sizes[2]) ** 0.5),
+        "embedding_rms": float((values[0] / sizes[0]) ** 0.5) if sizes[0] else 0.0,
+        "recurrent_rms": float((values[1] / sizes[1]) ** 0.5) if sizes[1] else 0.0,
+        "classifier_rms": float((values[2] / sizes[2]) ** 0.5) if sizes[2] else 0.0,
     }
 
 
@@ -311,40 +358,90 @@ def run_configuration(config, frames, datasets, vocab, output_dir, device, resum
         if existing != config and not overwrite:
             raise ValueError(f"Configuration mismatch in {run_dir}; use a new output directory "
                              "or --overwrite to replace this run")
-        required = ["training_metrics.json", "history.csv", "gradients.csv", "checkpoint.pt",
+        required = ["training_metrics.json", "history.csv", "gradients.csv", "lr_history.csv", "checkpoint.pt",
                     "checkpoint_final.pt"]
         if resume and existing == config and all((run_dir / name).is_file() for name in required):
             metrics = json.loads((run_dir / "training_metrics.json").read_text())
-            if metrics.get("training_complete") and metrics.get("config_fingerprint") == hash_json(config):
+            epoch_files_complete = (not config.get("save_every_epoch", False) or
+                                    all((run_dir / f"checkpoint_epoch_{epoch:02d}.pt").is_file()
+                                        for epoch in range(1, metrics.get("epochs_trained", 0) + 1)))
+            if (metrics.get("training_complete") and metrics.get("config_fingerprint") == hash_json(config)
+                    and epoch_files_complete):
                 print(f"[{config_id} seed={seed}] training complete, skipping", flush=True)
                 if defer_test:
                     return metrics
                 return evaluate_trained_run(run_dir, frames[2], device, resume=resume)
     # Remove completion marker before replacing an incomplete or deliberately rerun experiment.
     for filename in ("metrics.json", "training_metrics.json", "predictions.csv",
-                     "predictions_best.csv", "predictions_final.csv"):
+                     "predictions_best.csv", "predictions_final.csv", "lr_history.csv"):
         stale_path = run_dir / filename
         if stale_path.exists():
             stale_path.unlink()
+    # A restarted or explicitly overwritten run must not retain stale snapshots
+    # from a different or longer training trajectory.
+    for stale_path in run_dir.glob("checkpoint_epoch_*.pt"):
+        stale_path.unlink()
     write_json(config_path, config)
     set_seed(seed)
     model_config = {
-        "kind": config["kind"], "vocab_size": len(vocab), "embedding_dim": EMBEDDING_DIM,
+        "kind": config["kind"], "vocab_size": len(vocab),
+        "embedding_dim": config.get("embedding_dim", EMBEDDING_DIM),
         "hidden_size": config["hidden_size"], "dropout": config["dropout"],
+        "pooling": config.get("pooling", "last"),
+        "trainable_embeddings": config.get("trainable_embeddings", True),
+        "num_layers": config.get("num_layers", 1), "fc_layers": config.get("fc_layers", 1),
     }
-    model = SentimentRNN(**model_config).to(device)
+    model = SentimentRNN(**model_config)
+    embedding_source = config.get("embedding_source", "random")
+    embedding_metadata = {"source": embedding_source, "dimension": model_config["embedding_dim"],
+                          "trainable": model_config["trainable_embeddings"],
+                          "freeze_scope": "entire embedding table, including UNK and unmatched random rows"
+                                          if not model_config["trainable_embeddings"] else "none"}
+    if embedding_source == "glove":
+        try:
+            from .pretrained import initialize_glove_embeddings
+        except ImportError:
+            from pretrained import initialize_glove_embeddings
+        embedding_metadata.update(initialize_glove_embeddings(
+            model, vocab, config["embedding_path"], train_texts=frames[0].text))
+        if embedding_metadata["sha256"] != config["embedding_sha256"]:
+            raise ValueError("Pretrained source changed after the experiment was configured")
+    elif embedding_source != "random":
+        raise ValueError("embedding_source must be random or glove")
+    initial_encoder_hash = module_hash(model.encoder)
+    initial_classifier_hash = module_hash(model.classifier)
+    model = model.to(device)
     initial_embedding_hash = hashlib.sha256(
         model.embedding.weight.detach().cpu().numpy().tobytes()).hexdigest()
-    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=0.0)
+    learning_rate = config.get("learning_rate", LEARNING_RATE)
+    embedding_learning_rate = config.get("embedding_learning_rate", learning_rate)
+    optimizer, optimizer_groups = build_optimizer(model, learning_rate, embedding_learning_rate)
+    save_every_epoch = config.get("save_every_epoch", False)
+    if not isinstance(save_every_epoch, bool):
+        raise ValueError("save_every_epoch must be a boolean")
     train_loader = make_loader(datasets[0], BATCH_SIZE, shuffle=True, seed=seed)
     train_eval_loader = make_loader(datasets[0], BATCH_SIZE, seed=seed + 10000)
     val_loader = make_loader(datasets[1], BATCH_SIZE, seed=seed + 20000)
+    schedule_parameters = validate_schedule_parameters(
+        config.get("lr_scheduler", "none"), config.get("warmup_ratio", .03),
+        config.get("min_lr_ratio", .01))
+    lr_scheduler = schedule_parameters["lr_scheduler"]
+    planned_total_steps = len(train_loader) * config["max_epochs"]
+    warmup_steps = (compute_warmup_steps(planned_total_steps, schedule_parameters["warmup_ratio"])
+                    if lr_scheduler == "warmup_cosine" else 0)
+    # Validate the finite budget before training or writing partial LR logs.
+    learning_rate_factor(1, planned_total_steps, **schedule_parameters)
+    peak_lrs = [group["lr"] for group in optimizer.param_groups]
+    first_optimizer_groups = None
+    final_optimizer_groups = None
     counts = parameter_counts(model)
     history = []
     gradient_rows = []
+    lr_rows = []
     best_accuracy, best_loss, best_epoch = -1.0, float("inf"), 0
     stale_epochs = 0
     step = 0
+    epoch_checkpoint_write_seconds = 0.0
     synchronize(device)
     started = time.perf_counter()
     print(f"[{config_id} seed={seed}] start on {device}; "
@@ -376,6 +473,19 @@ def run_configuration(config, frames, datasets, vocab, output_dir, device, resum
                                   "bce_loss": bce.item(), "regularization_penalty": penalty.item(),
                                   "objective_loss": loss.item()})
             nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP, error_if_nonfinite=True)
+            factor = learning_rate_factor(step, planned_total_steps, **schedule_parameters)
+            if lr_scheduler != "none":
+                set_optimizer_learning_rates(optimizer, peak_lrs, factor)
+            actual_groups = [{**metadata, "learning_rate": group["lr"]}
+                             for metadata, group in zip(optimizer_groups, optimizer.param_groups)]
+            if first_optimizer_groups is None:
+                first_optimizer_groups = actual_groups
+            final_optimizer_groups = actual_groups
+            group_rates = {metadata["name"]: group["lr"]
+                           for metadata, group in zip(optimizer_groups, optimizer.param_groups)}
+            lr_rows.append({"step": step, "epoch": epoch, "factor": factor,
+                            "embedding_lr": group_rates.get("embedding", group_rates.get("all_trainable")),
+                            "encoder_classifier_lr": group_rates.get("encoder_classifier", group_rates.get("all_trainable"))})
             optimizer.step()
             online_loss_sum += bce.item() * labels.numel()
             online_penalty_sum += penalty.item() * labels.numel()
@@ -406,8 +516,15 @@ def run_configuration(config, frames, datasets, vocab, output_dir, device, resum
                             epoch, "best_validation", val_metrics, best_epoch, best_accuracy, best_loss)
         else:
             stale_epochs += 1
+        if save_every_epoch:
+            checkpoint_started = time.perf_counter()
+            save_checkpoint(run_dir / f"checkpoint_epoch_{epoch:02d}.pt", model, model_config,
+                            vocab, config, epoch, "epoch", val_metrics,
+                            best_epoch, best_accuracy, best_loss)
+            epoch_checkpoint_write_seconds += time.perf_counter() - checkpoint_started
         pd.DataFrame(history).to_csv(run_dir / "history.csv", index=False)
         pd.DataFrame(gradient_rows).to_csv(run_dir / "gradients.csv", index=False)
+        pd.DataFrame(lr_rows).to_csv(run_dir / "lr_history.csv", index=False)
         print(f"[{config_id} seed={seed}] epoch {epoch:02d}: "
               f"train loss={row['train_loss']:.4f} acc={row['train_accuracy']:.4f}; "
               f"val loss={row['val_loss']:.4f} acc={row['val_accuracy']:.4f}; "
@@ -423,11 +540,17 @@ def run_configuration(config, frames, datasets, vocab, output_dir, device, resum
                           else "final_epoch")
     primary_accuracy = val_metrics["accuracy"] if endpoint == "final_epoch" else best_accuracy
     primary_loss = val_metrics["loss"] if endpoint == "final_epoch" else best_loss
+    final_embedding_hash = hashlib.sha256(
+        model.embedding.weight.detach().cpu().numpy().tobytes()).hexdigest()
+    if not model_config["trainable_embeddings"] and initial_embedding_hash != final_embedding_hash:
+        raise RuntimeError("Frozen embedding weights changed during training")
     metrics = {
         "schema_version": SCHEMA_VERSION, "complete": True, "training_complete": True,
         "test_evaluated": False, "config_id": config_id,
         "seed": seed, "kind": config["kind"], "hidden_size": config["hidden_size"],
         "dropout": config["dropout"], "best_epoch": best_epoch,
+        "num_layers": model_config["num_layers"], "fc_layers": model_config["fc_layers"],
+        "recurrent_dropout": model.encoder.dropout,
         "best_val_accuracy": best_accuracy, "best_val_loss": best_loss,
         "final_epoch": epoch, "final_val_accuracy": val_metrics["accuracy"],
         "final_val_loss": val_metrics["loss"], "val_accuracy": primary_accuracy,
@@ -440,10 +563,26 @@ def run_configuration(config, frames, datasets, vocab, output_dir, device, resum
         **final_weight_statistics(model, config.get("regularization", "none"),
                                   config.get("reg_lambda", 0.0)),
         "optimizer_steps": step,
+        "learning_rate": learning_rate, "embedding_learning_rate": embedding_learning_rate,
+        "optimizer_param_groups": optimizer_groups,
+        "optimizer_param_groups_definition": "Peak rates; first/final_optimizer_param_groups record rates actually used",
+        **schedule_parameters, "planned_total_steps": planned_total_steps, "warmup_steps": warmup_steps,
+        "first_optimizer_param_groups": first_optimizer_groups,
+        "final_optimizer_param_groups": final_optimizer_groups,
+        "lr_history_rows": len(lr_rows),
+        "save_every_epoch": save_every_epoch,
+        "epoch_checkpoint_epochs": list(range(1, epoch + 1)) if save_every_epoch else [],
+        "epoch_checkpoint_write_seconds": epoch_checkpoint_write_seconds,
         "train_seconds": training_seconds,
         "epoch_seconds_median": statistics.median(row["epoch_seconds"] for row in history),
         "epochs_trained": len(history), "device": str(device),
-        "initial_embedding_sha256": initial_embedding_hash, **counts,
+        "initial_embedding_sha256": initial_embedding_hash,
+        "final_embedding_sha256": final_embedding_hash,
+        "embedding_unchanged": initial_embedding_hash == final_embedding_hash,
+        "initial_encoder_sha256": initial_encoder_hash,
+        "initial_classifier_sha256": initial_classifier_hash,
+        "embedding_source": embedding_source, "embedding_dim": model_config["embedding_dim"],
+        "pooling": model_config["pooling"], "embedding_metadata": embedding_metadata, **counts,
         "run_dir": str(run_dir.resolve()), "config_fingerprint": hash_json(config),
         "train_sha256": config["data_sha256"]["train"],
     }
@@ -499,7 +638,11 @@ def load_configurations(path=None):
     if not isinstance(registry, dict) or not registry:
         raise ValueError("Config JSON must be a nonempty object mapping ids to configuration objects")
     normalized = {}
-    allowed = {"kind", "hidden_size", "dropout", "regularization", "reg_lambda"}
+    allowed = {"kind", "hidden_size", "dropout", "regularization", "reg_lambda",
+               "embedding_dim", "embedding_source", "embedding_path", "pooling", "trainable_embeddings",
+               "embedding_learning_rate", "save_every_epoch", "num_layers", "fc_layers",
+               "lr_scheduler", "warmup_ratio", "min_lr_ratio"}
+    source_hashes = {}
     for config_id, item in registry.items():
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", config_id):
             raise ValueError(f"Unsafe config id: {config_id!r}")
@@ -508,17 +651,59 @@ def load_configurations(path=None):
         if not {"kind", "hidden_size", "dropout"}.issubset(item):
             raise ValueError(f"{config_id}: kind, hidden_size and dropout are required")
         config = {**item, "regularization": item.get("regularization", "none"),
-                  "reg_lambda": float(item.get("reg_lambda", 0.0))}
+                  "reg_lambda": float(item.get("reg_lambda", 0.0)),
+                  "embedding_dim": item.get("embedding_dim", EMBEDDING_DIM),
+                  "embedding_source": item.get("embedding_source", "random"),
+                  "pooling": item.get("pooling", "last"),
+                  "trainable_embeddings": item.get("trainable_embeddings", True),
+                  "embedding_learning_rate": item.get("embedding_learning_rate", LEARNING_RATE),
+                  "save_every_epoch": item.get("save_every_epoch", False),
+                  "num_layers": item.get("num_layers", 1), "fc_layers": item.get("fc_layers", 1)}
+        config.update(validate_schedule_parameters(item.get("lr_scheduler", "none"),
+                                                  item.get("warmup_ratio", .03),
+                                                  item.get("min_lr_ratio", .01)))
         if config["kind"] not in {"rnn", "lstm"}:
             raise ValueError(f"{config_id}: kind must be rnn or lstm")
         if not isinstance(config["hidden_size"], int) or config["hidden_size"] < 1:
             raise ValueError(f"{config_id}: hidden_size must be a positive integer")
+        if (not isinstance(config["num_layers"], int) or isinstance(config["num_layers"], bool)
+                or config["num_layers"] < 1):
+            raise ValueError(f"{config_id}: num_layers must be a positive integer")
+        if (not isinstance(config["fc_layers"], int) or isinstance(config["fc_layers"], bool)
+                or config["fc_layers"] not in {1, 2}):
+            raise ValueError(f"{config_id}: fc_layers must be 1 or 2")
         if not np.isfinite(config["dropout"]) or not 0 <= config["dropout"] < 1:
             raise ValueError(f"{config_id}: dropout must be finite and satisfy 0 <= p < 1")
         if config["regularization"] not in {"none", "l1", "l2"} or not np.isfinite(config["reg_lambda"]) or config["reg_lambda"] < 0:
             raise ValueError(f"{config_id}: invalid regularization or reg_lambda")
         if config["regularization"] == "none" and config["reg_lambda"] != 0:
             raise ValueError(f"{config_id}: regularization=none requires reg_lambda=0")
+        if not isinstance(config["embedding_dim"], int) or isinstance(config["embedding_dim"], bool) or config["embedding_dim"] < 1:
+            raise ValueError(f"{config_id}: embedding_dim must be a positive integer")
+        if config["pooling"] not in {"last", "mean"}:
+            raise ValueError(f"{config_id}: pooling must be last or mean")
+        if not isinstance(config["trainable_embeddings"], bool):
+            raise ValueError(f"{config_id}: trainable_embeddings must be a boolean")
+        rate = config["embedding_learning_rate"]
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not np.isfinite(rate) or rate <= 0:
+            raise ValueError(f"{config_id}: embedding_learning_rate must be a positive finite number")
+        config["embedding_learning_rate"] = float(rate)
+        if not isinstance(config["save_every_epoch"], bool):
+            raise ValueError(f"{config_id}: save_every_epoch must be a boolean")
+        if config["embedding_source"] not in {"random", "glove"}:
+            raise ValueError(f"{config_id}: embedding_source must be random or glove")
+        if config["embedding_source"] == "glove":
+            if not config.get("embedding_path"):
+                raise ValueError(f"{config_id}: glove requires embedding_path")
+            source_path = Path(config["embedding_path"]).expanduser().resolve()
+            if not source_path.is_file():
+                raise ValueError(f"{config_id}: pretrained file does not exist: {source_path}")
+            config["embedding_path"] = str(source_path)
+            if str(source_path) not in source_hashes:
+                source_hashes[str(source_path)] = hash_file(source_path)
+            config["embedding_sha256"] = source_hashes[str(source_path)]
+        elif config.get("embedding_path"):
+            raise ValueError(f"{config_id}: random initialization cannot specify embedding_path")
         normalized[config_id] = config
     return normalized
 
@@ -602,23 +787,48 @@ def main():
         "effective_rows": {"train": len(frames[0]), "validation": len(frames[1])},
         "device": str(device), "num_threads": args.num_threads,
         "code_sha256": {name: hash_file(Path(__file__).with_name(name))
-                        for name in ("neural.py", "train_neural.py")},
+                        for name in (("neural.py", "train_neural.py", "lr_schedule.py") +
+                                     (("pretrained.py",) if any(registry[name]["embedding_source"] == "glove"
+                                                              for name in args.configs) else ()))},
         "selection": "highest validation accuracy; lowest validation loss breaks exact ties",
     }
     experiment = {
         "schema_version": SCHEMA_VERSION, "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "protocol": {**common_config,
                      "tokenizer": "str(text).lower().split()", "padding_id": 0, "unknown_id": 1,
-                     "vocabulary_fit_split": "train only", "embedding": "learned from scratch",
+                     "vocabulary_fit_split": "train only", "embedding": "see per-configuration embedding_source and trainable_embeddings",
+                     "embedding_dimension_by_configuration": {
+                         name: registry[name]["embedding_dim"] for name in args.configs},
+                     "num_layers_by_configuration": {
+                         name: registry[name]["num_layers"] for name in args.configs},
+                     "fc_layers_by_configuration": {
+                         name: registry[name]["fc_layers"] for name in args.configs},
+                     "num_layers": (registry[args.configs[0]]["num_layers"] if len({
+                         registry[name]["num_layers"] for name in args.configs}) == 1 else "per configuration"),
+                     "fc_layers": (registry[args.configs[0]]["fc_layers"] if len({
+                         registry[name]["fc_layers"] for name in args.configs}) == 1 else "per configuration"),
+                     "recurrent_dropout": 0.0,
+                     "classifier_definition": "fc_layers=1: Linear(H,1); fc_layers=2: Linear(H,H), ReLU, Linear(H,1)",
+                     "embedding_dim": (registry[args.configs[0]]["embedding_dim"] if len({
+                         registry[name]["embedding_dim"] for name in args.configs}) == 1 else "per configuration"),
                      "truncation": "retain first 128 tokens; empty sequence becomes UNK",
-                     "dropout_location": "final valid hidden state, before classifier",
+                     "dropout_location": "last or pooled sentence representation, before classifier",
                      "train_curve": "full training split, eval mode, after every epoch",
                      "online_train_loss": "sample-weighted minibatch loss while training with dropout",
                      "training_objective": "mean BCE + lambda*sum(abs(W)) for L1; mean BCE + lambda/2*sum(W^2) for L2",
                      "curve_loss": "train and validation BCE only, excluding the regularization penalty",
                      "gradient_logging": "total objective gradient before clipping; RMS uses all scalar parameters in each group",
+                     "inactive_gradient_group_rms": "zero for a frozen/inactive group with no gradients",
+                     "embedding_learning_rate_by_configuration": {
+                         name: registry[name]["embedding_learning_rate"] for name in args.configs},
+                     "save_every_epoch_by_configuration": {
+                         name: registry[name]["save_every_epoch"] for name in args.configs},
+                     "lr_schedule_by_configuration": {
+                         name: {key: registry[name][key] for key in ("lr_scheduler", "warmup_ratio", "min_lr_ratio")}
+                         for name in args.configs},
+                     "lr_schedule_step_rule": "Apply the 1-based update factor to each group's fixed peak rate before optimizer.step; log actual rates separately in lr_history.csv",
                      "gradient_limit": "global parameter norms do not prove temporal vanishing gradients",
-                     "epoch_timing": "training plus full train/validation evaluation; excludes checkpoint/CSV writes",
+                     "epoch_timing": "training plus full train/validation evaluation; excludes all checkpoint/CSV writes, including per-epoch snapshots",
                      "train_timing": "epoch loop including evaluation/checkpoint/logging; excludes setup and final test",
                      "batch_order": "dedicated torch.Generator(seed); independent of model RNG",
                      "checkpoint_selection_uses_test": False,

@@ -1,0 +1,44 @@
+{
+  "glove_last": {
+    "dropout": 0.5,
+    "embedding_dim": 100,
+    "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.txt",
+    "embedding_source": "glove",
+    "hidden_size": 128,
+    "kind": "lstm",
+    "pooling": "last",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "glove_mean": {
+    "dropout": 0.5,
+    "embedding_dim": 100,
+    "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.txt",
+    "embedding_source": "glove",
+    "hidden_size": 128,
+    "kind": "lstm",
+    "pooling": "mean",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "random_last": {
+    "dropout": 0.5,
+    "embedding_dim": 100,
+    "embedding_source": "random",
+    "hidden_size": 128,
+    "kind": "lstm",
+    "pooling": "last",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  },
+  "random_mean": {
+    "dropout": 0.5,
+    "embedding_dim": 100,
+    "embedding_source": "random",
+    "hidden_size": 128,
+    "kind": "lstm",
+    "pooling": "mean",
+    "reg_lambda": 0.0,
+    "regularization": "none"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "config_source_asset": {
+    "dolma300_h128": "dolma300",
+    "dolma300_h256": "dolma300",
+    "dolma300_h512": "dolma300",
+    "old100_h128": "old100",
+    "old300_h128": "old300"
+  },
+  "configurations": {
+    "dolma300_h128": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 128,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "trainable_embeddings": true
+    },
+    "dolma300_h256": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 256,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "trainable_embeddings": true
+    },
+    "dolma300_h512": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/dolma_300_2024_1.2M.100_combined.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 512,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "trainable_embeddings": true
+    },
+    "old100_h128": {
+      "dropout": 0.5,
+      "embedding_dim": 100,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 128,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "trainable_embeddings": true
+    },
+    "old300_h128": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 128,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "trainable_embeddings": true
+    }
+  },
+  "created_at_utc": "2026-11-29T00:38:29.219379+00:00",
+  "execution": {
+    "device": "cuda",
+    "hostname": "slurm-rtxp6000-195-065",
+    "num_threads": 4,
+    "slurm_job_id": "1949426",
+    "slurm_job_qos": "rtx-intern",
+    "slurm_node_list": "slurm-rtxp6000-195-065",
+    "slurm_step_id": "69"
+  },
+  "filtered_vectors": "Raw source lines selected using training-only vocabulary, preserving original values. Source and subset hashes are recorded separately.",
+  "fixed": {
+    "batch_size": 64,
+    "bidirectional": false,
+    "dropout": 0.5,
+    "epochs": 15,
+    "learning_rate": 0.001,
+    "max_length": 128,
+    "max_vocab": 20000,
+    "num_layers": 1,
+    "pooling": "last",
+    "regularization": "none",
+    "trainable_embeddings": true,
+    "vocab_min_freq": 2
+  },
+  "limitations": [
+    "Three training seeds; reused test set; exploratory results.",
+    "Equal epochs and updates control data exposure, not FLOPs or elapsed time.",
+    "Pretraining-source comparison includes corpus, vocabulary, and source training changes.",
+    "The task vocabulary is unchanged; larger source vocabulary does not automatically eliminate UNK."
+  ],
+  "primary_endpoint": "final_epoch",
+  "secondary_endpoint": "best_validation_checkpoint",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection": "mean final validation accuracy, then mean validation BCE, fewer non-embedding parameters, config id",
+  "study": "GloVe dimensionality, updated pretraining source, and LSTM width",
+  "test_policy": "Select from all completed training-only metrics before parsing test data. Evaluate all declared configurations afterward; do not select from test."
+}

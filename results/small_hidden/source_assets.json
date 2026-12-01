@@ -1,0 +1,22 @@
+{
+  "old300": {
+    "dimension": 300,
+    "filter_definition": "build_vocab(train.text,min_freq=2,max_vocab=20000); exclude PAD/UNK; copy source bytes without rewriting floats",
+    "filter_uses_validation_or_test": false,
+    "filtered_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+    "filtered_rows": 7063,
+    "filtered_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+    "matched_lexical_type_fraction": 0.9892156862745098,
+    "pretraining_tokens": 6000000000,
+    "pretraining_tokens_precision": "rounded corpus size published by Stanford",
+    "provenance_json": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.txt.provenance.json",
+    "source_file": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.txt",
+    "source_rows": 400000,
+    "source_sha256": "91125602f730fea7ca768736c6f442e668b49db095682bf2aad375db061c21ed",
+    "source_url": "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip",
+    "source_vocabulary_size": 400000,
+    "task_lexical_types": 7140,
+    "train_sha256": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+    "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186"
+  }
+}

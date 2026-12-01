@@ -1,0 +1,606 @@
+{
+  "study": "Fixed LR versus warmup/cosine with matched GloVe LSTM",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_policy": "Validation-BCE patience-3 stopping replay",
+  "comparison_endpoint": "Epoch 15",
+  "schedule": {
+    "updates": 1635,
+    "warmup_updates": 50,
+    "peak_encoder_classifier_lr": 0.001,
+    "peak_embedding_lr": 0.0003,
+    "minimum_encoder_classifier_lr": 1e-05,
+    "minimum_embedding_lr": 3e-06
+  },
+  "selection": {
+    "per_run": [
+      {
+        "best_val_accuracy": 0.7970183486238532,
+        "best_val_loss": 0.4315083792450231,
+        "config_id": "fixed_lr",
+        "embedding_learning_rate": 0.0003,
+        "lr_scheduler": "none",
+        "min_lr_ratio": 0.01,
+        "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/warmup_cosine/runs/fixed_lr_seed42",
+        "seed": 42,
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "stopped_early": true,
+        "warmup_ratio": 0.03
+      },
+      {
+        "best_val_accuracy": 0.8302752293577982,
+        "best_val_loss": 0.46475598899596327,
+        "config_id": "fixed_lr",
+        "embedding_learning_rate": 0.0003,
+        "lr_scheduler": "none",
+        "min_lr_ratio": 0.01,
+        "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/warmup_cosine/runs/fixed_lr_seed43",
+        "seed": 43,
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "stopped_early": true,
+        "warmup_ratio": 0.03
+      },
+      {
+        "best_val_accuracy": 0.8073394495412844,
+        "best_val_loss": 0.43896186898607725,
+        "config_id": "fixed_lr",
+        "embedding_learning_rate": 0.0003,
+        "lr_scheduler": "none",
+        "min_lr_ratio": 0.01,
+        "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/warmup_cosine/runs/fixed_lr_seed44",
+        "seed": 44,
+        "selected_epoch": 2,
+        "stop_epoch": 5,
+        "stopped_early": true,
+        "warmup_ratio": 0.03
+      },
+      {
+        "best_val_accuracy": 0.8061926605504587,
+        "best_val_loss": 0.4233004521886143,
+        "config_id": "warmup_cosine",
+        "embedding_learning_rate": 0.0003,
+        "lr_scheduler": "warmup_cosine",
+        "min_lr_ratio": 0.01,
+        "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/warmup_cosine/runs/warmup_cosine_seed42",
+        "seed": 42,
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "stopped_early": true,
+        "warmup_ratio": 0.03
+      },
+      {
+        "best_val_accuracy": 0.8268348623853211,
+        "best_val_loss": 0.43950868527823633,
+        "config_id": "warmup_cosine",
+        "embedding_learning_rate": 0.0003,
+        "lr_scheduler": "warmup_cosine",
+        "min_lr_ratio": 0.01,
+        "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/warmup_cosine/runs/warmup_cosine_seed43",
+        "seed": 43,
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "stopped_early": true,
+        "warmup_ratio": 0.03
+      },
+      {
+        "best_val_accuracy": 0.7970183486238532,
+        "best_val_loss": 0.43518065531319433,
+        "config_id": "warmup_cosine",
+        "embedding_learning_rate": 0.0003,
+        "lr_scheduler": "warmup_cosine",
+        "min_lr_ratio": 0.01,
+        "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/warmup_cosine/runs/warmup_cosine_seed44",
+        "seed": 44,
+        "selected_epoch": 2,
+        "stop_epoch": 5,
+        "stopped_early": true,
+        "warmup_ratio": 0.03
+      }
+    ],
+    "ranking": [
+      {
+        "config_id": "fixed_lr",
+        "n_runs": 3,
+        "selected_val_accuracy_mean": 0.8115443425076453,
+        "selected_val_loss_mean": 0.4450754124090212
+      },
+      {
+        "config_id": "warmup_cosine",
+        "n_runs": 3,
+        "selected_val_accuracy_mean": 0.8100152905198776,
+        "selected_val_loss_mean": 0.432663264260015
+      }
+    ],
+    "rule": {
+      "min_delta": 0.0,
+      "monitor": "val_loss",
+      "patience": 3,
+      "restore_best": true
+    },
+    "schedule_selection": "higher mean BCE-selected validation accuracy, lower selected BCE, config id",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selected_config_id": "fixed_lr",
+    "test_used": false
+  },
+  "verification": {
+    "common_settings": {
+      "kind": "lstm",
+      "hidden_size": 128,
+      "num_layers": 1,
+      "fc_layers": 1,
+      "embedding_dim": 300,
+      "dropout": 0.5,
+      "pooling": "last",
+      "embedding_source": "glove",
+      "trainable_embeddings": true,
+      "embedding_learning_rate": 0.0003,
+      "learning_rate": 0.001,
+      "regularization": "none",
+      "reg_lambda": 0.0,
+      "max_epochs": 15,
+      "early_stopping": false,
+      "primary_endpoint": "final_epoch",
+      "warmup_ratio": 0.03,
+      "min_lr_ratio": 0.01,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_sha256": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1",
+      "batch_size": 64,
+      "optimizer": "Adam",
+      "optimizer_weight_decay": 0.0,
+      "clip_grad_norm": 1.0,
+      "vocab_size": 7142,
+      "vocab_sha256": "96a14d55a725118cdc87455dffc6597f46f5058ea6e1100ba354dce683d7d186",
+      "vocab_min_freq": 2,
+      "max_vocab": 20000,
+      "max_length": 128,
+      "effective_rows": {
+        "train": 6920,
+        "validation": 872
+      },
+      "data_sha256": {
+        "test": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+        "train": "34a33e605094eda59cce6947e0d7bba3225d21ce16ffcc63db9de57f8fc0f5ad",
+        "validation": "0f36c92369c5ac5957db63c3243ce9caaffa99662e4fee86a280ba38d0cdc49d"
+      },
+      "device": "cuda",
+      "num_threads": 4,
+      "bidirectional": false,
+      "code_sha256": {
+        "lr_schedule.py": "d818327064226090ba897fc8b8252e31610596756d634099137ac082db959f00",
+        "neural.py": "7bf9b7c41db0bcff2fc11e478cc7616695c7b01046499dd219c6c418151edc24",
+        "pretrained.py": "ce31a06f8ec87d85f5254a9883b6685c0f13e3596c5ddc59e47047e731fcb763",
+        "train_neural.py": "5a80fd5da3e424b4fc5251b874e6035dfe95f64dbcd0e8c23d98c9f478b4ec50"
+      }
+    },
+    "runs_verified": 6,
+    "matching_initial_weights_per_seed": true,
+    "saved_epoch_checkpoints_checked": 90,
+    "actual_lr_updates_checked": 9810,
+    "lr_history_audits": {
+      "fixed_lr_seed42": {
+        "updates_checked": 1635,
+        "warmup_updates": 0,
+        "first_embedding_lr": 0.0003,
+        "first_encoder_classifier_lr": 0.001,
+        "final_embedding_lr": 0.0003,
+        "final_encoder_classifier_lr": 0.001
+      },
+      "fixed_lr_seed43": {
+        "updates_checked": 1635,
+        "warmup_updates": 0,
+        "first_embedding_lr": 0.0003,
+        "first_encoder_classifier_lr": 0.001,
+        "final_embedding_lr": 0.0003,
+        "final_encoder_classifier_lr": 0.001
+      },
+      "fixed_lr_seed44": {
+        "updates_checked": 1635,
+        "warmup_updates": 0,
+        "first_embedding_lr": 0.0003,
+        "first_encoder_classifier_lr": 0.001,
+        "final_embedding_lr": 0.0003,
+        "final_encoder_classifier_lr": 0.001
+      },
+      "warmup_cosine_seed42": {
+        "updates_checked": 1635,
+        "warmup_updates": 50,
+        "first_embedding_lr": 5.999999999999999e-06,
+        "first_encoder_classifier_lr": 2e-05,
+        "final_embedding_lr": 2.9999999999999997e-06,
+        "final_encoder_classifier_lr": 1e-05
+      },
+      "warmup_cosine_seed43": {
+        "updates_checked": 1635,
+        "warmup_updates": 50,
+        "first_embedding_lr": 5.999999999999999e-06,
+        "first_encoder_classifier_lr": 2e-05,
+        "final_embedding_lr": 2.9999999999999997e-06,
+        "final_encoder_classifier_lr": 1e-05
+      },
+      "warmup_cosine_seed44": {
+        "updates_checked": 1635,
+        "warmup_updates": 50,
+        "first_embedding_lr": 5.999999999999999e-06,
+        "first_encoder_classifier_lr": 2e-05,
+        "final_embedding_lr": 2.9999999999999997e-06,
+        "final_encoder_classifier_lr": 1e-05
+      }
+    },
+    "baseline_reproduction": {
+      "all_exactly_reproduced": true,
+      "per_seed": [
+        {
+          "identical_final_state_dict": true,
+          "identical_non_timing_history": true,
+          "matching_initial_hashes": true,
+          "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed42",
+          "seed": 42
+        },
+        {
+          "identical_final_state_dict": true,
+          "identical_non_timing_history": true,
+          "matching_initial_hashes": true,
+          "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed43",
+          "seed": 43
+        },
+        {
+          "identical_final_state_dict": true,
+          "identical_non_timing_history": true,
+          "matching_initial_hashes": true,
+          "previous_run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128/runs/lstm1_fc1_seed44",
+          "seed": 44
+        }
+      ],
+      "previous_control_dir": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128"
+    },
+    "hardware": {
+      "environment": {
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "device": "cuda",
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "num_threads": 4,
+        "packages": {
+          "numpy": "1.24.4",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "torch": "2.7.1+cu128"
+        },
+        "platform": "Linux-7.0.14-555-g6247fe22-coreweave-amd64-x86_64-with-glibc2.35",
+        "python": "3.10.22",
+        "torch_cuda_version": "12.8"
+      },
+      "execution": {
+        "device": "cuda",
+        "hostname": "slurm-rtxp6000-195-065",
+        "num_threads": 4,
+        "qos": "rtx-intern",
+        "slurm_job_id": "1949426",
+        "slurm_step_id": "73"
+      }
+    },
+    "validation_only_ranking_verified": [
+      {
+        "config_id": "fixed_lr",
+        "n_runs": 3,
+        "selected_val_accuracy_mean": 0.8115443425076453,
+        "selected_val_loss_mean": 0.4450754124090212
+      },
+      {
+        "config_id": "warmup_cosine",
+        "n_runs": 3,
+        "selected_val_accuracy_mean": 0.8100152905198776,
+        "selected_val_loss_mean": 0.432663264260015
+      }
+    ]
+  },
+  "summary": [
+    {
+      "config_id": "fixed_lr",
+      "lr_scheduler": "none",
+      "n_runs": 3,
+      "total_params": 2362889,
+      "selected_epochs": "3;4;2",
+      "stop_epochs": "6;7;5",
+      "fixed15_checkpoint_epoch_mean": 15,
+      "fixed15_checkpoint_epoch_std": 0.0,
+      "fixed15_train_accuracy_mean": 0.9990366088631984,
+      "fixed15_train_accuracy_std": 0.0007415609016542165,
+      "fixed15_train_loss_mean": 0.004300714954949183,
+      "fixed15_train_loss_std": 0.003203476214477778,
+      "fixed15_val_accuracy_mean": 0.8054281345565749,
+      "fixed15_val_accuracy_std": 0.0036864108413581557,
+      "fixed15_val_loss_mean": 1.353831423896533,
+      "fixed15_val_loss_std": 0.09713138027063631,
+      "fixed15_test_accuracy_mean": 0.8231740801757276,
+      "fixed15_test_accuracy_std": 0.0021965952773201347,
+      "fixed15_test_loss_mean": 1.1681624225223324,
+      "fixed15_test_loss_std": 0.08337199420694101,
+      "fixed15_test_negation_accuracy_mean": 0.7924528301886793,
+      "fixed15_test_negation_accuracy_std": 0.010781671159029671,
+      "fixed15_test_no_negation_accuracy_mean": 0.8310344827586207,
+      "fixed15_test_no_negation_accuracy_std": 0.0027586206896551557,
+      "early_stop_checkpoint_epoch_mean": 3,
+      "early_stop_checkpoint_epoch_std": 1.0,
+      "early_stop_train_accuracy_mean": 0.8885356454720617,
+      "early_stop_train_accuracy_std": 0.030259416289148033,
+      "early_stop_train_loss_mean": 0.2853499138860574,
+      "early_stop_train_loss_std": 0.07313048891738612,
+      "early_stop_val_accuracy_mean": 0.8115443425076453,
+      "early_stop_val_accuracy_std": 0.01702251076315926,
+      "early_stop_val_loss_mean": 0.4450754124090212,
+      "early_stop_val_loss_std": 0.017446559787702237,
+      "early_stop_test_accuracy_mean": 0.8173164927695405,
+      "early_stop_test_accuracy_std": 0.0035729857763030027,
+      "early_stop_test_loss_mean": 0.4265988238364507,
+      "early_stop_test_loss_std": 0.031747458112534065,
+      "early_stop_test_negation_accuracy_mean": 0.766397124887691,
+      "early_stop_test_negation_accuracy_std": 0.028312580874373276,
+      "early_stop_test_no_negation_accuracy_mean": 0.8303448275862069,
+      "early_stop_test_no_negation_accuracy_std": 0.006650793628270978,
+      "actual_train_seconds_mean": 10.906974287994672,
+      "actual_train_seconds_std": 0.4802332986791068
+    },
+    {
+      "config_id": "warmup_cosine",
+      "lr_scheduler": "warmup_cosine",
+      "n_runs": 3,
+      "total_params": 2362889,
+      "selected_epochs": "3;4;2",
+      "stop_epochs": "6;7;5",
+      "fixed15_checkpoint_epoch_mean": 15,
+      "fixed15_checkpoint_epoch_std": 0.0,
+      "fixed15_train_accuracy_mean": 0.9958092485549133,
+      "fixed15_train_accuracy_std": 0.001042066842619638,
+      "fixed15_train_loss_mean": 0.01818089984215595,
+      "fixed15_train_loss_std": 0.0029004061611558277,
+      "fixed15_val_accuracy_mean": 0.8157492354740061,
+      "fixed15_val_accuracy_std": 0.0028860223376417473,
+      "fixed15_val_loss_mean": 0.9801062648084914,
+      "fixed15_val_loss_std": 0.006489417416345699,
+      "fixed15_test_accuracy_mean": 0.8304960644334615,
+      "fixed15_test_accuracy_std": 0.007455761250015131,
+      "fixed15_test_loss_mean": 0.8250999875760833,
+      "fixed15_test_loss_std": 0.0033352499575726737,
+      "fixed15_test_negation_accuracy_mean": 0.788858939802336,
+      "fixed15_test_negation_accuracy_std": 0.017537485441098927,
+      "fixed15_test_no_negation_accuracy_mean": 0.8411494252873564,
+      "fixed15_test_no_negation_accuracy_std": 0.005945984899483921,
+      "early_stop_checkpoint_epoch_mean": 3,
+      "early_stop_checkpoint_epoch_std": 1.0,
+      "early_stop_train_accuracy_mean": 0.8834296724470135,
+      "early_stop_train_accuracy_std": 0.033287638386773774,
+      "early_stop_train_loss_mean": 0.2940061096511135,
+      "early_stop_train_loss_std": 0.0777195066090527,
+      "early_stop_val_accuracy_mean": 0.8100152905198776,
+      "early_stop_val_accuracy_std": 0.015271394767154571,
+      "early_stop_val_loss_mean": 0.432663264260015,
+      "early_stop_val_loss_std": 0.008392237380928303,
+      "early_stop_test_accuracy_mean": 0.8171334431630972,
+      "early_stop_test_accuracy_std": 0.009761882940489425,
+      "early_stop_test_loss_mean": 0.41712225825494625,
+      "early_stop_test_loss_std": 0.020230425259989845,
+      "early_stop_test_negation_accuracy_mean": 0.7681940700808625,
+      "early_stop_test_negation_accuracy_std": 0.01683287870188243,
+      "early_stop_test_no_negation_accuracy_mean": 0.8296551724137932,
+      "early_stop_test_no_negation_accuracy_std": 0.010706327376731026,
+      "actual_train_seconds_mean": 10.731248940321771,
+      "actual_train_seconds_std": 0.06062665476789072
+    }
+  ],
+  "effects": [
+    {
+      "effect": "warmup_cosine_minus_fixed_lr",
+      "endpoint": "fixed15",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": 1.0321100917431214,
+      "val_accuracy_difference_pp_std": 0.4587155963302725,
+      "test_accuracy_difference_pp_mean": 0.7321984257733893,
+      "test_accuracy_difference_pp_std": 0.94532318020687,
+      "val_loss_difference_mean": -0.3737251590880415,
+      "val_loss_difference_std": 0.1036188907757276,
+      "test_loss_difference_mean": -0.34306243494624905,
+      "test_loss_difference_std": 0.08668327983965109
+    },
+    {
+      "effect": "warmup_cosine_minus_fixed_lr",
+      "endpoint": "early_stop",
+      "n_paired_seeds": 3,
+      "val_accuracy_difference_pp_mean": -0.1529051987767612,
+      "val_accuracy_difference_pp_std": 0.9887245532398728,
+      "test_accuracy_difference_pp_mean": -0.01830496064433677,
+      "test_accuracy_difference_pp_std": 0.6505347114741663,
+      "val_loss_difference_mean": -0.012412148149006227,
+      "val_loss_difference_std": 0.011333792908815584,
+      "test_loss_difference_mean": -0.009476565581504467,
+      "test_loss_difference_std": 0.018555490513703952
+    }
+  ],
+  "protocol": {
+    "comparison_endpoint": "epoch 15",
+    "configurations": {
+      "fixed_lr": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_learning_rate": 0.0003,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+        "embedding_source": "glove",
+        "fc_layers": 1,
+        "hidden_size": 128,
+        "kind": "lstm",
+        "lr_scheduler": "none",
+        "min_lr_ratio": 0.01,
+        "num_layers": 1,
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "save_every_epoch": true,
+        "trainable_embeddings": true,
+        "warmup_ratio": 0.03
+      },
+      "warmup_cosine": {
+        "dropout": 0.5,
+        "embedding_dim": 300,
+        "embedding_learning_rate": 0.0003,
+        "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+        "embedding_source": "glove",
+        "fc_layers": 1,
+        "hidden_size": 128,
+        "kind": "lstm",
+        "lr_scheduler": "warmup_cosine",
+        "min_lr_ratio": 0.01,
+        "num_layers": 1,
+        "pooling": "last",
+        "reg_lambda": 0.0,
+        "regularization": "none",
+        "save_every_epoch": true,
+        "trainable_embeddings": true,
+        "warmup_ratio": 0.03
+      }
+    },
+    "created_at_utc": "2026-11-29T06:12:10.764622+00:00",
+    "early_stop_rule": {
+      "min_delta": 0.0,
+      "monitor": "val_loss",
+      "patience": 3,
+      "restore_best": true
+    },
+    "execution": {
+      "device": "cuda",
+      "hostname": "slurm-rtxp6000-195-065",
+      "num_threads": 4,
+      "qos": "rtx-intern",
+      "slurm_job_id": "1949426",
+      "slurm_step_id": "73"
+    },
+    "fixed": {
+      "batch_size": 64,
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_source": "glove",
+      "encoder_classifier_learning_rate": 0.001,
+      "fc_layers": 1,
+      "hidden_size": 128,
+      "kind": "lstm",
+      "max_epochs": 15,
+      "num_layers": 1,
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "limitations": [
+      "Three paired seeds on a repeatedly used development test set; exploratory comparison.",
+      "All 15 epochs execute; early stopping is replayed without actual compute savings.",
+      "Warmup and cosine are changed together; their separate effects are not isolated.",
+      "One architecture, peak learning rate pair and user-specified schedule."
+    ],
+    "previous_artifact_sha256": {
+      "42": {
+        "checkpoint_final.pt": "2436ded5375f5fd791f369380e6b58cd370ac5d3e7ccda596d41343aaf70ec2a",
+        "config.json": "b5b7679f7d8cc1913f9959f85efa36847ef78bb1e42174a770b9c6a970205a5b",
+        "epoch_test_evaluation.json": "97734c27023afa0e3a85096b2264805cf05b57f837cafcc1298ec8dc7923e142",
+        "epoch_test_metrics.csv": "2bfccd6275225d47a0a6a0c4ddc7ff65b56871befde357d94c6cccde5209ef13",
+        "history.csv": "c0fae162fe00a03f69502a16a44a5f90cbddfc52c08da9938990b36d4e06fee7",
+        "training_metrics.json": "b0fb55d749fcdf2abfaaeb01a37195f8672efa692497f2c7212d8b339fcb7d4c"
+      },
+      "43": {
+        "checkpoint_final.pt": "c6f5e42e9ada68b4667e3681287becb69050a86e2590d9d6ed91dfe2ba097da5",
+        "config.json": "84f14a7ab65517821e3678d8f49be24f18d0ee8a16ad29d2f52f88bc0ee72b79",
+        "epoch_test_evaluation.json": "a7ceca213fdf7989a037b1689b6335051d46bed954871c11113f5f15699874b6",
+        "epoch_test_metrics.csv": "d3e8115502f126ca040eafab2a34d159f32a43887eea8d78c2a4e4f7a3bd4ce5",
+        "history.csv": "95db61860f50d64f6bfc7e952c8db28f4ccc242690717a6915347dca27d4d827",
+        "training_metrics.json": "25dfa20c6e8b462d67a586ac343ac6f5448a1e25d81d81d24bec78bf6f48e142"
+      },
+      "44": {
+        "checkpoint_final.pt": "bddc02f86b7e23a2144467f3e9baaa65414dcf8ddd344db4cc62a021bcf61e6d",
+        "config.json": "bfec1d749433bce536526667f63a1d4455465c7b526cedca35d5aeb1c965bd58",
+        "epoch_test_evaluation.json": "26e1a96e5e2d4c80abb7befe4044758c3f9c7375ec2ce3ee7d8e590d05210a9a",
+        "epoch_test_metrics.csv": "a5d0932a3ef83f372329114c8cce2fe88b9092445e4829e259cdc5b1041a422d",
+        "history.csv": "432ab95eed0dc7901722e8fb1b49f73213cf1df55d067f1d26c53d7f6a1640ee",
+        "training_metrics.json": "cd6f0a7303a582ba0c4ecdc1a99f0105be1e4008ee222fcedc82f9309b8b8820"
+      }
+    },
+    "previous_control_dir": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/depth_h128",
+    "primary_endpoint": "replayed validation-BCE early stopping",
+    "scheduler": {
+      "convention": "1-based optimizer updates; first factor 1/50, step 50 peak, step 1635 floor; LR applied before optimizer.step",
+      "horizon": "Fixed at the planned 15 epochs, including early-stopping replay",
+      "min_lr_ratio": 0.01,
+      "minimum_embedding_lr": 3e-06,
+      "minimum_encoder_classifier_lr": 1e-05,
+      "planned_total_steps": 1635,
+      "warmup_ratio": 0.03,
+      "warmup_steps": 50
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "study": "Fixed LR versus linear warmup plus cosine at hidden size 128",
+    "test_policy": "Freeze all validation stopping and schedule choices before test evaluation; test curves never choose the schedule or checkpoints."
+  },
+  "run_source_sha256": {
+    "fixed_lr_seed42": {
+      "config.json": "22a4bc8cc146b4a18a9b7fdc94b215db0c1439790f9db7a62da905aa26430249",
+      "metrics.json": "d27b60f941788f176f06956cfb56215724412be1e3224beddc8659ff46a247f3",
+      "history.csv": "11c4b865187325326fe31c50399e12e9f1350af61eb074813ff5e4b85f0aa189",
+      "epoch_test_metrics.csv": "2bfccd6275225d47a0a6a0c4ddc7ff65b56871befde357d94c6cccde5209ef13",
+      "lr_history.csv": "8535c445de295c6902d82f886ff3f50c80f9e2bb1d84098aa05f2938741014c7"
+    },
+    "fixed_lr_seed43": {
+      "config.json": "9d97bd5f57fe8044778937f6e3bed30698ecb0e6ff9ca9bac3b5e859ac7c6e4c",
+      "metrics.json": "c0e734c4cf77e0263afc769abbf85905baa2c3d2bd32a055fcd9eadc47eb299e",
+      "history.csv": "59fa1299b17f97a08c115d859fd177d0d8d61b5cce4a29859f22319945aaa0e3",
+      "epoch_test_metrics.csv": "d3e8115502f126ca040eafab2a34d159f32a43887eea8d78c2a4e4f7a3bd4ce5",
+      "lr_history.csv": "8535c445de295c6902d82f886ff3f50c80f9e2bb1d84098aa05f2938741014c7"
+    },
+    "fixed_lr_seed44": {
+      "config.json": "821a5ca94e3f9ce255475a31929d4f504c9e4def4fa62604bb6e71f4c1175e89",
+      "metrics.json": "626020e1a3ea61036ab4732107f2e03a516da49806179d70ce6a12c6ba0c62a7",
+      "history.csv": "f122a6a3823c213edaaa1e70f364d6e0a9b0642040a7f167f1704fd5e20536ea",
+      "epoch_test_metrics.csv": "a5d0932a3ef83f372329114c8cce2fe88b9092445e4829e259cdc5b1041a422d",
+      "lr_history.csv": "8535c445de295c6902d82f886ff3f50c80f9e2bb1d84098aa05f2938741014c7"
+    },
+    "warmup_cosine_seed42": {
+      "config.json": "aaf4e572533587e3ac86baa6570422e7d98e84f2159af49e61724884cbcea4e6",
+      "metrics.json": "47a43c2529e2df6eb0a6cdfcbeff0d11592e0a12e3b5fc88084e930e3079f8b0",
+      "history.csv": "6aa4004b4ded43770ec50056870452a17ccd594fa474360d731abed165c62a7f",
+      "epoch_test_metrics.csv": "9bb62eff6fb4487c4a4a9b4d307ef54e39b420f19ae75e58e432d64cfa2d3703",
+      "lr_history.csv": "5c569f2c6bf9eeb8b73c56504ed2141968e7a61d389d40bbd7b68947bc7595dd"
+    },
+    "warmup_cosine_seed43": {
+      "config.json": "b8a4fc95a32163f6ca713e844f17aaacf419ee719f3d005e841728f52bd23e0f",
+      "metrics.json": "d22cdcb646d9fa8e7ef043289ee3c128d27bb56224c62de9b24d32b310de21d2",
+      "history.csv": "eb6195a84e96e35010f37c0b8e26866e5e3adfe5db60ff5d61d2de7c3f90c1ff",
+      "epoch_test_metrics.csv": "694dc4176f74b70cb97e0568854ab735c8cc3f0c632d5bfd608d241438522024",
+      "lr_history.csv": "5c569f2c6bf9eeb8b73c56504ed2141968e7a61d389d40bbd7b68947bc7595dd"
+    },
+    "warmup_cosine_seed44": {
+      "config.json": "634a621897f79503f3350941e9eec82bfb33d0f8993610461b80af8052633a28",
+      "metrics.json": "4cda1f9c7d82f43b00d90b0897dd43ecf1937f84e2246a2be1d24918b8ef1772",
+      "history.csv": "a305e21b3043681002ffb61d3427db4d87f39d259edc411fb3339f93d0a786fc",
+      "epoch_test_metrics.csv": "3579627a1ec13511c334f8ed111517809011820470bc8e3ebc5e1ced720e21c0",
+      "lr_history.csv": "5c569f2c6bf9eeb8b73c56504ed2141968e7a61d389d40bbd7b68947bc7595dd"
+    }
+  },
+  "limitations": [
+    "Six newly trained runs; three seeds and a repeatedly reused test set provide exploratory descriptive evidence.",
+    "All 15 epochs were trained for diagnostic curves; stopping was replayed from the validation prefix, without actual compute savings.",
+    "The scheduler uses the fixed maximum-budget horizon of 1635 updates; replay does not retune the horizon to the stopping time.",
+    "Warmup and cosine decay change together in one scheduler condition; this comparison does not isolate their separate contributions.",
+    "Test curves never select epochs or scheduler; sample SD describes training-seed variability rather than confidence intervals."
+  ]
+}

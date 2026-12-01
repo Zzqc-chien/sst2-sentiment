@@ -1,0 +1,7 @@
+# Tested experiment environment; CUDA wheel build was torch 2.7.1+cu128.
+torch==2.7.1
+numpy==1.24.4
+pandas==2.3.3
+matplotlib==3.7.0
+scikit-learn==1.7.2
+datasets==4.0.0

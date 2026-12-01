@@ -4,6 +4,7 @@ Run from the repository root: python -m unittest discover -s tests -v
 """
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from gradient_probe import manual_unroll, sentence_gradients
 from neural import (PAD_ID, UNK_ID, SentimentRNN, TextDataset, build_vocab,
-                    encode_text, make_loader)
+                    encode_text, load_checkpoint, make_loader)
 
 
 class PreprocessingTests(unittest.TestCase):
@@ -54,9 +55,11 @@ class SequenceModelTests(unittest.TestCase):
         torch.set_num_threads(1)
 
     def test_padding_and_batch_order_do_not_change_sentence_predictions(self):
-        for kind in ("rnn", "lstm"):
-            with self.subTest(kind=kind):
-                model = SentimentRNN(kind, vocab_size=20, embedding_dim=8, hidden_size=9).eval()
+        for kind, pooling in ((kind, pooling) for kind in ("rnn", "lstm")
+                              for pooling in ("last", "mean")):
+            with self.subTest(kind=kind, pooling=pooling):
+                model = SentimentRNN(kind, vocab_size=20, embedding_dim=8, hidden_size=9,
+                                     pooling=pooling).eval()
                 # Deliberately unsorted lengths exercise packed-state reordering.
                 inputs = torch.tensor([[2, 3, 0, 0], [4, 5, 6, 7], [8, 0, 0, 0]])
                 lengths = torch.tensor([2, 4, 1])
@@ -68,6 +71,115 @@ class SequenceModelTests(unittest.TestCase):
                     padded = model(extra_padding, lengths)
                 torch.testing.assert_close(batched, separate, rtol=1e-5, atol=1e-6)
                 torch.testing.assert_close(batched, padded, rtol=1e-5, atol=1e-6)
+
+    def test_mean_pooling_matches_unpadded_recurrent_outputs_and_gradients(self):
+        # This independent reference runs the encoder on each unpadded sentence
+        # without packing or masking, so accidental padded averaging is detected.
+        inputs = torch.tensor([[2, 3, 11, 11], [4, 5, 6, 7], [8, 11, 11, 11]])
+        lengths = torch.tensor([2, 4, 1])
+        for kind in ("rnn", "lstm"):
+            with self.subTest(kind=kind):
+                model = SentimentRNN(kind, vocab_size=20, embedding_dim=8, hidden_size=9,
+                                     pooling="mean").eval()
+                actual = model(inputs, lengths)
+                expected = []
+                for index, length in enumerate(lengths.tolist()):
+                    embeddings = model.embedding(inputs[index:index + 1, :length])
+                    outputs, _ = model.encoder(embeddings)
+                    expected.append(model.classifier(outputs.mean(dim=1)).squeeze(-1))
+                expected = torch.cat(expected)
+                torch.testing.assert_close(actual, expected, rtol=1e-5, atol=1e-6)
+                parameters = (model.embedding.weight, model.encoder.weight_ih_l0,
+                              model.encoder.weight_hh_l0, model.classifier.weight)
+                actual_gradients = torch.autograd.grad(actual.sum(), parameters)
+                expected_gradients = torch.autograd.grad(expected.sum(), parameters)
+                for actual_gradient, expected_gradient in zip(actual_gradients, expected_gradients):
+                    torch.testing.assert_close(actual_gradient, expected_gradient,
+                                               rtol=1e-4, atol=1e-6)
+                # Token 11 appears exclusively beyond true sentence lengths.
+                torch.testing.assert_close(actual_gradients[0][11], torch.zeros(8))
+
+    def test_pooling_checkpoint_roundtrip_and_legacy_default(self):
+        inputs = torch.tensor([[2, 3, 0], [4, 5, 6]])
+        lengths = torch.tensor([2, 3])
+        for kind in ("rnn", "lstm"):
+            for pooling in ("last", "mean"):
+                with self.subTest(kind=kind, pooling=pooling), tempfile.TemporaryDirectory() as directory:
+                    config = {"kind": kind, "vocab_size": 20, "embedding_dim": 8,
+                              "hidden_size": 9, "dropout": .2}
+                    # Existing checkpoint configurations do not have this key.
+                    if pooling == "mean":
+                        config["pooling"] = pooling
+                    model = SentimentRNN(**config).eval()
+                    path = Path(directory) / "checkpoint.pt"
+                    torch.save({"model_config": config, "state_dict": model.state_dict()}, path)
+                    restored, metadata = load_checkpoint(path)
+                    self.assertEqual(restored.pooling, pooling)
+                    self.assertTrue(restored.embedding.weight.requires_grad)
+                    self.assertEqual(metadata["model_config"], config)
+                    with torch.no_grad():
+                        torch.testing.assert_close(restored(inputs, lengths), model(inputs, lengths))
+
+    def test_invalid_pooling_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "pooling"):
+            SentimentRNN("lstm", vocab_size=20, pooling="max")
+
+    def test_frozen_embeddings_do_not_update_while_encoder_and_classifier_learn(self):
+        inputs = torch.tensor([[2, 3, 0], [4, 5, 6]])
+        lengths = torch.tensor([2, 3])
+        labels = torch.tensor([0., 1.])
+        for kind in ("rnn", "lstm"):
+            for pooling in ("last", "mean"):
+                with self.subTest(kind=kind, pooling=pooling):
+                    model = SentimentRNN(kind, vocab_size=20, embedding_dim=8, hidden_size=9,
+                                         pooling=pooling, trainable_embeddings=False)
+                    before = {name: parameter.detach().clone()
+                              for name, parameter in model.named_parameters()}
+                    optimizer = torch.optim.Adam(model.parameters(), lr=.01)
+                    loss = torch.nn.functional.binary_cross_entropy_with_logits(
+                        model(inputs, lengths), labels)
+                    loss.backward()
+                    self.assertIsNone(model.embedding.weight.grad)
+                    self.assertIsNotNone(model.encoder.weight_ih_l0.grad)
+                    self.assertIsNotNone(model.classifier.weight.grad)
+                    optimizer.step()
+                    torch.testing.assert_close(model.embedding.weight, before["embedding.weight"],
+                                               rtol=0, atol=0)
+                    self.assertFalse(torch.equal(model.encoder.weight_ih_l0,
+                                                 before["encoder.weight_ih_l0"]))
+                    self.assertFalse(torch.equal(model.classifier.weight,
+                                                 before["classifier.weight"]))
+
+    def test_frozen_checkpoint_preserves_nontrainable_embeddings(self):
+        config = {"kind": "lstm", "vocab_size": 20, "embedding_dim": 8,
+                  "hidden_size": 9, "trainable_embeddings": False}
+        model = SentimentRNN(**config).eval()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "frozen.pt"
+            torch.save({"model_config": config, "state_dict": model.state_dict()}, path)
+            restored, _ = load_checkpoint(path)
+        self.assertFalse(restored.embedding.weight.requires_grad)
+        self.assertFalse(restored.trainable_embeddings)
+        inputs = torch.tensor([[2, 3, 4]])
+        with torch.no_grad():
+            torch.testing.assert_close(restored(inputs, torch.tensor([3])),
+                                       model(inputs, torch.tensor([3])))
+
+    def test_embedding_trainability_does_not_change_initial_weights(self):
+        torch.manual_seed(42)
+        trainable = SentimentRNN("lstm", vocab_size=20, embedding_dim=8, hidden_size=9)
+        torch.manual_seed(42)
+        frozen = SentimentRNN("lstm", vocab_size=20, embedding_dim=8, hidden_size=9,
+                              trainable_embeddings=False)
+        for name, values in trainable.state_dict().items():
+            torch.testing.assert_close(values, frozen.state_dict()[name], rtol=0, atol=0)
+        self.assertTrue(trainable.embedding.weight.requires_grad)
+        self.assertFalse(frozen.embedding.weight.requires_grad)
+
+    def test_embedding_trainability_must_be_boolean(self):
+        for value in (0, 1, "false", None):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "trainable_embeddings"):
+                SentimentRNN("lstm", vocab_size=20, trainable_embeddings=value)
 
     def test_manual_unroll_matches_trained_path_and_parameter_gradients(self):
         ids = torch.tensor([2, 5, 7, 3, 8])

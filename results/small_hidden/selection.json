@@ -1,0 +1,173 @@
+{
+  "per_run": [
+    {
+      "best_val_accuracy": 0.7993119266055045,
+      "best_val_loss": 0.4249121792819522,
+      "config_id": "hidden32",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 32,
+      "reused_control": false,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/small_hidden/runs/hidden32_seed42",
+      "seed": 42,
+      "selected_epoch": 3,
+      "source_config_id": "hidden32",
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8038990825688074,
+      "best_val_loss": 0.4318847306277774,
+      "config_id": "hidden32",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 32,
+      "reused_control": false,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/small_hidden/runs/hidden32_seed43",
+      "seed": 43,
+      "selected_epoch": 3,
+      "source_config_id": "hidden32",
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.7912844036697247,
+      "best_val_loss": 0.4432877028753998,
+      "config_id": "hidden32",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 32,
+      "reused_control": false,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/small_hidden/runs/hidden32_seed44",
+      "seed": 44,
+      "selected_epoch": 2,
+      "source_config_id": "hidden32",
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8188073394495413,
+      "best_val_loss": 0.42129802922590065,
+      "config_id": "hidden64",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 64,
+      "reused_control": false,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/small_hidden/runs/hidden64_seed42",
+      "seed": 42,
+      "selected_epoch": 3,
+      "source_config_id": "hidden64",
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8073394495412844,
+      "best_val_loss": 0.42203565037578616,
+      "config_id": "hidden64",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 64,
+      "reused_control": false,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/small_hidden/runs/hidden64_seed43",
+      "seed": 43,
+      "selected_epoch": 2,
+      "source_config_id": "hidden64",
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8038990825688074,
+      "best_val_loss": 0.44723816311687503,
+      "config_id": "hidden64",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 64,
+      "reused_control": false,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/small_hidden/runs/hidden64_seed44",
+      "seed": 44,
+      "selected_epoch": 2,
+      "source_config_id": "hidden64",
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.7970183486238532,
+      "best_val_loss": 0.4315083792450231,
+      "config_id": "hidden128",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 128,
+      "reused_control": true,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr/runs/emb_lr_3e-4_seed42",
+      "seed": 42,
+      "selected_epoch": 3,
+      "source_config_id": "emb_lr_3e-4",
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8302752293577982,
+      "best_val_loss": 0.46475598899596327,
+      "config_id": "hidden128",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 128,
+      "reused_control": true,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr/runs/emb_lr_3e-4_seed43",
+      "seed": 43,
+      "selected_epoch": 4,
+      "source_config_id": "emb_lr_3e-4",
+      "stop_epoch": 7,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8073394495412844,
+      "best_val_loss": 0.43896186898607725,
+      "config_id": "hidden128",
+      "embedding_learning_rate": 0.0003,
+      "hidden_size": 128,
+      "reused_control": true,
+      "run_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr/runs/emb_lr_3e-4_seed44",
+      "seed": 44,
+      "selected_epoch": 2,
+      "source_config_id": "emb_lr_3e-4",
+      "stop_epoch": 5,
+      "stopped_early": true
+    }
+  ],
+  "ranking": [
+    {
+      "config_id": "hidden128",
+      "hidden_size": 128,
+      "n_runs": 3,
+      "non_embedding_params": 220289,
+      "selected_val_accuracy_mean": 0.8115443425076453,
+      "selected_val_loss_mean": 0.4450754124090212,
+      "total_params": 2362889
+    },
+    {
+      "config_id": "hidden64",
+      "hidden_size": 64,
+      "n_runs": 3,
+      "non_embedding_params": 93761,
+      "selected_val_accuracy_mean": 0.8100152905198778,
+      "selected_val_loss_mean": 0.4301906142395206,
+      "total_params": 2236361
+    },
+    {
+      "config_id": "hidden32",
+      "hidden_size": 32,
+      "n_runs": 3,
+      "non_embedding_params": 42785,
+      "selected_val_accuracy_mean": 0.7981651376146789,
+      "selected_val_loss_mean": 0.43336153759504314,
+      "total_params": 2185385
+    }
+  ],
+  "rule": {
+    "min_delta": 0.0,
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best": true
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_config_id": "hidden128",
+  "test_used": false,
+  "width_selection": "higher mean BCE-selected validation accuracy, lower selected BCE, fewer non-embedding parameters, config id"
+}

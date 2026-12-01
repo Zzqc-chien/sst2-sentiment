@@ -1,0 +1,128 @@
+{
+  "lr_selection": "higher mean accuracy at BCE-selected checkpoints, then lower mean selected BCE, then config id",
+  "per_run": [
+    {
+      "best_val_accuracy": 0.8153669724770642,
+      "best_val_loss": 0.4414092717914406,
+      "config_id": "emb_lr_1e-3",
+      "embedding_learning_rate": 0.001,
+      "seed": 42,
+      "selected_epoch": 3,
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.7970183486238532,
+      "best_val_loss": 0.45470917771715635,
+      "config_id": "emb_lr_1e-3",
+      "embedding_learning_rate": 0.001,
+      "seed": 43,
+      "selected_epoch": 2,
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.7958715596330275,
+      "best_val_loss": 0.4424362204490452,
+      "config_id": "emb_lr_1e-3",
+      "embedding_learning_rate": 0.001,
+      "seed": 44,
+      "selected_epoch": 1,
+      "stop_epoch": 4,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.7970183486238532,
+      "best_val_loss": 0.4315083792450231,
+      "config_id": "emb_lr_3e-4",
+      "embedding_learning_rate": 0.0003,
+      "seed": 42,
+      "selected_epoch": 3,
+      "stop_epoch": 6,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8302752293577982,
+      "best_val_loss": 0.46475598899596327,
+      "config_id": "emb_lr_3e-4",
+      "embedding_learning_rate": 0.0003,
+      "seed": 43,
+      "selected_epoch": 4,
+      "stop_epoch": 7,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8073394495412844,
+      "best_val_loss": 0.43896186898607725,
+      "config_id": "emb_lr_3e-4",
+      "embedding_learning_rate": 0.0003,
+      "seed": 44,
+      "selected_epoch": 2,
+      "stop_epoch": 5,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8084862385321101,
+      "best_val_loss": 0.41497430013954095,
+      "config_id": "emb_lr_1e-4",
+      "embedding_learning_rate": 0.0001,
+      "seed": 42,
+      "selected_epoch": 4,
+      "stop_epoch": 7,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8073394495412844,
+      "best_val_loss": 0.43537648008504043,
+      "config_id": "emb_lr_1e-4",
+      "embedding_learning_rate": 0.0001,
+      "seed": 43,
+      "selected_epoch": 5,
+      "stop_epoch": 8,
+      "stopped_early": true
+    },
+    {
+      "best_val_accuracy": 0.8107798165137615,
+      "best_val_loss": 0.4193138923120061,
+      "config_id": "emb_lr_1e-4",
+      "embedding_learning_rate": 0.0001,
+      "seed": 44,
+      "selected_epoch": 5,
+      "stop_epoch": 8,
+      "stopped_early": true
+    }
+  ],
+  "ranking": [
+    {
+      "config_id": "emb_lr_3e-4",
+      "n_runs": 3,
+      "selected_val_accuracy_mean": 0.8115443425076453,
+      "selected_val_loss_mean": 0.4450754124090212
+    },
+    {
+      "config_id": "emb_lr_1e-4",
+      "n_runs": 3,
+      "selected_val_accuracy_mean": 0.808868501529052,
+      "selected_val_loss_mean": 0.4232215575121958
+    },
+    {
+      "config_id": "emb_lr_1e-3",
+      "n_runs": 3,
+      "selected_val_accuracy_mean": 0.8027522935779816,
+      "selected_val_loss_mean": 0.44618488998588074
+    }
+  ],
+  "rule": {
+    "min_delta": 0.0,
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best": true
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_config_id": "emb_lr_3e-4",
+  "test_used": false
+}

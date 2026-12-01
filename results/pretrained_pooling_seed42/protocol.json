@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-11-28T23:23:52.654027+00:00",
+  "factors": {
+    "embedding_source": [
+      "random",
+      "glove"
+    ],
+    "pooling": [
+      "last",
+      "mean"
+    ]
+  },
+  "fixed": {
+    "batch_size": 64,
+    "dropout": 0.5,
+    "embedding_dim": 100,
+    "epochs": 15,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "learning_rate": 0.001,
+    "max_length": 128,
+    "max_vocab": 20000,
+    "regularization": "none",
+    "trainable_embeddings": true,
+    "vocab_min_freq": 2
+  },
+  "limitations": "Single-seed pilot by default; reused test set; descriptive comparisons only. Vocabulary is unchanged, so UNK rate does not fall merely by loading GloVe.",
+  "pretrained_source": {
+    "member": "glove.6B.100d.txt",
+    "path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.100d.txt",
+    "sha256": "95dde4dfd627ab26608d33e76d1195ec059734bd29089ea52cadb08d07c64544",
+    "url": "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip"
+  },
+  "primary_endpoint": "final_epoch",
+  "secondary_endpoint": "best_validation_checkpoint",
+  "seeds": [
+    42
+  ],
+  "smoke": false,
+  "study": "2x2 GloVe initialization x mean pooling pilot",
+  "test_policy": "All four configurations frozen before training; evaluate only after all training completes. No test-led selection."
+}

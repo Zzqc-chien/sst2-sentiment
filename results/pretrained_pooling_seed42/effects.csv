@@ -1,0 +1,7 @@
+effect,control,treatment,val_accuracy_difference_pp,test_accuracy_difference_pp,val_loss_difference,test_loss_difference
+pretrained_at_last,random_last,glove_last,4.587155963302747,3.6792970895112576,-0.15066956161359024,-0.1758125101976642
+pretrained_at_mean,random_mean,glove_mean,4.243119266055051,1.1532125205930832,0.24372957387101768,0.3213718022572216
+mean_at_random,random_last,random_mean,-1.2614678899082632,-0.43931905546402694,-0.03822009060360965,-0.10566874823028227
+mean_at_glove,glove_last,glove_mean,-1.6055045871559592,-2.9654036243822013,0.3561790448809983,0.39151556422460354
+combined_vs_random_last,random_last,glove_mean,2.9816513761467878,0.7138934651290563,0.20550948326740803,0.21570305402693934
+interaction_difference_of_differences,random/last reference,(glove_mean - random_mean) - (glove_last - random_last),-0.34403669724769603,-2.5260845689181743,0.3943991354846079,0.4971843124548858

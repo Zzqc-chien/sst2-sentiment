@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "passed": true,
+  "method": "Independent LR formula and validation-prefix replay; all checkpoint hashes, metadata and finite tensors; reconciliation of saved predictions, labels, denominators and metrics; exact previous-baseline comparison.",
+  "runs": [
+    {
+      "config_id": "fixed_lr",
+      "seed": 42,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "warmup_steps": 0,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "validation_stopping": {
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "best_val_loss": 0.4315083792450231,
+        "best_val_accuracy": 0.7970183486238532,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "fixed_lr",
+      "seed": 43,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "warmup_steps": 0,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "validation_stopping": {
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "best_val_loss": 0.46475598899596327,
+        "best_val_accuracy": 0.8302752293577982,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "fixed_lr",
+      "seed": 44,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "warmup_steps": 0,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "validation_stopping": {
+        "selected_epoch": 2,
+        "stop_epoch": 5,
+        "best_val_loss": 0.43896186898607725,
+        "best_val_accuracy": 0.8073394495412844,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "warmup_cosine",
+      "seed": 42,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "warmup_steps": 50,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "0.02",
+        "embedding_lr": "5.999999999999999e-06",
+        "encoder_classifier_lr": "2e-05"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "0.01",
+        "embedding_lr": "2.9999999999999997e-06",
+        "encoder_classifier_lr": "1e-05"
+      },
+      "validation_stopping": {
+        "selected_epoch": 3,
+        "stop_epoch": 6,
+        "best_val_loss": 0.4233004521886143,
+        "best_val_accuracy": 0.8061926605504587,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "warmup_cosine",
+      "seed": 43,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "warmup_steps": 50,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "0.02",
+        "embedding_lr": "5.999999999999999e-06",
+        "encoder_classifier_lr": "2e-05"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "0.01",
+        "embedding_lr": "2.9999999999999997e-06",
+        "encoder_classifier_lr": "1e-05"
+      },
+      "validation_stopping": {
+        "selected_epoch": 4,
+        "stop_epoch": 7,
+        "best_val_loss": 0.43950868527823633,
+        "best_val_accuracy": 0.8268348623853211,
+        "stopped_early": true
+      }
+    },
+    {
+      "config_id": "warmup_cosine",
+      "seed": 44,
+      "checkpoints_checked": 15,
+      "predictions_checked": 27315,
+      "optimizer_updates_checked": 1635,
+      "warmup_steps": 50,
+      "step1": {
+        "step": "1",
+        "epoch": "1",
+        "factor": "0.02",
+        "embedding_lr": "5.999999999999999e-06",
+        "encoder_classifier_lr": "2e-05"
+      },
+      "step50": {
+        "step": "50",
+        "epoch": "1",
+        "factor": "1.0",
+        "embedding_lr": "0.0003",
+        "encoder_classifier_lr": "0.001"
+      },
+      "step1635": {
+        "step": "1635",
+        "epoch": "15",
+        "factor": "0.01",
+        "embedding_lr": "2.9999999999999997e-06",
+        "encoder_classifier_lr": "1e-05"
+      },
+      "validation_stopping": {
+        "selected_epoch": 2,
+        "stop_epoch": 5,
+        "best_val_loss": 0.43518065531319433,
+        "best_val_accuracy": 0.7970183486238532,
+        "stopped_early": true
+      }
+    }
+  ],
+  "baseline_comparisons": [
+    {
+      "seed": 42,
+      "initial_hashes_exact": true,
+      "all_non_timing_history_exact": true,
+      "final_state_dict_exact": true,
+      "all_epoch_saved_predictions_exact": true
+    },
+    {
+      "seed": 43,
+      "initial_hashes_exact": true,
+      "all_non_timing_history_exact": true,
+      "final_state_dict_exact": true,
+      "all_epoch_saved_predictions_exact": true
+    },
+    {
+      "seed": 44,
+      "initial_hashes_exact": true,
+      "all_non_timing_history_exact": true,
+      "final_state_dict_exact": true,
+      "all_epoch_saved_predictions_exact": true
+    }
+  ],
+  "checks_passed": 1657,
+  "total_runs": 6,
+  "total_checkpoints_checked": 90,
+  "total_predictions_checked": 163890,
+  "total_optimizer_updates_checked": 9810,
+  "validation_only_selection_reproduced": true,
+  "selected_config_id": "fixed_lr",
+  "paired_initial_states": true,
+  "supplementary_cpu_diagnostic": {
+    "config_id": "fixed_lr",
+    "seed": 42,
+    "epoch": 1,
+    "max_abs_probability_error": 0.00035309791564941406,
+    "classification_differences": 0,
+    "worst_row_id": 384,
+    "cpu_probability": 0.5909750461578369,
+    "saved_gpu_probability": 0.5913281440734863,
+    "strict_comparison": {
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "passed": false
+    },
+    "scope": "CPU checked epochs 1..1 for this run only to locate the initial supplementary check failure; no assertion of full cross-device equivalence."
+  },
+  "test_csv_sha256": "ba2eda84e118a519e5f8704cd72ef545afb6dc6e2ae386dce559c5db11c8d0f5",
+  "selection_sha256": "13cec39c37db6ef32b7017a032d24149863137b46083326c815a737b1940e387",
+  "elapsed_seconds": 2.7855021320283413,
+  "audited_at_utc": "2026-11-29T06:18:12.616170+00:00"
+}

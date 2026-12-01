@@ -1,0 +1,176 @@
+{
+  "status": "passed",
+  "audited_at_utc": "2026-11-29T05:56:01.495697+00:00",
+  "auditor": "independent read-only audit by pooling_model agent",
+  "training_runs_checked": 12,
+  "epoch_checkpoints_checked": 180,
+  "epoch_test_metric_rows_checked": 180,
+  "prediction_rows_checked": 327780,
+  "baseline_control_seeds_checked": 3,
+  "shared_initial_embeddings_across_four_conditions": true,
+  "matched_initial_encoders_across_fc_depth_at_fixed_lstm_depth": true,
+  "source_and_core_code_hashes_verified": true,
+  "checkpoint_tensor_shapes_counts_finiteness_verified": true,
+  "prediction_order_labels_threshold_and_accuracy_verified": true,
+  "previous_artifacts_unchanged": true,
+  "baseline_reproduction": [
+    {
+      "seed": 42,
+      "identical_initial_hashes": true,
+      "identical_non_timing_history": true,
+      "identical_final_state_dict": true
+    },
+    {
+      "seed": 43,
+      "identical_initial_hashes": true,
+      "identical_non_timing_history": true,
+      "identical_final_state_dict": true
+    },
+    {
+      "seed": 44,
+      "identical_initial_hashes": true,
+      "identical_non_timing_history": true,
+      "identical_final_state_dict": true
+    }
+  ],
+  "protocol_sha256": "60a643a603b2ea69341c5935c1ac67f4c5944d814cad1b14a3219461b24d41d6",
+  "selection_sha256": "ef78404c60165b7f4e2f25c2ab03b121ac440a12a3b043357d142c8578c5c35c",
+  "selection_test_used": false,
+  "filtered_pretrained_files": {
+    "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt": "610df682051476e65c7bf73e0fc9bf2844060672e10ea23e560518092f81b8e1"
+  },
+  "per_run": [
+    {
+      "config_id": "lstm1_fc1",
+      "seed": 42,
+      "num_layers": 1,
+      "fc_layers": 1,
+      "total_params": 2362889,
+      "non_embedding_params": 220289,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm1_fc1",
+      "seed": 43,
+      "num_layers": 1,
+      "fc_layers": 1,
+      "total_params": 2362889,
+      "non_embedding_params": 220289,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm1_fc1",
+      "seed": 44,
+      "num_layers": 1,
+      "fc_layers": 1,
+      "total_params": 2362889,
+      "non_embedding_params": 220289,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm1_fc2",
+      "seed": 42,
+      "num_layers": 1,
+      "fc_layers": 2,
+      "total_params": 2379401,
+      "non_embedding_params": 236801,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm1_fc2",
+      "seed": 43,
+      "num_layers": 1,
+      "fc_layers": 2,
+      "total_params": 2379401,
+      "non_embedding_params": 236801,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm1_fc2",
+      "seed": 44,
+      "num_layers": 1,
+      "fc_layers": 2,
+      "total_params": 2379401,
+      "non_embedding_params": 236801,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm2_fc1",
+      "seed": 42,
+      "num_layers": 2,
+      "fc_layers": 1,
+      "total_params": 2494985,
+      "non_embedding_params": 352385,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm2_fc1",
+      "seed": 43,
+      "num_layers": 2,
+      "fc_layers": 1,
+      "total_params": 2494985,
+      "non_embedding_params": 352385,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm2_fc1",
+      "seed": 44,
+      "num_layers": 2,
+      "fc_layers": 1,
+      "total_params": 2494985,
+      "non_embedding_params": 352385,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm2_fc2",
+      "seed": 42,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "total_params": 2511497,
+      "non_embedding_params": 368897,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm2_fc2",
+      "seed": 43,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "total_params": 2511497,
+      "non_embedding_params": 368897,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    },
+    {
+      "config_id": "lstm2_fc2",
+      "seed": 44,
+      "num_layers": 2,
+      "fc_layers": 2,
+      "total_params": 2511497,
+      "non_embedding_params": 368897,
+      "epoch_checkpoints_checked": 15,
+      "prediction_rows_checked": 27315,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "role": "Predetermined representative seed 42, epoch 15; not selected by test",
+  "seed": 42,
+  "final_epoch": 15,
+  "test_accuracy": 0.8390993959362988,
+  "test_loss": 0.822537985167485,
+  "test_negation_accuracy": 0.8059299191374663,
+  "test_no_negation_accuracy": 0.8475862068965517,
+  "total_params": 2362889,
+  "embedding_params": 2142600,
+  "non_embedding_params": 220289
+}

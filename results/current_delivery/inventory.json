@@ -1,0 +1,119 @@
+{
+  "self_excluded_from_hashes": true,
+  "files": [
+    {
+      "path": "canonical_preds/lstm_probabilities.csv",
+      "bytes": 244008,
+      "sha256": "0fd7603947e211d992863bee996853f5e050958c9ab7d702e6050f21a362aa01",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "canonical_preds/preds_lr.csv",
+      "bytes": 201044,
+      "sha256": "639ef011358c47c4d0f8e346b9dbd48e88dbdf861b437109279d98beb0c960f1",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "canonical_preds/preds_lstm.csv",
+      "bytes": 201044,
+      "sha256": "d49a43d87db4c92d9e7d862c2966a579999b782f2d99e9f8a3f77a209530d6e1",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "canonical_preds/preds_nb.csv",
+      "bytes": 201044,
+      "sha256": "727098ef546d3b322882c3375c21d962c3cc2545bdff9ad1ce70615b6e97c8dd",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "canonical_preds/preds_rnn.csv",
+      "bytes": 201044,
+      "sha256": "20f231ab21b273e93f53698e9cb5f709ac6bbcbf3466e58499fa2d4cbc56b8c1",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "error_analysis/negation_accuracy.png",
+      "bytes": 45291,
+      "sha256": "658dc7075196d08c6c2723fb0ea6af3395ce20b830962f7d87bc4a461fd4a65d",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "error_analysis/negation_summary.csv",
+      "bytes": 358,
+      "sha256": "33596d90f854b56d3c4b9de2a34d54f9e958ec0f2b868a072cab864287b6054c",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "experiment_progression.csv",
+      "bytes": 1887,
+      "sha256": "4f314328138919a3e84b1fbd89a9333ed0e7b0d772e1357909a3fffe203e9987",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "figures/epoch_curves.pdf",
+      "bytes": 23463,
+      "sha256": "1d398b82a3b950ae4ca0ac3ffd6dfdeb8916ca29c8f38c964d50eddc1fc59f09",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "figures/epoch_curves.png",
+      "bytes": 333316,
+      "sha256": "d19fae9d8af62b76ddd5fce548e8a3fda07f6dbd049a977460d419aff7c66ba4",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "figures/lr_schedule.pdf",
+      "bytes": 16142,
+      "sha256": "68f6b210dfb8f9e779beda4b74ef694dd8c13e2aff5988c0d864c9b51c0fe7b0",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "figures/lr_schedule.png",
+      "bytes": 131025,
+      "sha256": "b2ab4dc0ad9029bff429fd3575f2b356dc38561dcae5e57fc205b88c677ffc09",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "final_config.json",
+      "bytes": 527,
+      "sha256": "3bbfeff4b313226ce24244b443ed5f4b69adb4d4ada24bc78ea16f1ec624a176",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "metrics_seed42.json",
+      "bytes": 384,
+      "sha256": "f0e42e325832b01011e1d7f0007c48fcde155b74d8a0b0c419afc6acb662afd5",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "model_seed42.pt",
+      "bytes": 9600429,
+      "sha256": "6abe4f7bd1408b300bb5cb00e73ebad9e942a6ec522a4df56c4ded6652c03f69",
+      "distribution": "local archive only"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 7670,
+      "sha256": "b591c152d835180eec582bc019f7a9732fe7320c528217c1153d7b70af1d4e2c",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "reproduction_verification.json",
+      "bytes": 1548,
+      "sha256": "50d765a7c000a408acefbee104dffb0fecc3c2780720f6fd1128662f8bda7c9d",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "runs.csv",
+      "bytes": 1218,
+      "sha256": "726208ac7e372c21a90191aaf4c4c4b975765cb943964248204fc76cf1cc2212",
+      "distribution": "GitHub and local archive"
+    },
+    {
+      "path": "summary.csv",
+      "bytes": 1128,
+      "sha256": "0b5003ed5f09028aba83f06f1872d1019b706ce0a336c6df2824570f52e17c76",
+      "distribution": "GitHub and local archive"
+    }
+  ]
+}

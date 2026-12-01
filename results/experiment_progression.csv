@@ -1,0 +1,11 @@
+stage,model_or_change,test_accuracy_pct,test_seed_sd_pct,seeds,n_seeds,delta_pp,endpoint,source_file,source_config_id
+TF-IDF baseline,TF-IDF + Naive Bayes,81.87808896210873,,,,,test,results/preds_nb.csv,nb
+TF-IDF baseline,TF-IDF + Logistic Regression,79.68149368478858,,,,,test,results/preds_lr.csv,lr
+Initial neural experiments,"RNN hidden=128, random 128d, dropout=0",73.47611202635915,1.4075788707277626,42;43;44,3,,epoch_15,results/b_fixed15/stage1_summary.csv,rnn_h128_d0
+Initial neural experiments,"RNN hidden=304, random 128d, dropout=0 (parameter matched)",71.95680029287938,1.9534060511739462,42;43;44,3,,epoch_15,results/b_fixed15/stage1_summary.csv,rnn_h304_d0
+Initial neural experiments,"LSTM hidden=128, random 128d, dropout=0",77.35676368295809,1.0987551673775524,42;43;44,3,,epoch_15,results/b_fixed15/stage1_summary.csv,lstm_h128_d0
+Initial neural experiments,"LSTM hidden=128, random 128d, dropout=0.2",76.5147354933187,1.9214977976039014,42;43;44,3,,epoch_15,results/b_fixed15/stage1_summary.csv,lstm_h128_d02
+Initial neural experiments,"LSTM hidden=128, random 128d, dropout=0.5 (improvement starting point)",77.85099762035512,1.076574479409301,42;43;44,3,,epoch_15,results/b_fixed15/stage1_summary.csv,lstm_h128_d05
+Retained improvement 1,"GloVe 6B 300d, fine-tuned; embedding dimension 128 -> 300",80.63335163829399,0.6245184737042639,42;43;44,3,2.7823540179388715,epoch_15,results/dolma_scaling/summary.csv,old300_h128
+Retained improvement 2,Embedding LR 1e-3 -> 3e-4; encoder/classifier LR 1e-3,82.31740801757276,0.21965952773201347,42;43;44,3,1.684056379278772,epoch_15,results/early_stop_embed_lr/summary.csv,emb_lr_3e-4
+Retained improvement 3,"Warmup ratio 0.03 + cosine; min encoder/classifier LR 1e-5, min embedding LR 3e-6",83.04960644334615,0.745576125001513,42;43;44,3,0.7321984257733902,epoch_15,results/warmup_cosine/summary.csv,warmup_cosine

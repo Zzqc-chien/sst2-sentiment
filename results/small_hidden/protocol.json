@@ -1,0 +1,104 @@
+{
+  "comparison_endpoint": "epoch 15",
+  "comparison_widths": {
+    "hidden128": 128,
+    "hidden32": 32,
+    "hidden64": 64
+  },
+  "configurations": {
+    "hidden32": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 32,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "hidden64": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 64,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    }
+  },
+  "control_artifact_sha256": {
+    "42": {
+      "config.json": "daed8223a1df504ef037a78642f05b18d8b07612d2499c66121bd1f6478b9b16",
+      "epoch_test_evaluation.json": "24fba658a97f5ca0279ccbd4ca8bf482faf5f9fd96859a45c9e68f3240ad7c11",
+      "epoch_test_metrics.csv": "2bfccd6275225d47a0a6a0c4ddc7ff65b56871befde357d94c6cccde5209ef13",
+      "history.csv": "882ba241dd06548912cf487887e444746a43bdee048c034b1f21b567f92f9596",
+      "training_metrics.json": "6ea8f2fa68aa4936f0363ee01e9031fe34cd0eeab97e74a7856614fbb5783360"
+    },
+    "43": {
+      "config.json": "b590aecb72f02d776afec24b9a76660b3fbca9f1f6236d30fd7845295f8f5a4c",
+      "epoch_test_evaluation.json": "c91ca7e0ddd356c2cb6ab64c2335db137ad80455b3e67fd5f754692089974c0e",
+      "epoch_test_metrics.csv": "d3e8115502f126ca040eafab2a34d159f32a43887eea8d78c2a4e4f7a3bd4ce5",
+      "history.csv": "7841cc2e7198db2faa06ec0cdcf1a13f79931a1470746ecdfa79007da42e8f36",
+      "training_metrics.json": "feaeedf38d6539417a2c022292d2286fc5d2d5714088b9defb10e33e61ab6ff7"
+    },
+    "44": {
+      "config.json": "827531a6b6630e8ad152d42e5f0079436cededf92bf1e2f4db8b112b4dadb630",
+      "epoch_test_evaluation.json": "6e54a2be48b1e04d769cbb77f5ebd22d07f5491bcc3c64e6be4b0801bee0a70c",
+      "epoch_test_metrics.csv": "a5d0932a3ef83f372329114c8cce2fe88b9092445e4829e259cdc5b1041a422d",
+      "history.csv": "f44aef1ddba08ffe8ed0730461c4ee880a6a1dce43c01e725f7cb48be3e9dd99",
+      "training_metrics.json": "a48f156a03cb6ab21f377a333b15daf2c604f71b6b89699c7890dff44da22d86"
+    }
+  },
+  "control_dir": "/mnt/home/yiming.qin/workspace/sst2-sentiment/results/early_stop_embed_lr",
+  "created_at_utc": "2026-11-29T01:16:36.744165+00:00",
+  "early_stop_rule": {
+    "min_delta": 0.0,
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best": true
+  },
+  "execution": {
+    "device": "cuda",
+    "hostname": "slurm-rtxp6000-195-065",
+    "num_threads": 4,
+    "qos": "rtx-intern",
+    "slurm_job_id": "1949426",
+    "slurm_step_id": "71"
+  },
+  "fixed": {
+    "batch_size": 64,
+    "dropout": 0.5,
+    "embedding_dim": 300,
+    "embedding_learning_rate": 0.0003,
+    "encoder_classifier_learning_rate": 0.001,
+    "max_epochs": 15,
+    "max_length": 128,
+    "pooling": "last",
+    "regularization": "none",
+    "trainable_embeddings": true,
+    "vocab_min_freq": 2
+  },
+  "limitations": [
+    "Conditional width study at one previously validation-selected LR, not a joint width/LR search.",
+    "Three seeds; reused development test set; exploratory results.",
+    "All 15 epochs are executed; stopping is replayed from validation history.",
+    "Embedding parameters stay fixed in count, so total and encoder/classifier savings differ."
+  ],
+  "primary_endpoint": "replayed validation-BCE early stopping",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "study": "Smaller LSTM hidden widths, conditional on embedding LR=3e-4",
+  "test_policy": "New width stopping and selection decisions are recorded before their test evaluation. Reused controls are referenced without retraining or modifying their files."
+}

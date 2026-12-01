@@ -1,0 +1,89 @@
+{
+  "comparison_endpoint": "epoch 15",
+  "configurations": {
+    "emb_lr_1e-3": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.001,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 128,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "emb_lr_1e-4": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0001,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 128,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    },
+    "emb_lr_3e-4": {
+      "dropout": 0.5,
+      "embedding_dim": 300,
+      "embedding_learning_rate": 0.0003,
+      "embedding_path": "/mnt/home/yiming.qin/workspace/sst2-sentiment/data/pretrained/glove.6B.300d.task-vocab.txt",
+      "embedding_source": "glove",
+      "hidden_size": 128,
+      "kind": "lstm",
+      "pooling": "last",
+      "reg_lambda": 0.0,
+      "regularization": "none",
+      "save_every_epoch": true,
+      "trainable_embeddings": true
+    }
+  },
+  "created_at_utc": "2026-11-29T01:03:25.171250+00:00",
+  "early_stop_rule": {
+    "min_delta": 0.0,
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best": true,
+    "ties": "earliest epoch"
+  },
+  "execution": {
+    "device": "cuda",
+    "hostname": "slurm-rtxp6000-195-065",
+    "num_threads": 4,
+    "qos": "rtx-intern",
+    "slurm_job_id": "1949426",
+    "slurm_step_id": "70"
+  },
+  "fixed": {
+    "batch_size": 64,
+    "dropout": 0.5,
+    "embedding_dim": 300,
+    "encoder_classifier_learning_rate": 0.001,
+    "hidden_size": 128,
+    "kind": "lstm",
+    "max_epochs": 15,
+    "max_length": 128,
+    "max_vocab": 20000,
+    "pooling": "last",
+    "regularization": "none",
+    "trainable_embeddings": true,
+    "vocab_min_freq": 2
+  },
+  "limitations": "Three seeds on a repeatedly used test set; exploratory model-development analysis. Full trajectories allow policy replay because there is no future-dependent LR schedule or training intervention.",
+  "lr_selection": "higher mean validation accuracy at BCE-selected checkpoints, then lower mean validation BCE, then config id",
+  "primary_endpoint": "replayed validation early stopping",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "study": "GloVe 6B 300d embedding learning rate and validation-BCE early stopping",
+  "test_policy": "Write all stopping and LR decisions before evaluating any checkpoint on test. Per-epoch test curves are descriptive and never select epochs or LR.",
+  "training_execution": "Train all 15 epochs and save each checkpoint; replay the fixed stopping policy on the validation prefix. No actual stopping-time or compute-saving claim."
+}

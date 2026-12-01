@@ -1,0 +1,3 @@
+effect,endpoint,n_paired_seeds,val_accuracy_difference_pp_mean,val_accuracy_difference_pp_std,test_accuracy_difference_pp_mean,test_accuracy_difference_pp_std,val_loss_difference_mean,val_loss_difference_std,test_loss_difference_mean,test_loss_difference_std
+warmup_cosine_minus_fixed_lr,fixed15,3,1.0321100917431214,0.4587155963302725,0.7321984257733893,0.94532318020687,-0.3737251590880415,0.1036188907757276,-0.34306243494624905,0.08668327983965109
+warmup_cosine_minus_fixed_lr,early_stop,3,-0.1529051987767612,0.9887245532398728,-0.01830496064433677,0.6505347114741663,-0.012412148149006227,0.011333792908815584,-0.009476565581504467,0.018555490513703952
