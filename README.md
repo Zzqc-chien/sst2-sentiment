@@ -1,4 +1,5 @@
 # SST-2 Sentiment: TF-IDF, RNN and LSTM
+**IDS 703 Final Project** · Yiming Qin, Qianchun Zhang, Xuechun Zhao
 
 The current delivery is a **single-layer LSTM with one linear classifier**, hidden
 size 128, fine-tuned GloVe 6B 300d embeddings, and a warmup/cosine learning-rate
